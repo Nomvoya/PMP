@@ -8,6 +8,7 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600;700&family=Nunito:wght@500;600;700;800;900&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="css/style.css">
+<link rel="stylesheet" href="css/beranda.css">
 </head>
 <body>
 
@@ -17,13 +18,13 @@
         <div class="brand">K3 BONGKAR MUAT</div>
         <span class="crumb">Pilih Modul Belajar</span>
         <div class="app-nav">
-            <button class="btn btn-ghost" id="btn-sound" type="button" title="Suara On/Off">🔊 Sound</button>
-            <button class="btn btn-ghost" type="button" data-go="scene-01">&larr; Cover / Mulai</button>
+            <button class="btn btn-ghost btn-sound" id="btn-sound" type="button" title="Suara On/Off" aria-label="Suara On/Off">🔊</button>
+            <button class="btn btn-primary btn-sim-nav" type="button" data-go="scene-game">Simulasi K3 Walk</button>
         </div>
     </header>
     <div class="page">
         <h1>Pilih Modul Belajar</h1>
-        <p class="lead">Selesaikan keempat modul secara berurutan untuk membuka Kuis Akhir. Simulasi K3 Walk dapat dimainkan kapan saja.</p>
+        <p class="lead">Selamat datang, <strong id="greeting-user-name" style="color:var(--navy)">Pekerja</strong>! <button type="button" id="btn-edit-profile" style="background:none; border:none; color:var(--blue); font-size:13px; font-weight:700; cursor:pointer; text-decoration:underline; padding:0 4px;" title="Ubah Nama/ID">(Ubah Profil)</button><br>Selesaikan keempat modul secara berurutan untuk membuka Kuis Akhir. Simulasi K3 Walk dapat dimainkan kapan saja.</p>
 
         <div class="module-grid">
             <article class="module-card" data-module="1">
@@ -112,27 +113,33 @@
 <section id="scene-17" class="scene">
     <header class="app-bar"><div class="brand">K3 BONGKAR MUAT</div><span class="crumb">Hasil Belajar</span>
         <div class="app-nav">
-            <button class="btn btn-ghost" type="button" data-go="scene-02">Pilih Modul</button>
+            <button class="btn btn-ghost btn-sound" id="btn-sound" type="button" title="Suara On/Off" aria-label="Suara On/Off">🔊</button>
+            <button class="btn btn-menu" type="button" data-go="scene-02" title="Menu Utama" aria-label="Menu Utama">
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                    <line x1="3" y1="6" x2="21" y2="6"></line>
+                    <line x1="3" y1="12" x2="21" y2="12"></line>
+                    <line x1="3" y1="18" x2="21" y2="18"></line>
+                </svg>
+            </button>
         </div>
     </header>
-    <div class="page narrow" style="text-align:center">
-        <h1 style="font-size:30px">Rekapitulasi Hasil Belajar</h1>
-        <p style="font-size:16px;color:var(--muted);margin-top:6px">Berikut rekapitulasi capaian modul dan kuis akhir yang telah kamu selesaikan:</p>
-        
-        <div class="panel accent" style="text-align:left; margin:24px 0;">
-            <h3 style="margin-bottom:12px">Status Capaian:</h3>
-            <ul style="line-height:2">
-                <li>Modul 1: Prinsip Dasar K3 &#10003;</li>
-                <li>Modul 2: Identifikasi &amp; Pengendalian Bahaya &#10003;</li>
-                <li>Modul 3: Memilih APD &#10003;</li>
-                <li>Modul 4: Prosedur Kerja Aman &#10003;</li>
-                <li><strong>Skor Kuis Akhir: <span id="final-score">-</span></strong></li>
-            </ul>
+    <div class="page s17-page">
+        <div class="m2i-top-header">
+            <div>
+                <div class="eyebrow">Evaluasi Akhir &middot; K3 Bongkar Muat</div>
+                <h1>Rekapitulasi Hasil Belajar</h1>
+                <p class="m2i-lead">Ringkasan capaian modul, diagram jaring kompetensi, dan hasil kuis yang telah diselesaikan.</p>
+            </div>
+            <div class="m2i-progress-badge" id="s17-badge" aria-live="polite">
+                <span id="s17-badge-text">0 / 4 Modul</span>
+            </div>
         </div>
 
+        <div id="learning-summary" class="learning-summary s17-summary" aria-live="polite"></div>
+
         <div class="actions split">
-            <button class="btn btn-secondary" type="button" data-go="scene-02">Kembali ke Menu</button>
-            <button class="btn btn-primary" type="button" data-go="scene-17b">Lanjut ke Penutup &amp; Lencana &rarr;</button>
+            <button class="btn btn-secondary" type="button" data-go="scene-02">Kembali</button>
+            <button class="btn btn-primary" type="button" data-go="scene-17b">Lanjut</button>
         </div>
     </div>
 </section>
@@ -141,24 +148,58 @@
 <section id="scene-17b" class="scene">
     <header class="app-bar"><div class="brand">K3 BONGKAR MUAT</div><span class="crumb">Penutup &amp; Penghargaan</span>
         <div class="app-nav">
-            <button class="btn btn-ghost" type="button" data-go="scene-02">Pilih Modul</button>
+            <button class="btn btn-menu" type="button" data-go="scene-02" title="Menu Utama" aria-label="Menu Utama">
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                    <line x1="3" y1="6" x2="21" y2="6"></line>
+                    <line x1="3" y1="12" x2="21" y2="12"></line>
+                    <line x1="3" y1="18" x2="21" y2="18"></line>
+                </svg>
+            </button>
         </div>
     </header>
     <div class="page narrow" style="text-align:center">
         <h1 style="font-size:34px">Kerja Bagus!</h1>
         <p style="font-size:17px;color:var(--muted);margin-top:8px">Selamat! Kamu telah resmi menyelesaikan seluruh rangkaian modul pelatihan K3 Bongkar Muat PT Pan Era Group.</p>
         
-        <div class="panel" style="text-align:center; display:flex; flex-direction:column; align-items:center; justify-content:center; padding:32px; margin:24px 0;">
-            <div class="cert-badge">
-                <svg viewBox="0 0 120 130" aria-hidden="true" style="width:130px;height:130px"><path d="M60 6 108 24v38c0 30-20 52-48 62C32 114 12 92 12 62V24z" fill="#f58b22" stroke="#ffd45e" stroke-width="6"/><path d="m38 64 16 16 30-34" fill="none" stroke="#fff" stroke-width="10" stroke-linecap="round" stroke-linejoin="round"/></svg>
-                <strong style="font-size:18px;margin-top:12px;display:block;color:var(--navy)">PEKERJA SIAGA K3</strong>
+        <!-- Sertifikat Resmi Otomatis -->
+        <div class="cert-card-wrapper" id="printable-cert">
+            <div class="cert-inner">
+                <div class="cert-org">PT PAN ERA GROUP</div>
+                <h2 class="cert-title">SERTIFIKAT KELULUSAN</h2>
+                <div class="cert-presented">Sertifikat ini secara resmi dianugerahkan kepada:</div>
+                <div class="cert-name" id="cert-user-name">PEKERJA K3</div>
+                <div class="cert-meta">
+                    ID / NIK: <span id="cert-user-id">PEG-2026-001</span> &bull; Divisi: <span id="cert-user-unit">Operasional Bongkar Muat</span>
+                </div>
+                <p class="cert-desc">
+                    Telah menyelesaikan seluruh rangkaian <strong>Pelatihan Multimedia Keselamatan &amp; Kesehatan Kerja (K3) Bongkar Muat</strong> dan dinyatakan memenuhi standar kompetensi operasional aman.
+                </p>
+                <div class="cert-badge-wrap">
+                    <svg viewBox="0 0 120 130" aria-hidden="true" style="width:72px;height:78px"><path d="M60 6 108 24v38c0 30-20 52-48 62C32 114 12 92 12 62V24z" fill="#f58b22" stroke="#ffd45e" stroke-width="6"/><path d="m38 64 16 16 30-34" fill="none" stroke="#fff" stroke-width="10" stroke-linecap="round" stroke-linejoin="round"/></svg>
+                    <div style="text-align:left">
+                        <strong style="display:block;font-size:15px;color:var(--navy);letter-spacing:.04em">PREDIKAT:</strong>
+                        <span style="font-size:18px;font-weight:900;color:var(--orange-d)">PEKERJA SIAGA K3</span>
+                    </div>
+                </div>
+                <div class="cert-footer-info">
+                    <div>
+                        <strong>No. Sertifikat:</strong> <span id="cert-no">K3-PEG/2026/089</span><br>
+                        <strong>Diterbitkan:</strong> <span id="cert-date">-</span>
+                    </div>
+                    <div style="text-align:right">
+                        <strong style="color:var(--navy)">PT PAN ERA GROUP</strong><br>
+                        <small style="color:var(--muted)">Departemen K3 &amp; Keselamatan Operasi</small>
+                    </div>
+                </div>
             </div>
-            <p style="margin-top:16px;font-size:15px;color:var(--muted);max-width:500px">Ingat selalu prinsip utama: <strong>STOP &ndash; THINK &ndash; ACT</strong> saat bekerja di lapangan. Keselamatan dimulai dari diri sendiri!</p>
         </div>
 
-        <div class="actions split">
-            <button class="btn btn-secondary" type="button" data-go="scene-02">Kembali ke Menu</button>
-            <button class="btn btn-primary" type="button" id="btn-reset">Reset &amp; Mulai Ulang</button>
+        <div class="actions split" style="margin-top:20px;">
+            <div style="display:flex; gap:10px; flex-wrap:wrap;">
+                <button class="btn btn-secondary" type="button" data-go="scene-02">Kembali ke Menu</button>
+                <button class="btn btn-primary" type="button" id="btn-print-cert">🖨️ Cetak / Unduh PDF</button>
+            </div>
+            <button class="btn btn-ghost" type="button" id="btn-reset" style="color:var(--muted); border-color:var(--line);">Reset &amp; Mulai Ulang</button>
         </div>
     </div>
 </section>
@@ -167,7 +208,13 @@
 <section id="scene-18" class="scene">
     <header class="app-bar"><div class="brand">K3 BONGKAR MUAT</div><span class="crumb">Kuis Akhir</span>
         <div class="app-nav">
-            <button class="btn btn-ghost" type="button" data-go="scene-02">&larr; Kembali ke Menu</button>
+            <button class="btn btn-menu" type="button" data-go="scene-02" title="Menu Utama" aria-label="Menu Utama">
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                    <line x1="3" y1="6" x2="21" y2="6"></line>
+                    <line x1="3" y1="12" x2="21" y2="12"></line>
+                    <line x1="3" y1="18" x2="21" y2="18"></line>
+                </svg>
+            </button>
         </div>
     </header>
     <div class="page narrow"><div id="quiz-final"></div></div>
