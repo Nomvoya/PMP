@@ -1,0 +1,114 @@
+/* Page-specific styles for index.html. */
+.splash h1 {
+    font-family: "Fredoka", "Nunito", "Segoe UI", system-ui, sans-serif;
+    letter-spacing: -.02em;
+}
+/* Splash */
+#scene-01.active {
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    background: url("../assets/start_bg.png") center / cover no-repeat;
+    color: #fff;
+    min-height: 100svh;
+    overflow: hidden;
+}
+.splash-vehicles { display: none; }
+.splash-vehicles img { position: absolute; display: block; height: auto; object-fit: contain; }
+.splash-truck { width: clamp(280px, 31.2vw, 598px); left: 4.5%; bottom: 11.8%; }
+.splash-forklift { width: clamp(210px, 23.3vw, 448px); left: 62.9%; bottom: 10%; }
+.splash { position: relative; z-index: 1; flex: 1; display: grid; place-content: center; justify-items: center; text-align: center; padding: 40px 20px; }
+.splash-content {
+    display: grid;
+    justify-items: center;
+    gap: 14px;
+    padding: clamp(24px, 3vw, 40px) clamp(22px, 4vw, 52px);
+    border: 1px solid rgba(255,255,255,.22);
+    border-radius: 20px;
+    background: rgba(22,43,80,.64);
+    box-shadow: 0 12px 32px rgba(10,24,48,.18);
+    -webkit-backdrop-filter: blur(4px);
+    backdrop-filter: blur(4px);
+}
+.splash-logo { display: block; width: clamp(48px, 6vw, 60px); height: clamp(48px, 6vw, 60px); object-fit: contain; }
+.splash h1 { color: #fff; font-size: clamp(2.8rem, 5vw, 5.25rem); font-weight: 700; letter-spacing: -.01em; }
+.splash .rule { width: 120px; height: 5px; background: var(--orange); border-radius: 16px; }
+.splash .sub { font-size: clamp(1.15rem, 1.6vw, 1.5rem); color: #e6edf8; margin: 0; }
+.splash .meta { color: #d6e2f5; font-size: clamp(.95rem, 1.2vw, 1.15rem); margin: 0 0 12px; }
+.splash .btn {
+    min-height: 52px;
+    padding: 0 40px;
+    font-size: 18px;
+    font-weight: 700;
+    border-radius: 16px;
+    border: 2px solid #ffffff;
+    box-shadow: none !important;
+}
+@media (max-width: 700px) {.splash-truck { display: none !important; }
+.splash {
+        align-content: start;
+        padding: clamp(106px, 22vh, 170px) 20px 250px;
+    }
+.splash-content {
+        width: min(100%, 440px);
+        gap: 12px;
+        padding: 24px 18px;
+    }
+.splash-logo { width: 50px; height: 50px; }
+.splash h1 { max-width: 100%; font-size: clamp(1.8rem, 8.4vw, 2.4rem); }
+.splash .sub { font-size: 1.05rem; }
+.splash .meta { max-width: 420px; margin-bottom: 4px; font-size: .9rem; }
+.splash .btn { min-height: 50px; min-width: 188px; }
+}
+@media (max-width: 380px) {.splash { padding-inline: 14px; }
+.splash h1 { font-size: clamp(1.65rem, 7.5vw, 1.8rem); }
+.splash .meta { font-size: .84rem; }
+}
+
+/* Cover mobile — seluruh splash muat dalam satu viewport. */
+@media (max-width: 700px) {#scene-01.active {
+        height: 100svh;
+        min-height: 100svh;
+        max-height: 100svh;
+        overflow: hidden;
+    }
+#scene-01 .splash {
+        min-height: 0;
+        padding: 14px;
+        align-content: center;
+    }
+#scene-01 .splash-content {
+        width: min(100%, 360px);
+        gap: 10px;
+        padding: 20px 18px 18px;
+        border-radius: 18px;
+    }
+#scene-01 .splash-logo {
+        width: 44px;
+        height: 44px;
+    }
+#scene-01 .splash h1 {
+        max-width: 290px;
+        font-size: clamp(1.65rem, 7.6vw, 2rem);
+        line-height: 1.1;
+    }
+#scene-01 .splash .rule {
+        width: 88px;
+        height: 4px;
+    }
+#scene-01 .splash .sub {
+        font-size: .9rem;
+        line-height: 1.2;
+    }
+#scene-01 .splash .meta {
+        max-width: 260px;
+        margin-bottom: 4px;
+        font-size: .78rem;
+        line-height: 1.25;
+    }
+#scene-01 .splash .btn {
+        min-height: 44px;
+        min-width: 168px;
+        font-size: 16px;
+    }
+}
