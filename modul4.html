@@ -9,7 +9,7 @@
 <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600;700&family=Nunito:wght@500;600;700;800;900&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="css/style.css">
 </head>
-<body>
+<body class="module-page">
 <section id="scene-14" class="scene active">
     <header class="app-bar">
         <div class="brand">K3 BONGKAR MUAT</div>
@@ -22,34 +22,111 @@
         </div>
 
         <div class="app-nav">
-            <button class="btn btn-ghost" id="btn-sound" type="button" title="Suara On/Off">🔊 Sound</button>
+            <button class="btn btn-ghost btn-sound" id="btn-sound" type="button" title="Suara On/Off" aria-label="Suara On/Off">🔊</button>
             <button class="btn btn-primary" type="button" data-go="scene-15">Kuis</button>
-            <button class="btn btn-ghost" type="button" data-go="scene-02">Menu</button>
+            <button class="btn btn-menu" type="button" data-go="scene-02" title="Menu Utama" aria-label="Menu Utama">
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                    <line x1="3" y1="6" x2="21" y2="6"></line>
+                    <line x1="3" y1="12" x2="21" y2="12"></line>
+                    <line x1="3" y1="18" x2="21" y2="18"></line>
+                </svg>
+            </button>
         </div>
     </header>
-    <div class="page">
-        <h1>5 Langkah Prosedur Kerja Aman</h1>
-        <p class="lead">Buka kelima langkah untuk melanjutkan ke kuis skenario.</p>
-        <div class="proc">
-            <div class="proc-view" aria-live="polite">
-                <div class="num" id="proc-num">1</div>
-                <h2 id="proc-title"></h2>
-                <p id="proc-desc"></p>
-                <ul id="proc-list"></ul>
+    <div class="page m4-page">
+        <div class="m2i-top-header">
+            <div>
+                <div class="eyebrow">Langkah 1 dari 2 &middot; Modul 4</div>
+                <h1>5 Langkah Prosedur Kerja Aman</h1>
+                <p class="m2i-lead">Buka kelima langkah prosedur kerja di bawah untuk melanjutkan ke skenario bercabang.</p>
             </div>
-            <div class="proc-steps" id="proc-steps"></div>
+            <div class="m2i-progress-badge" aria-live="polite">
+                <span id="proc-progress-text">1 / 5 Langkah</span>
+                <div class="m2i-progress-dots" id="proc-progress-dots" aria-hidden="true">
+                    <span class="done"></span><span></span><span></span><span></span><span></span>
+                </div>
+            </div>
         </div>
+
+        <div class="proc m4p-grid">
+            <div class="proc-steps m4p-steps" id="proc-steps" role="group" aria-label="Pilih langkah prosedur kerja"></div>
+            <div class="m4p-main-grid">
+                <div class="proc-view m4p-view" aria-live="polite">
+                    <div class="m4p-view-head">
+                        <span class="m4p-step-badge" id="proc-num">1</span>
+                        <div>
+                            <h2 id="proc-title"></h2>
+                        </div>
+                    </div>
+                    <p id="proc-desc"></p>
+                    <div class="m4p-checklist-box">
+                        <strong>Panduan Kerja:</strong>
+                        <ul id="proc-list"></ul>
+                    </div>
+                    <button class="m4-sta-open" id="sta-open" type="button" aria-haspopup="dialog" aria-controls="sta-dialog" hidden>
+                        Pelajari Stop–Think–Act
+                    </button>
+                </div>
+                <aside class="m4-video-panel" aria-labelledby="m4-video-title">
+                    <div class="m4-video-head">
+                        <div>
+                            <span class="m2i-stage-tag">Media Pembelajaran</span>
+                            <h2 id="m4-video-title">Video Prosedur Kerja Aman</h2>
+                        </div>
+                        <span class="m4-video-badge">16:9</span>
+                    </div>
+                    <div class="m4-video-frame" role="group" aria-label="Ruang pemutar video Modul 4">
+                        <div class="m4-video-placeholder">
+                            <span class="m4-video-play" aria-hidden="true">
+                                <svg viewBox="0 0 24 24" fill="currentColor">
+                                    <path d="M8 5.8c0-.8.9-1.3 1.6-.9l10.1 6.2a1 1 0 0 1 0 1.8L9.6 19.1c-.7.4-1.6-.1-1.6-.9V5.8Z"/>
+                                </svg>
+                            </span>
+                            <strong>Ruang Video Modul 4</strong>
+                            <span>Video prosedur kerja aman akan ditampilkan di sini.</span>
+                        </div>
+                    </div>
+                    <p class="m4-video-caption">Pemeriksaan APD, area kerja, koordinasi, operasional, hingga pelaporan.</p>
+                </aside>
+            </div>
+        </div>
+
         <div class="actions split">
-            <button class="btn btn-secondary" type="button" data-go="scene-02">&larr; Menu</button>
-            <button class="btn btn-primary" type="button" data-go="scene-15" id="btn-to-scenario" disabled>Kuis Skenario &rarr;</button>
+            <button class="btn btn-secondary" type="button" data-go="scene-02">Kembali</button>
+            <button class="btn btn-primary" type="button" data-go="scene-15" id="btn-to-scenario" disabled>Lanjut</button>
         </div>
     </div>
 </section>
 
+<dialog class="m4-sta-dialog" id="sta-dialog" aria-labelledby="sta-title" aria-describedby="sta-intro">
+    <div class="m4-sta-dialog-inner">
+        <div class="m4-sta-dialog-head">
+            <div>
+                <span class="m2i-stage-tag">Panduan saat menemukan bahaya</span>
+                <h2 id="sta-title">Stop–Think–Act</h2>
+            </div>
+            <button class="m4-sta-close" id="sta-close" type="button" aria-label="Tutup penjelasan">×</button>
+        </div>
+        <p class="m4-sta-intro" id="sta-intro">Gunakan tiga langkah ini sebelum melanjutkan pekerjaan ketika menemukan kondisi tidak aman.</p>
+        <ol class="m4-sta-steps">
+            <li><strong>Stop</strong><span>Hentikan pekerjaan dan menjauh ke tempat aman. Jangan lanjutkan saat bahaya belum terkendali.</span></li>
+            <li><strong>Think</strong><span>Kenali bahayanya, siapa yang dapat terdampak, dan cara paling aman untuk mengatasinya.</span></li>
+            <li><strong>Act</strong><span>Lakukan tindakan yang sesuai, seperti mengamankan area dan melaporkan kondisi. Lanjutkan setelah situasi dinyatakan aman.</span></li>
+        </ol>
+        <div class="m4-sta-example">
+            <strong>Contoh: tumpukan muatan tidak stabil</strong>
+            <p>Hentikan pekerjaan dan jauhi area. Nilai risiko muatan roboh serta siapa yang berada di dekatnya. Laporkan kepada penanggung jawab dan minta area diamankan serta muatan ditata ulang oleh petugas berwenang sebelum pekerjaan dilanjutkan.</p>
+        </div>
+        <div class="m4-sta-dialog-actions">
+            <button class="btn btn-primary" id="sta-done" type="button">Saya Mengerti</button>
+        </div>
+    </div>
+</dialog>
+
 <section id="scene-15" class="scene">
     <header class="app-bar">
         <div class="brand">K3 BONGKAR MUAT</div>
-        <span class="crumb">Modul 4 &middot; Kuis Skenario</span>
+        <span class="crumb">Modul 4 &middot; Skenario Bercabang</span>
         
         <div style="display:flex; align-items:center; gap:8px; font-size:13px; background:rgba(255,255,255,0.15); padding:4px 12px; border-radius:20px;">
             <span>Progres: <strong data-mod-pct="4">0%</strong></span>
@@ -57,19 +134,59 @@
         </div>
 
         <div class="app-nav">
-            <button class="btn btn-ghost" id="btn-sound" type="button" title="Suara On/Off">🔊 Sound</button>
-            <button class="btn btn-ghost" type="button" data-go="scene-14">&larr; Materi</button>
-            <button class="btn btn-ghost" type="button" data-go="scene-02">Menu</button>
+            <button class="btn btn-ghost btn-sound" id="btn-sound" type="button" title="Suara On/Off" aria-label="Suara On/Off">🔊</button>
+            <button class="btn btn-ghost" type="button" data-go="scene-14">Kembali</button>
+            <button class="btn btn-menu" type="button" data-go="scene-02" title="Menu Utama" aria-label="Menu Utama">
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                    <line x1="3" y1="6" x2="21" y2="6"></line>
+                    <line x1="3" y1="12" x2="21" y2="12"></line>
+                    <line x1="3" y1="18" x2="21" y2="18"></line>
+                </svg>
+            </button>
         </div>
     </header>
-    <div class="page narrow">
-        <div class="panel accent-orange" style="padding:28px">
-            <div class="eyebrow" style="color:var(--orange-d)">Perhatian</div>
-            <p style="font-size:19px;margin:10px 0 18px">"Aku harus ke area truk, tapi forklift sedang bermanuver di dekatku&hellip;"</p>
-            <h2>Apa yang kamu lakukan?</h2>
-            <button class="choice" type="button" data-scenario="A">A. Langsung melintas dengan cepat</button>
-            <button class="choice" type="button" data-scenario="B">B. Berhenti di tempat aman, kontak mata dengan operator, tunggu tanda</button>
-            <button class="choice" type="button" data-scenario="C">C. Memanggil rekan agar menahan forklift</button>
+    <div class="page m4-page">
+        <div class="m2i-top-header">
+            <div>
+                <div class="eyebrow">Langkah 2 dari 2 &middot; Modul 4</div>
+                <h1>Skenario Bercabang</h1>
+                <p class="m2i-lead">Pilih tindakan yang paling aman saat menghadapi situasi kerja di bawah ini.</p>
+            </div>
+            <div class="m2i-progress-badge">
+                <span>Studi Kasus</span>
+            </div>
+        </div>
+
+        <div class="m4s-card">
+            <div class="m4s-prompt">
+                <div class="m4s-prompt-icon" aria-hidden="true">
+                    <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M10.29 3.86 1.82 18a2 2 0 0 0 1.71 3h16.94a2 2 0 0 0 1.71-3L13.71 3.86a2 2 0 0 0-3.42 0z"/><line x1="12" y1="9" x2="12" y2="13"/><line x1="12" y1="17" x2="12.01" y2="17"/></svg>
+                </div>
+                <div>
+                    <span class="m2i-stage-tag">Situasi Lapangan</span>
+                    <p class="m4s-quote">"Aku harus ke area truk, tapi forklift sedang bermanuver di dekatku&hellip;"</p>
+                </div>
+            </div>
+            <h2 class="m4s-question">Apa yang kamu lakukan?</h2>
+            <div class="m4s-choices">
+                <button class="choice m4s-choice" type="button" data-scenario="A">
+                    <span class="m4s-letter">A</span>
+                    <span>Langsung melintas dengan cepat</span>
+                </button>
+                <button class="choice m4s-choice" type="button" data-scenario="B">
+                    <span class="m4s-letter">B</span>
+                    <span>Berhenti di tempat aman, kontak mata dengan operator, tunggu tanda</span>
+                </button>
+                <button class="choice m4s-choice" type="button" data-scenario="C">
+                    <span class="m4s-letter">C</span>
+                    <span>Memanggil rekan agar menahan forklift</span>
+                </button>
+            </div>
+        </div>
+
+        <div class="actions split">
+            <button class="btn btn-secondary" type="button" data-go="scene-14">Kembali</button>
+            <span></span>
         </div>
     </div>
 </section>
@@ -85,17 +202,36 @@
         </div>
 
         <div class="app-nav">
-            <button class="btn btn-ghost" id="btn-sound" type="button" title="Suara On/Off">🔊 Sound</button>
+            <button class="btn btn-ghost btn-sound" id="btn-sound" type="button" title="Suara On/Off" aria-label="Suara On/Off">🔊</button>
             <button class="btn btn-primary" type="button" data-go="scene-15">Kuis</button>
-            <button class="btn btn-ghost" type="button" data-go="scene-02">Menu</button>
+            <button class="btn btn-menu" type="button" data-go="scene-02" title="Menu Utama" aria-label="Menu Utama">
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                    <line x1="3" y1="6" x2="21" y2="6"></line>
+                    <line x1="3" y1="12" x2="21" y2="12"></line>
+                    <line x1="3" y1="18" x2="21" y2="18"></line>
+                </svg>
+            </button>
         </div>
     </header>
-    <div class="page narrow">
-        <div class="result-card" id="scenario-card">
+    <div class="page m4-page">
+        <div class="m2i-top-header">
+            <div>
+                <div class="eyebrow">Evaluasi Skenario &middot; Modul 4</div>
+                <h1>Hasil Keputusan Anda</h1>
+                <p class="m2i-lead">Tinjau hasil pilihan skenario sebelum melanjutkan ke Simulasi K3 Walk.</p>
+            </div>
+        </div>
+
+        <div class="result-card m4r-card" id="scenario-card">
             <h1 id="scenario-title"></h1>
-            <p id="scenario-desc" style="margin:14px 0"></p>
-            <h3 id="scenario-score" style="margin-bottom:24px"></h3>
+            <p id="scenario-desc"></p>
+            <h3 id="scenario-score"></h3>
             <div class="actions center" id="scenario-actions"></div>
+        </div>
+
+        <div class="actions split">
+            <button class="btn btn-secondary" type="button" data-go="scene-15">Kembali</button>
+            <span></span>
         </div>
     </div>
 </section>
