@@ -9,14 +9,14 @@
 <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600;700&family=Nunito:wght@500;600;700;800;900&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="css/style.css">
 </head>
-<body>
+<body class="module-page">
 
 <!-- SCENE 3: PENGERTIAN K3 -->
 <section id="scene-03" class="scene active">
     <header class="app-bar">
         <div class="brand">K3 BONGKAR MUAT</div>
-        <span class="crumb">Modul 1 &middot; Pengertian K3</span>
-        
+        <span class="crumb">Modul 1 &middot; Prinsip Dasar</span>
+
         <!-- Widget Progres Real-Time -->
         <div style="display:flex; align-items:center; gap:8px; font-size:13px; background:rgba(255,255,255,0.15); padding:4px 12px; border-radius:20px;">
             <span>Progres: <strong data-mod-pct="1">0%</strong></span>
@@ -24,35 +24,121 @@
         </div>
 
         <div class="app-nav">
-            <button class="btn btn-ghost" id="btn-sound" type="button" title="Suara On/Off">🔊 Sound</button>
+            <button class="btn btn-ghost btn-sound" id="btn-sound" type="button" title="Suara On/Off" aria-label="Suara On/Off">🔊</button>
             <button class="btn btn-primary" type="button" data-go="scene-05">Kuis</button>
-            <button class="btn btn-ghost" type="button" data-go="scene-02">Menu</button>
+            <button class="btn btn-menu" type="button" data-go="scene-02" title="Menu Utama" aria-label="Menu Utama">
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                    <line x1="3" y1="6" x2="21" y2="6"></line>
+                    <line x1="3" y1="12" x2="21" y2="12"></line>
+                    <line x1="3" y1="18" x2="21" y2="18"></line>
+                </svg>
+            </button>
         </div>
     </header>
-    <div class="page narrow">
-        <div class="eyebrow">Modul 1 &middot; Bagian 1 dari 3</div>
-        <h1>Pengertian K3</h1>
-        
-        <div class="panel accent" style="margin:20px 0">
-            <h3>Peraturan Pemerintah No. 50 Tahun 2012</h3>
-            <p style="margin-top:8px">Keselamatan dan Kesehatan Kerja (K3) adalah <strong>segala kegiatan untuk menjamin dan melindungi keselamatan dan kesehatan tenaga kerja</strong> melalui upaya pencegahan kecelakaan kerja dan penyakit akibat kerja.</p>
-        </div>
 
-        <h3>Pengertian Menurut Lembaga Internasional</h3>
-        <div class="term-grid" style="margin-top:12px">
-            <div class="term">
-                <strong>ILO (2008)</strong>
-                <span>Ilmu untuk antisipasi, rekognisi, evaluasi, dan pengendalian bahaya yang muncul di tempat kerja.</span>
-            </div>
-            <div class="term">
-                <strong>OHSAS 18001</strong>
-                <span>Kondisi dan faktor yang mempengaruhi keselamatan dan kesehatan kerja bagi pekerja maupun orang lain di tempat kerja.</span>
-            </div>
-        </div>
+    <div class="page module-layout m1-sb-layout">
+        <!-- Bar Sub-Tab Bagian Modul 1 -->
+        <nav class="m1-sb-tabs" aria-label="Sub-materi Modul 1">
+            <button class="m1-sb-tab active" type="button" data-go="scene-03" aria-current="page">
+                <span class="m1-sb-tab-num">1</span>
+                <span>Pengertian</span>
+            </button>
+            <button class="m1-sb-tab" type="button" data-go="scene-03b">
+                <span class="m1-sb-tab-num">2</span>
+                <span>Tujuan K3</span>
+            </button>
+            <button class="m1-sb-tab" type="button" data-go="scene-04">
+                <span class="m1-sb-tab-num">3</span>
+                <span>Landasan Hukum</span>
+            </button>
+            <button class="m1-sb-tab" type="button" data-go="scene-04b">
+                <span class="m1-sb-tab-num">4</span>
+                <span>Regulasi Teknis</span>
+            </button>
+        </nav>
 
-        <div class="actions split">
-            <button class="btn btn-secondary" type="button" data-go="scene-02">&larr; Menu Utama</button>
-            <button class="btn btn-primary" type="button" data-go="scene-03b" data-mark="1:pengertian">Lanjut: Tujuan K3 &rarr;</button>
+        <!-- Area Konten Utama: Kartu Materi Kiri + Maskot Gambar Kanan -->
+        <div class="m1-sb-stage">
+            <div class="m1-sb-card-head">
+                <span class="m1-sb-eyebrow">Materi 1 &middot; Definisi Dasar</span>
+                <h1>Apa itu K3?</h1>
+                <span class="m1-sb-underline" aria-hidden="true"></span>
+            </div>
+
+            <div class="m1-sb-grid">
+                <!-- Kolom Kiri: Kartu Penjelasan & 3 Tombol Standar -->
+                <article class="m1-sb-card">
+                    <div class="m1-sb-card-top">
+                        <p class="m1-sb-desc">
+                            Segala kegiatan untuk menjamin dan melindungi keselamatan dan kesehatan tenaga kerja melalui upaya pencegahan kecelakaan kerja dan penyakit akibat kerja.
+                        </p>
+
+                        <div class="m1-sb-source-wrap">
+                            <span class="m1-sb-source">Sumber: PP No. 50 Tahun 2012</span>
+                        </div>
+                    </div>
+
+                    <!-- Callout Gelap + 3 Pil Pilihan Standar -->
+                    <div class="m1-sb-interactive" style="--pointer-x: 50%;">
+                        <div class="m1-sb-callout" id="m1-std-callout" role="status" aria-live="polite">
+                            <span class="m1-sb-callout-badge" id="m1-std-badge">Standar Internasional</span>
+                            <p id="m1-std-text">ILO 2008: ilmu untuk antisipasi, rekognisi, evaluasi, dan pengendalian bahaya di tempat kerja.</p>
+                        </div>
+
+                        <div class="m1-sb-pills" role="tablist" aria-label="Pilih standar atau regulasi K3">
+                            <button class="m1-sb-pill" type="button" role="tab" aria-selected="false"
+                                data-pointer="16.5%"
+                                data-std-badge="Sistem Manajemen"
+                                data-std-text="OHSAS 18001: kondisi dan faktor yang mempengaruhi keselamatan dan kesehatan kerja bagi pekerja maupun orang lain di tempat kerja.">
+                                OHSAS 18001
+                            </button>
+                            <button class="m1-sb-pill active" type="button" role="tab" aria-selected="true"
+                                data-pointer="50%"
+                                data-std-badge="Standar Internasional"
+                                data-std-text="ILO 2008: ilmu untuk antisipasi, rekognisi, evaluasi, dan pengendalian bahaya di tempat kerja.">
+                                ILO 2008
+                            </button>
+                            <button class="m1-sb-pill" type="button" role="tab" aria-selected="false"
+                                data-pointer="83.5%"
+                                data-std-badge="Regulasi Nasional"
+                                data-std-text="UU No. 1/1970: dasar hukum keselamatan kerja di Indonesia untuk melindungi setiap tenaga kerja dan orang lain di tempat kerja.">
+                                UU No. 1/1970
+                            </button>
+                        </div>
+                    </div>
+                </article>
+
+                <!-- Kolom Kanan: Slot Gambar Maskot K3 + 2 Pil Pencegahan -->
+                <aside class="m1-sb-visual" aria-label="Ilustrasi pencegahan kecelakaan dan penyakit akibat kerja">
+                    <div class="m1-sb-mascot-stage">
+                        <div class="m1-sb-backdrop-circle" aria-hidden="true"></div>
+
+                       
+
+                        <!-- GANTI src DI BAWAH DENGAN PATH GAMBAR MASKOT ANDA -->
+                        <div class="m1-sb-mascot-frame">
+                            <img src="assets/maskot-k3.png" alt="Maskot Pekerja K3 Bongkar Muat" class="m1-sb-mascot-img">
+                            
+                        </div>
+                    </div>
+                </aside>
+            </div>
+
+            <!-- Bar Navigasi Bawah: < Menu dan Lanjut > -->
+            <div class="actions split m1-sb-actions">
+                <button class="btn m1-sb-btn-back" type="button" data-go="scene-02">
+                    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                        <polyline points="15 18 9 12 15 6"></polyline>
+                    </svg>
+                    <span>Menu</span>
+                </button>
+                <button class="btn btn-primary m1-sb-btn-next" type="button" data-go="scene-03b" data-mark="1:pengertian">
+                    <span>Lanjut</span>
+                    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                        <polyline points="9 18 15 12 9 6"></polyline>
+                    </svg>
+                </button>
+            </div>
         </div>
     </div>
 </section>
@@ -63,81 +149,276 @@
         <div class="brand">K3 BONGKAR MUAT</div>
         <span class="crumb">Modul 1 &middot; Tujuan K3</span>
         
-        <!-- Widget Progres Real-Time -->
         <div style="display:flex; align-items:center; gap:8px; font-size:13px; background:rgba(255,255,255,0.15); padding:4px 12px; border-radius:20px;">
             <span>Progres: <strong data-mod-pct="1">0%</strong></span>
             <div class="bar" style="width:80px; height:6px; margin:0;"><span data-mod-fill="1"></span></div>
         </div>
 
         <div class="app-nav">
-            <button class="btn btn-ghost" id="btn-sound" type="button" title="Suara On/Off">🔊 Sound</button>
+            <button class="btn btn-ghost btn-sound" id="btn-sound" type="button" title="Suara On/Off" aria-label="Suara On/Off">🔊</button>
             <button class="btn btn-primary" type="button" data-go="scene-05">Kuis</button>
-            <button class="btn btn-ghost" type="button" data-go="scene-02">Menu</button>
+            <button class="btn btn-menu" type="button" data-go="scene-02" title="Menu Utama" aria-label="Menu Utama">
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                    <line x1="3" y1="6" x2="21" y2="6"></line>
+                    <line x1="3" y1="12" x2="21" y2="12"></line>
+                    <line x1="3" y1="18" x2="21" y2="18"></line>
+                </svg>
+            </button>
         </div>
     </header>
-    <div class="page narrow">
-        <div class="eyebrow">Modul 1 &middot; Bagian 2 dari 3</div>
-        <h1>Tujuan K3</h1>
-
-        <div class="panel accent-orange" style="margin:20px 0">
-            <h3>Tujuan Utama (UU No. 1 Tahun 1970)</h3>
-            <ul>
-                <li><strong>Melindungi Tenaga Kerja:</strong> Menjamin keselamatan setiap tenaga kerja dan orang lain yang berada di tempat kerja.</li>
-                <li><strong>Menjamin Sumber Produksi:</strong> Memastikan setiap peralatan dan bahan produksi dapat digunakan secara aman dan efisien.</li>
-                <li><strong>Meningkatkan Kesejahteraan:</strong> Mendorong produktivitas nasional dan kesejahteraan pekerja.</li>
-            </ul>
+    <div class="page module-layout">
+        <nav class="m1-sb-tabs" aria-label="Halaman materi Modul 1">
+            <button class="m1-sb-tab" type="button" data-go="scene-03"><span class="m1-sb-tab-num">1</span><span>Pengertian</span></button>
+            <button class="m1-sb-tab" type="button" data-go="scene-03b" aria-current="page"><span class="m1-sb-tab-num">2</span><span>Tujuan K3</span></button>
+            <button class="m1-sb-tab" type="button" data-go="scene-04"><span class="m1-sb-tab-num">3</span><span>Landasan Hukum</span></button>
+            <button class="m1-sb-tab" type="button" data-go="scene-04b"><span class="m1-sb-tab-num">4</span><span>Regulasi Teknis</span></button>
+        </nav>
+        <div class="module-layout-heading">
+            <div class="eyebrow">Modul 1 &middot; Bagian 2 dari 4</div>
+            <h1>Tujuan K3</h1>
         </div>
-
-        <div class="actions split">
-            <button class="btn btn-secondary" type="button" data-go="scene-03">&larr; Pengertian K3</button>
-            <button class="btn btn-primary" type="button" data-go="scene-04" data-mark="1:tujuan">Lanjut: Landasan Hukum &rarr;</button>
+        <main class="m1-goal-accordion-list" aria-label="Materi tujuan K3">
+            <div class="m1-goal-accordion-scroll">
+                <details class="acc">
+                    <summary class="m1-sb-tab m1-goal-item" aria-haspopup="dialog" aria-controls="m1-goal-dialog" aria-pressed="false"><span class="m1-sb-tab-num">1</span><span class="m1-goal-item-copy">Menjamin keselamatan dan kesehatan kerja secara fisik, sosial, maupun psikologis</span><span class="m1-goal-read-state" aria-label="Belum dibaca">Belum dibaca</span></summary>
+                    <div class="m1-goal-accordion-content">
+                        <p><strong>Penjelasan:</strong> Perlindungan K3 mencakup pencegahan cedera fisik, pemeliharaan kesehatan mental dari tekanan kerja berlebih, serta hubungan dan komunikasi kerja yang sehat antara rekan maupun atasan.</p>
+                        <p><strong>Contoh:</strong> Menyediakan sarung tangan untuk mencegah goresan (fisik), mengatur istirahat dan rotasi tugas untuk mencegah burnout (psikologis), serta berkoordinasi sebelum memindahkan barang berat (sosial).</p>
+                    </div>
+                </details>
+                <details class="acc">
+                    <summary class="m1-sb-tab m1-goal-item" aria-haspopup="dialog" aria-controls="m1-goal-dialog" aria-pressed="false"><span class="m1-sb-tab-num">2</span><span class="m1-goal-item-copy">Menggunakan peralatan dan perlengkapan kerja secara selektif</span><span class="m1-goal-read-state" aria-label="Belum dibaca">Belum dibaca</span></summary>
+                    <div class="m1-goal-accordion-content">
+                        <p><strong>Penjelasan:</strong> Peralatan dan APD harus dipilih sesuai karakteristik pekerjaan dan potensi bahaya di lapangan agar bekerja optimal tanpa menimbulkan risiko baru bagi penggunanya.</p>
+                        <p><strong>Contoh:</strong> Menggunakan hand pallet hidrolik untuk memindahkan barang berat daripada mengangkatnya manual, serta memilih sepatu safety antiselip untuk area lembap atau licin.</p>
+                    </div>
+                </details>
+                <details class="acc">
+                    <summary class="m1-sb-tab m1-goal-item" aria-haspopup="dialog" aria-controls="m1-goal-dialog" aria-pressed="false"><span class="m1-sb-tab-num">3</span><span class="m1-goal-item-copy">Memelihara keamanan semua hasil produksi</span><span class="m1-goal-read-state" aria-label="Belum dibaca">Belum dibaca</span></summary>
+                    <div class="m1-goal-accordion-content">
+                        <p><strong>Penjelasan:</strong> Standar keselamatan kerja menjaga keutuhan, keamanan, dan kualitas barang agar tidak rusak, terjatuh, atau terkontaminasi saat ditangani, disimpan, dan dikirim.</p>
+                        <p><strong>Contoh:</strong> Menata kardus secara rata di atas palet, membatasi tinggi tumpukan, lalu mengikatnya dengan safety strap sebelum diangkut ke truk agar muatan tidak miring atau jatuh.</p>
+                    </div>
+                </details>
+                <details class="acc">
+                    <summary class="m1-sb-tab m1-goal-item" aria-haspopup="dialog" aria-controls="m1-goal-dialog" aria-pressed="false"><span class="m1-sb-tab-num">4</span><span class="m1-goal-item-copy">Menjamin pemeliharaan serta peningkatan kesehatan gizi karyawan</span><span class="m1-goal-read-state" aria-label="Belum dibaca">Belum dibaca</span></summary>
+                    <div class="m1-goal-accordion-content">
+                        <p><strong>Penjelasan:</strong> Kecukupan nutrisi membantu menjaga kondisi fisik, stamina, dan konsentrasi pekerja sehingga mereka terhindar dari kelelahan maupun penurunan fokus saat bekerja.</p>
+                        <p><strong>Contoh:</strong> Menyediakan kantin dengan menu bergizi seimbang, dispenser air minum bersih dekat area bongkar muat untuk mencegah dehidrasi, serta nutrisi tambahan bagi pekerja shift malam.</p>
+                    </div>
+                </details>
+                <details class="acc">
+                    <summary class="m1-sb-tab m1-goal-item" aria-haspopup="dialog" aria-controls="m1-goal-dialog" aria-pressed="false"><span class="m1-sb-tab-num">5</span><span class="m1-goal-item-copy">Meningkatkan kegairahan, keserasian, dan partisipasi kerja karyawan</span><span class="m1-goal-read-state" aria-label="Belum dibaca">Belum dibaca</span></summary>
+                    <div class="m1-goal-accordion-content">
+                        <p><strong>Penjelasan:</strong> Lingkungan yang rapi, aman, dan nyaman menumbuhkan semangat kerja, menyelaraskan pekerja dengan alat dan lingkungannya, serta mendorong keterlibatan aktif dalam budaya keselamatan.</p>
+                        <p><strong>Contoh:</strong> Mengadakan safety briefing sebelum shift dan membuka ruang bagi pekerja untuk melaporkan near-miss agar mereka merasa dilibatkan dalam menjaga keselamatan tim.</p>
+                    </div>
+                </details>
+                <details class="acc">
+                    <summary class="m1-sb-tab m1-goal-item" aria-haspopup="dialog" aria-controls="m1-goal-dialog" aria-pressed="false"><span class="m1-sb-tab-num">6</span><span class="m1-goal-item-copy">Mencegah gangguan kerja akibat kondisi dan lingkungan kerja</span><span class="m1-goal-read-state" aria-label="Belum dibaca">Belum dibaca</span></summary>
+                    <div class="m1-goal-accordion-content">
+                        <p><strong>Penjelasan:</strong> Pengendalian bahaya fisika, kimia, biologi, dan ergonomi mencegah gangguan kesehatan serta penyakit akibat kerja yang dapat menghambat kelancaran tugas.</p>
+                        <p><strong>Contoh:</strong> Memastikan penerangan gudang cukup, menjaga ventilasi, segera membersihkan tumpahan oli, dan mewajibkan masker serta kacamata safety saat menangani material berdebu.</p>
+                    </div>
+                </details>
+                <details class="acc">
+                    <summary class="m1-sb-tab m1-goal-item" aria-haspopup="dialog" aria-controls="m1-goal-dialog" aria-pressed="false"><span class="m1-sb-tab-num">7</span><span class="m1-goal-item-copy">Memberikan rasa aman dan terlindungi saat bekerja</span><span class="m1-goal-read-state" aria-label="Belum dibaca">Belum dibaca</span></summary>
+                    <div class="m1-goal-accordion-content">
+                        <p><strong>Penjelasan:</strong> Jaminan perlindungan, fasilitas keselamatan yang lengkap, dan prosedur tanggap darurat yang jelas membuat karyawan tenang, mengurangi kecemasan akan kecelakaan, dan membantu mereka fokus.</p>
+                        <p><strong>Contoh:</strong> Memasang rambu dan jalur evakuasi bebas hambatan, menyediakan P3K serta APAR yang mudah dijangkau, dan mewajibkan kontak mata dengan operator forklift sebelum melintasi jalurnya.</p>
+                    </div>
+                </details>
+            </div>
+        </main>
+        <dialog id="m1-goal-dialog" class="m1-goal-dialog" aria-labelledby="m1-goal-dialog-title">
+            <div class="m1-goal-dialog-panel">
+                <div class="m1-goal-dialog-heading">
+                    <h2 id="m1-goal-dialog-title"></h2>
+                    <button class="m1-goal-dialog-close" type="button" aria-label="Tutup penjelasan">&times;</button>
+                </div>
+                <div id="m1-goal-dialog-content" class="m1-goal-dialog-content"></div>
+            </div>
+        </dialog>
+        <div class="actions split duo-action-bar">
+            <button class="btn btn-duo-back" type="button" data-go="scene-03">
+                <svg style="width:18px;height:18px;min-width:18px;display:block;flex-shrink:0;" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                    <line x1="19" y1="12" x2="5" y2="12"></line>
+                    <polyline points="12 19 5 12 12 5"></polyline>
+                </svg>
+                <span>Kembali</span>
+            </button>
+            <button class="btn btn-primary btn-duo-next" type="button" data-go="scene-04" data-mark="1:tujuan">
+                <span>Lanjut</span>
+                <svg style="width:18px;height:18px;min-width:18px;display:block;flex-shrink:0;" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                    <line x1="5" y1="12" x2="19" y2="12"></line>
+                    <polyline points="12 5 19 12 12 19"></polyline>
+                </svg>
+            </button>
         </div>
     </div>
 </section>
 
-<!-- SCENE 4: LANDASAN HUKUM & REGULASI -->
+<!-- SCENE 4: LANDASAN HUKUM -->
 <section id="scene-04" class="scene">
     <header class="app-bar">
         <div class="brand">K3 BONGKAR MUAT</div>
-        <span class="crumb">Modul 1 &middot; Landasan Hukum &amp; Regulasi</span>
+        <span class="crumb">Modul 1 &middot; Landasan Hukum</span>
         
-        <!-- Widget Progres Real-Time -->
         <div style="display:flex; align-items:center; gap:8px; font-size:13px; background:rgba(255,255,255,0.15); padding:4px 12px; border-radius:20px;">
             <span>Progres: <strong data-mod-pct="1">0%</strong></span>
             <div class="bar" style="width:80px; height:6px; margin:0;"><span data-mod-fill="1"></span></div>
         </div>
 
         <div class="app-nav">
-            <button class="btn btn-ghost" id="btn-sound" type="button" title="Suara On/Off">🔊 Sound</button>
+            <button class="btn btn-ghost btn-sound" id="btn-sound" type="button" title="Suara On/Off" aria-label="Suara On/Off">🔊</button>
             <button class="btn btn-primary" type="button" data-go="scene-05">Kuis</button>
-            <button class="btn btn-ghost" type="button" data-go="scene-02">Menu</button>
+            <button class="btn btn-menu" type="button" data-go="scene-02" title="Menu Utama" aria-label="Menu Utama">
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                    <line x1="3" y1="6" x2="21" y2="6"></line>
+                    <line x1="3" y1="12" x2="21" y2="12"></line>
+                    <line x1="3" y1="18" x2="21" y2="18"></line>
+                </svg>
+            </button>
         </div>
     </header>
-    <div class="page">
-        <div class="eyebrow">Modul 1 &middot; Bagian 3 dari 3</div>
-        <div class="cols">
+    <div class="page module-layout">
+        <nav class="m1-sb-tabs" aria-label="Halaman materi Modul 1">
+            <button class="m1-sb-tab" type="button" data-go="scene-03"><span class="m1-sb-tab-num">1</span><span>Pengertian</span></button>
+            <button class="m1-sb-tab" type="button" data-go="scene-03b"><span class="m1-sb-tab-num">2</span><span>Tujuan K3</span></button>
+            <button class="m1-sb-tab" type="button" data-go="scene-04" aria-current="page"><span class="m1-sb-tab-num">3</span><span>Landasan Hukum</span></button>
+            <button class="m1-sb-tab" type="button" data-go="scene-04b"><span class="m1-sb-tab-num">4</span><span>Regulasi Teknis</span></button>
+        </nav>
+        <div class="module-layout-heading m1-law-heading">
             <div>
-                <h2>Landasan Hukum</h2>
-                <details class="acc"><summary>1. UUD 1945 Pasal 27 ayat (2)</summary><p>Hak atas pekerjaan dan penghidupan yang layak bagi kemanusiaan.</p></details>
-                <details class="acc"><summary>2. UUD 1945 Pasal 28D ayat (2)</summary><p>Hak atas perlakuan yang adil dan layak dalam hubungan kerja.</p></details>
-                <details class="acc"><summary>3. UU No. 1 Tahun 1970</summary><p>Dasar utama penyelenggaraan K3 untuk mencegah kecelakaan kerja.</p></details>
-                <details class="acc"><summary>4. UU No. 13 Tahun 2003</summary><p>Mengatur hak pekerja atas perlindungan K3.</p></details>
-                <details class="acc"><summary>5. UU No. 6 Tahun 2023</summary><p>Memuat ketentuan ketenagakerjaan dan perlindungan tenaga kerja.</p></details>
+                <div class="eyebrow">Modul 1 &middot; Bagian 3 dari 4</div>
+                <h1>Landasan Hukum K3</h1>
+                <p class="m1-law-lead">Pilih salah satu dari lima landasan hukum untuk melihat makna dan penerapannya dalam K3.</p>
             </div>
-            <div>
-                <h2>Regulasi Teknis</h2>
-                <p class="fine">Klik kartu untuk balik dan lihat detail penjelasan.</p>
-                <div class="flip-grid">
-                    <button class="flip" type="button" aria-pressed="false"><span class="flip-in"><span class="flip-face flip-front"><strong>PP 50/2012</strong><small>SMK3</small></span><span class="flip-face flip-back">Sistem Manajemen K3: Mengatur penerapan SMK3 secara sistematis.</span></span></button>
-                    <button class="flip" type="button" aria-pressed="false"><span class="flip-in"><span class="flip-face flip-front"><strong>Permenaker 5/2018</strong><small>Lingkungan Kerja</small></span><span class="flip-face flip-back">Persyaratan K3 lingkungan kerja (fisika, kimia, ergonomi, dll).</span></span></button>
-                    <button class="flip" type="button" aria-pressed="false"><span class="flip-in"><span class="flip-face flip-front"><strong>Permenaker 9/2016</strong><small>Ketinggian</small></span><span class="flip-face flip-back">K3 pekerjaan pada posisi yang berisiko jatuh dari ketinggian.</span></span></button>
-                    <button class="flip" type="button" aria-pressed="false"><span class="flip-in"><span class="flip-face flip-front"><strong>Permenaker 8/2020</strong><small>Pesawat Angkat &amp; Angkut</small></span><span class="flip-face flip-back">Persyaratan alat angkat (crane, forklift) agar risiko aman.</span></span></button>
+            <div class="m1-law-progress" aria-live="polite">
+                <span id="m1-law-progress-text">1 / 5 Landasan</span>
+                <div id="m1-law-progress-dots" class="m1-law-progress-dots" aria-hidden="true">
+                    <span class="done"></span><span></span><span></span><span></span><span></span>
                 </div>
             </div>
         </div>
-        <div class="actions split">
-            <button class="btn btn-secondary" type="button" data-go="scene-03b">&larr; Tujuan K3</button>
-            <button class="btn btn-primary" type="button" data-go="scene-05" data-mark="1:landasan">Mulai Kuis Formatif &rarr;</button>
+        <main class="m1-law-layout" aria-label="Materi landasan hukum K3">
+            <article class="m1-law-detail" aria-live="polite" aria-atomic="true">
+                <div class="m1-law-detail-head">
+                    <span id="m1-law-number" class="m1-law-number">1</span>
+                    <div>
+                        <span id="m1-law-tag" class="m1-law-tag">Landasan 1 dari 5</span>
+                        <h2 id="m1-law-title">UUD 1945 Pasal 27 ayat (2)</h2>
+                    </div>
+                </div>
+                <p id="m1-law-overview">Pasal 27 ayat (2) menyatakan bahwa tiap warga negara berhak atas pekerjaan dan penghidupan yang layak bagi kemanusiaan. Jaminan ini menjadi dasar bahwa pekerjaan harus berlangsung dalam kondisi yang manusiawi, termasuk perlindungan dari bahaya yang dapat mencederai atau mengganggu kesehatan.</p>
+                <div class="m1-law-key-points">
+                    <strong>Relevansi bagi penerapan K3</strong>
+                    <ul id="m1-law-points">
+                        <li>K3 membantu mewujudkan lingkungan kerja yang aman dan layak, bukan sekadar memenuhi formalitas.</li>
+                        <li>Pengendalian bahaya perlu dilakukan sebelum pekerjaan dimulai dan dijaga selama pekerjaan berlangsung.</li>
+                        <li>Di area bongkar muat, contohnya memisahkan jalur pejalan kaki dan forklift serta menyediakan APD sesuai risiko.</li>
+                    </ul>
+                </div>
+            </article>
+            <nav id="m1-law-steps" class="m1-law-steps" aria-label="Pilih landasan hukum"></nav>
+        </main>
+        <div class="actions split duo-action-bar">
+            <button class="btn btn-duo-back" type="button" data-go="scene-03b">
+                <svg style="width:18px;height:18px;min-width:18px;display:block;flex-shrink:0;" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                    <line x1="19" y1="12" x2="5" y2="12"></line>
+                    <polyline points="12 19 5 12 12 5"></polyline>
+                </svg>
+                <span>Kembali</span>
+            </button>
+            <button id="m1-law-next" class="btn btn-primary btn-duo-next" type="button" data-go="scene-04b" data-mark="1:landasan" disabled>
+                <span>Lanjut</span>
+                <svg style="width:18px;height:18px;min-width:18px;display:block;flex-shrink:0;" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                    <line x1="5" y1="12" x2="19" y2="12"></line>
+                    <polyline points="12 5 19 12 12 19"></polyline>
+                </svg>
+            </button>
+        </div>
+    </div>
+</section>
+
+<!-- SCENE 4B: REGULASI TEKNIS -->
+<section id="scene-04b" class="scene">
+    <header class="app-bar">
+        <div class="brand">K3 BONGKAR MUAT</div>
+        <span class="crumb">Modul 1 &middot; Regulasi Teknis</span>
+
+        <div style="display:flex; align-items:center; gap:8px; font-size:13px; background:rgba(255,255,255,0.15); padding:4px 12px; border-radius:20px;">
+            <span>Progres: <strong data-mod-pct="1">0%</strong></span>
+            <div class="bar" style="width:80px; height:6px; margin:0;"><span data-mod-fill="1"></span></div>
+        </div>
+
+        <div class="app-nav">
+            <button class="btn btn-ghost btn-sound" id="btn-sound" type="button" title="Suara On/Off" aria-label="Suara On/Off">🔊</button>
+            <button class="btn btn-primary" type="button" data-go="scene-05">Kuis</button>
+            <button class="btn btn-menu" type="button" data-go="scene-02" title="Menu Utama" aria-label="Menu Utama">
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                    <line x1="3" y1="6" x2="21" y2="6"></line>
+                    <line x1="3" y1="12" x2="21" y2="12"></line>
+                    <line x1="3" y1="18" x2="21" y2="18"></line>
+                </svg>
+            </button>
+        </div>
+    </header>
+    <div class="page module-layout">
+        <nav class="m1-sb-tabs" aria-label="Halaman materi Modul 1">
+            <button class="m1-sb-tab" type="button" data-go="scene-03"><span class="m1-sb-tab-num">1</span><span>Pengertian</span></button>
+            <button class="m1-sb-tab" type="button" data-go="scene-03b"><span class="m1-sb-tab-num">2</span><span>Tujuan K3</span></button>
+            <button class="m1-sb-tab" type="button" data-go="scene-04"><span class="m1-sb-tab-num">3</span><span>Landasan Hukum</span></button>
+            <button class="m1-sb-tab" type="button" data-go="scene-04b" aria-current="page"><span class="m1-sb-tab-num">4</span><span>Regulasi Teknis</span></button>
+        </nav>
+        <div class="module-layout-heading m1-law-heading">
+            <div>
+                <div class="eyebrow">Modul 1 &middot; Bagian 4 dari 4</div>
+                <h1>Regulasi Teknis K3</h1>
+                <p class="m1-law-lead">Pilih salah satu dari empat regulasi untuk melihat pengaturan dan penerapannya dalam K3.</p>
+            </div>
+            <div class="m1-law-progress" aria-live="polite">
+                <span id="m1-reg-progress-text">1 / 4 Regulasi</span>
+                <div id="m1-reg-progress-dots" class="m1-law-progress-dots" aria-hidden="true">
+                    <span class="done"></span><span></span><span></span><span></span>
+                </div>
+            </div>
+        </div>
+        <main class="m1-law-layout" aria-label="Materi regulasi teknis K3">
+            <article class="m1-law-detail" aria-live="polite" aria-atomic="true">
+                <div class="m1-law-detail-head">
+                    <span id="m1-reg-number" class="m1-law-number">1</span>
+                    <div>
+                        <span id="m1-reg-tag" class="m1-law-tag">Regulasi 1 dari 4</span>
+                        <h2 id="m1-reg-title">PP No. 50 Tahun 2012 tentang Penerapan SMK3</h2>
+                    </div>
+                </div>
+                <p id="m1-reg-overview">Peraturan ini mengatur penerapan Sistem Manajemen Keselamatan dan Kesehatan Kerja (SMK3) secara sistematis di perusahaan agar K3 menjadi bagian dari pengelolaan perusahaan sehari-hari.</p>
+                <div class="m1-law-key-points">
+                    <strong>Pokok pengaturan dan contoh</strong>
+                    <ul id="m1-reg-points">
+                        <li>Tahapannya meliputi kebijakan, perencanaan, pelaksanaan, pemantauan dan evaluasi, serta tindakan perbaikan.</li>
+                        <li>Contoh: hasil inspeksi alat dan laporan insiden ditindaklanjuti melalui rencana perbaikan K3.</li>
+                    </ul>
+                </div>
+            </article>
+            <nav id="m1-reg-steps" class="m1-law-steps" aria-label="Pilih regulasi teknis K3"></nav>
+        </main>
+        <div class="actions split duo-action-bar">
+            <button class="btn btn-duo-back" type="button" data-go="scene-04">
+                <svg style="width:18px;height:18px;min-width:18px;display:block;flex-shrink:0;" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                    <line x1="19" y1="12" x2="5" y2="12"></line>
+                    <polyline points="12 19 5 12 12 5"></polyline>
+                </svg>
+                <span>Kembali</span>
+            </button>
+            <button id="m1-reg-next" class="btn btn-primary btn-duo-next" type="button" data-go="scene-05" data-mark="1:regulasi" disabled>
+                <span>Lanjut ke Kuis</span>
+                <svg style="width:18px;height:18px;min-width:18px;display:block;flex-shrink:0;" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                    <line x1="5" y1="12" x2="19" y2="12"></line>
+                    <polyline points="12 5 19 12 12 19"></polyline>
+                </svg>
+            </button>
         </div>
     </div>
 </section>
@@ -148,16 +429,21 @@
         <div class="brand">K3 BONGKAR MUAT</div>
         <span class="crumb">Modul 1 &middot; Kuis Formatif</span>
         
-        <!-- Widget Progres Real-Time -->
         <div style="display:flex; align-items:center; gap:8px; font-size:13px; background:rgba(255,255,255,0.15); padding:4px 12px; border-radius:20px;">
             <span>Progres: <strong data-mod-pct="1">0%</strong></span>
             <div class="bar" style="width:80px; height:6px; margin:0;"><span data-mod-fill="1"></span></div>
         </div>
 
         <div class="app-nav">
-            <button class="btn btn-ghost" id="btn-sound" type="button" title="Suara On/Off">🔊 Sound</button>
-            <button class="btn btn-ghost" type="button" data-go="scene-04">&larr; Materi</button>
-            <button class="btn btn-ghost" type="button" data-go="scene-02">Menu</button>
+            <button class="btn btn-ghost btn-sound" id="btn-sound" type="button" title="Suara On/Off" aria-label="Suara On/Off">🔊</button>
+            <button class="btn btn-ghost" type="button" data-go="scene-04b">Kembali</button>
+            <button class="btn btn-menu" type="button" data-go="scene-02" title="Menu Utama" aria-label="Menu Utama">
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                    <line x1="3" y1="6" x2="21" y2="6"></line>
+                    <line x1="3" y1="12" x2="21" y2="12"></line>
+                    <line x1="3" y1="18" x2="21" y2="18"></line>
+                </svg>
+            </button>
         </div>
     </header>
     <div class="page narrow"><div id="quiz-m1"></div></div>
@@ -167,5 +453,290 @@
     <source src="assets/audio/bgm.mp3" type="audio/mpeg">
 </audio>
 <script src="js/app.js"></script>
+<script>
+document.addEventListener("click", (e) => {
+    const pill = e.target.closest("#scene-03 .m1-sb-pill");
+    if (!pill) return;
+    const container = pill.closest(".m1-sb-interactive");
+    const textEl = container?.querySelector("#m1-std-text");
+    const badgeEl = container?.querySelector("#m1-std-badge");
+
+    container?.querySelectorAll(".m1-sb-pill").forEach((btn) => {
+        const isTarget = btn === pill;
+        btn.classList.toggle("active", isTarget);
+        btn.setAttribute("aria-selected", isTarget ? "true" : "false");
+    });
+
+    if (container && pill.dataset.pointer) {
+        container.style.setProperty("--pointer-x", pill.dataset.pointer);
+    }
+    if (badgeEl && pill.dataset.stdBadge) {
+        badgeEl.textContent = pill.dataset.stdBadge;
+    }
+    if (textEl && pill.dataset.stdText) {
+        textEl.textContent = pill.dataset.stdText;
+    }
+});
+
+const lawBases = [
+    {
+        title: "UUD 1945 Pasal 27 ayat (2)",
+        overview: "Pasal 27 ayat (2) menyatakan bahwa tiap warga negara berhak atas pekerjaan dan penghidupan yang layak bagi kemanusiaan. Jaminan ini menjadi dasar bahwa pekerjaan harus berlangsung dalam kondisi yang manusiawi, termasuk perlindungan dari bahaya yang dapat mencederai atau mengganggu kesehatan.",
+        points: [
+            "K3 membantu mewujudkan lingkungan kerja yang aman dan layak, bukan sekadar memenuhi formalitas.",
+            "Pengendalian bahaya perlu dilakukan sebelum pekerjaan dimulai dan dijaga selama pekerjaan berlangsung.",
+            "Di area bongkar muat, contohnya memisahkan jalur pejalan kaki dan forklift serta menyediakan APD sesuai risiko."
+        ]
+    },
+    {
+        title: "UUD 1945 Pasal 28D ayat (2)",
+        overview: "Pasal 28D ayat (2) menjamin hak setiap orang untuk bekerja serta memperoleh imbalan dan perlakuan yang adil dan layak dalam hubungan kerja. Perlindungan keselamatan dan kesehatan merupakan bagian penting dari hubungan kerja yang menghargai hak serta martabat pekerja.",
+        points: [
+            "Aturan keselamatan, pelatihan, dan fasilitas K3 perlu disampaikan dengan jelas kepada pekerja.",
+            "Perlindungan dan prosedur aman diterapkan secara konsisten bagi semua orang yang menghadapi bahaya kerja.",
+            "Pekerja perlu mendapat ruang untuk melaporkan kondisi tidak aman tanpa mengabaikan keselamatan dirinya."
+        ]
+    },
+    {
+        title: "UU No. 1 Tahun 1970 tentang Keselamatan Kerja",
+        overview: "Undang-undang ini menjadi dasar utama penyelenggaraan keselamatan kerja di Indonesia. Cakupannya menekankan pencegahan kecelakaan melalui pengaturan kondisi tempat kerja, penggunaan peralatan, serta tanggung jawab pihak-pihak yang berada di tempat kerja.",
+        points: [
+            "Bahaya kerja perlu dikenali dan dikendalikan sebelum menimbulkan kecelakaan atau penyakit akibat kerja.",
+            "Pengamanan mesin dan alat, penyediaan APD, serta instruksi kerja yang aman menjadi bagian dari upaya pencegahan.",
+            "Dalam bongkar muat, pemeriksaan forklift dan pengaturan jalur kendaraan membantu mencegah tabrakan serta insiden muatan."
+        ]
+    },
+    {
+        title: "UU No. 13 Tahun 2003 tentang Ketenagakerjaan",
+        overview: "Undang-undang Ketenagakerjaan memuat hak pekerja untuk memperoleh perlindungan atas keselamatan dan kesehatan kerja. Pasal 86 membahas perlindungan tersebut, sedangkan Pasal 87 mengatur penerapan Sistem Manajemen K3 yang terintegrasi dengan sistem manajemen perusahaan.",
+        points: [
+            "K3 perlu dikelola sebagai bagian dari kegiatan perusahaan, bukan hanya tindakan saat terjadi kecelakaan.",
+            "Perencanaan, pelaksanaan, pemeriksaan, dan perbaikan K3 membantu menjaga perlindungan pekerja secara berkelanjutan.",
+            "Perusahaan dapat menerjemahkannya melalui prosedur kerja, pelatihan, pemeriksaan peralatan, dan evaluasi risiko."
+        ]
+    },
+    {
+        title: "UU No. 6 Tahun 2023 tentang Cipta Kerja",
+        overview: "UU ini menetapkan Perppu No. 2 Tahun 2022 tentang Cipta Kerja menjadi undang-undang dan mengubah sejumlah ketentuan ketenagakerjaan. Perlindungan pekerja tetap perlu dipahami bersama UU Ketenagakerjaan dan aturan K3 terkait.",
+        points: [
+            "Kebijakan perusahaan perlu mengikuti ketentuan ketenagakerjaan dan K3 yang berlaku.",
+            "Perubahan aturan tidak menghapus kewajiban mengendalikan bahaya dan melindungi pekerja.",
+            "Prosedur bongkar muat harus selaras dengan aturan teknis alat dan lingkungan kerja."
+        ]
+    }
+];
+
+const lawStepWrap = document.getElementById("m1-law-steps");
+const lawNumber = document.getElementById("m1-law-number");
+const lawTag = document.getElementById("m1-law-tag");
+const lawTitle = document.getElementById("m1-law-title");
+const lawOverview = document.getElementById("m1-law-overview");
+const lawPoints = document.getElementById("m1-law-points");
+const lawProgressText = document.getElementById("m1-law-progress-text");
+const lawProgressDots = document.querySelectorAll("#m1-law-progress-dots span");
+const lawNextButton = document.getElementById("m1-law-next");
+
+if (lawStepWrap && lawNumber && lawTag && lawTitle && lawOverview && lawPoints && lawProgressText && lawNextButton) {
+    const lawSeen = new Set();
+    const lawStepButtons = lawBases.map((law, index) => {
+        const button = document.createElement("button");
+        button.type = "button";
+        button.className = "m1-law-step";
+        button.setAttribute("aria-pressed", "false");
+        button.dataset.lawIndex = String(index);
+        button.addEventListener("click", () => showLaw(index));
+        lawStepWrap.appendChild(button);
+        return button;
+    });
+
+    function showLaw(index) {
+        const law = lawBases[index];
+        if (!law) {
+            console.error("Landasan hukum K3 tidak ditemukan.", index);
+            return;
+        }
+
+        lawSeen.add(index);
+        lawNumber.textContent = String(index + 1);
+        lawTag.textContent = `Landasan ${index + 1} dari ${lawBases.length}`;
+        lawTitle.textContent = law.title;
+        lawOverview.textContent = law.overview;
+        lawPoints.replaceChildren(...law.points.map((point) => {
+            const item = document.createElement("li");
+            item.textContent = point;
+            return item;
+        }));
+
+        lawStepButtons.forEach((button, buttonIndex) => {
+            const isActive = buttonIndex === index;
+            const hasBeenRead = lawSeen.has(buttonIndex);
+            button.classList.toggle("active", isActive);
+            button.classList.toggle("seen", hasBeenRead);
+            button.setAttribute("aria-pressed", String(isActive));
+            button.setAttribute("aria-label", `${buttonIndex + 1}. ${lawBases[buttonIndex].title}, ${hasBeenRead ? "sudah dibaca" : "belum dibaca"}`);
+            button.textContent = `${buttonIndex + 1}. ${lawBases[buttonIndex].title}`;
+        });
+
+        lawProgressText.textContent = `${lawSeen.size} / ${lawBases.length} Landasan`;
+        lawProgressDots.forEach((dot, dotIndex) => dot.classList.toggle("done", lawSeen.has(dotIndex)));
+        lawNextButton.disabled = lawSeen.size !== lawBases.length;
+    }
+
+    showLaw(0);
+} else {
+    console.error("Kontrol materi landasan hukum K3 tidak lengkap.");
+}
+
+const regulations = [
+    {
+        title: "PP No. 50 Tahun 2012 tentang Penerapan SMK3",
+        overview: "Peraturan Pemerintah ini mengatur penerapan Sistem Manajemen Keselamatan dan Kesehatan Kerja (SMK3) secara sistematis di perusahaan. Tujuannya agar K3 menjadi bagian dari pengelolaan perusahaan sehari-hari, bukan hanya dilakukan setelah terjadi kecelakaan.",
+        points: [
+            "Tahapan utama meliputi penetapan kebijakan, perencanaan, pelaksanaan rencana, pemantauan dan evaluasi kinerja, serta tindakan perbaikan.",
+            "Contoh: hasil inspeksi alat dan laporan insiden ditindaklanjuti melalui rencana perbaikan K3."
+        ]
+    },
+    {
+        title: "Permenaker No. 5 Tahun 2018 tentang K3 Lingkungan Kerja",
+        overview: "Peraturan ini mengatur persyaratan K3 lingkungan kerja dan pengendalian faktor yang dapat memengaruhi keselamatan maupun kesehatan pekerja. Cakupannya meliputi faktor fisika, kimia, biologi, ergonomi, dan psikologi.",
+        points: [
+            "Pengendalian memperhatikan kondisi seperti kebisingan, pencahayaan, suhu, kualitas udara, serta paparan bahan kimia.",
+            "Contoh: menjaga pencahayaan gudang memadai, mengendalikan kebisingan, dan memastikan bahan kimia ditangani dengan perlindungan yang sesuai."
+        ]
+    },
+    {
+        title: "Permenaker No. 9 Tahun 2016 tentang K3 Pekerjaan pada Ketinggian",
+        overview: "Peraturan ini mengatur keselamatan pekerja yang melakukan pekerjaan pada tempat atau posisi dengan risiko jatuh dari ketinggian. Pengendalian mencakup persyaratan kerja, peralatan pelindung, sistem pengamanan, dan kompetensi pekerja.",
+        points: [
+            "Sebelum bekerja, risiko jatuh perlu dikendalikan melalui perencanaan dan sistem perlindungan yang sesuai dengan kondisi pekerjaan.",
+            "Contoh: saat bekerja di atas truk atau struktur tinggi, siapkan akses aman dan gunakan sistem pelindung jatuh sesuai kebutuhan."
+        ]
+    },
+    {
+        title: "Permenaker No. 8 Tahun 2020 tentang K3 Pesawat Angkat dan Pesawat Angkut",
+        overview: "Peraturan ini mengatur persyaratan K3 untuk penggunaan pesawat angkat dan pesawat angkut, seperti crane, forklift, conveyor, dan peralatan sejenis. Pengaturannya mencakup persyaratan alat, pemeriksaan dan pengujian, pengoperasian, serta kompetensi tenaga kerja.",
+        points: [
+            "Pemeriksaan dan pengujian alat, prosedur pengoperasian, serta kompetensi operator merupakan bagian penting dari pengendalian risiko.",
+            "Contoh: operator forklift memeriksa kondisi alat sebelum digunakan dan mematuhi batas beban serta prosedur operasi."
+        ]
+    }
+];
+
+const regulationStepWrap = document.getElementById("m1-reg-steps");
+const regulationNumber = document.getElementById("m1-reg-number");
+const regulationTag = document.getElementById("m1-reg-tag");
+const regulationTitle = document.getElementById("m1-reg-title");
+const regulationOverview = document.getElementById("m1-reg-overview");
+const regulationPoints = document.getElementById("m1-reg-points");
+const regulationProgressText = document.getElementById("m1-reg-progress-text");
+const regulationProgressDots = document.querySelectorAll("#m1-reg-progress-dots span");
+const regulationNextButton = document.getElementById("m1-reg-next");
+
+if (regulationStepWrap && regulationNumber && regulationTag && regulationTitle && regulationOverview && regulationPoints && regulationProgressText && regulationNextButton) {
+    const regulationSeen = new Set();
+    const regulationStepButtons = regulations.map((regulation, index) => {
+        const button = document.createElement("button");
+        button.type = "button";
+        button.className = "m1-law-step";
+        button.setAttribute("aria-pressed", "false");
+        button.addEventListener("click", () => showRegulation(index));
+        regulationStepWrap.appendChild(button);
+        return button;
+    });
+
+    function showRegulation(index) {
+        const regulation = regulations[index];
+        if (!regulation) {
+            console.error("Regulasi teknis K3 tidak ditemukan.", index);
+            return;
+        }
+
+        regulationSeen.add(index);
+        regulationNumber.textContent = String(index + 1);
+        regulationTag.textContent = `Regulasi ${index + 1} dari ${regulations.length}`;
+        regulationTitle.textContent = regulation.title;
+        regulationOverview.textContent = regulation.overview;
+        regulationPoints.replaceChildren(...regulation.points.map((point) => {
+            const item = document.createElement("li");
+            item.textContent = point;
+            return item;
+        }));
+
+        regulationStepButtons.forEach((button, buttonIndex) => {
+            const isActive = buttonIndex === index;
+            const hasBeenRead = regulationSeen.has(buttonIndex);
+            button.classList.toggle("active", isActive);
+            button.classList.toggle("seen", hasBeenRead);
+            button.setAttribute("aria-pressed", String(isActive));
+            button.setAttribute("aria-label", `${buttonIndex + 1}. ${regulations[buttonIndex].title}, ${hasBeenRead ? "sudah dibaca" : "belum dibaca"}`);
+            button.textContent = `${buttonIndex + 1}. ${regulations[buttonIndex].title}`;
+        });
+
+        regulationProgressText.textContent = `${regulationSeen.size} / ${regulations.length} Regulasi`;
+        regulationProgressDots.forEach((dot, dotIndex) => dot.classList.toggle("done", regulationSeen.has(dotIndex)));
+        regulationNextButton.disabled = regulationSeen.size !== regulations.length;
+    }
+
+    showRegulation(0);
+} else {
+    console.error("Kontrol materi regulasi teknis K3 tidak lengkap.");
+}
+
+const goalDialog = document.getElementById("m1-goal-dialog");
+const goalDialogTitle = document.getElementById("m1-goal-dialog-title");
+const goalDialogContent = document.getElementById("m1-goal-dialog-content");
+const goalDialogClose = goalDialog?.querySelector(".m1-goal-dialog-close");
+
+document.addEventListener("click", (e) => {
+    const trigger = e.target.closest("#scene-03b .m1-goal-accordion-scroll summary");
+    if (!trigger) return;
+
+    e.preventDefault();
+    const content = trigger.parentElement?.querySelector(".m1-goal-accordion-content");
+    const number = trigger.querySelector(".m1-sb-tab-num")?.textContent.trim();
+    const title = trigger.querySelector(".m1-goal-item-copy")?.textContent.trim();
+    if (!goalDialog || !goalDialogTitle || !goalDialogContent || !content || !number || !title) {
+        console.error("Konten dialog tujuan K3 tidak lengkap.", trigger);
+        return;
+    }
+
+    goalDialogTitle.textContent = `${number}. ${title}`;
+    goalDialogContent.replaceChildren(...Array.from(content.children, (child) => child.cloneNode(true)));
+    trigger.setAttribute("aria-pressed", "true");
+    const readState = trigger.querySelector(".m1-goal-read-state");
+    if (readState) {
+        readState.textContent = "Sudah dibaca";
+        readState.setAttribute("aria-label", "Sudah dibaca");
+    }
+    goalDialog.showModal();
+});
+
+if (goalDialog && goalDialogClose) {
+    goalDialogClose.addEventListener("click", () => goalDialog.close());
+    goalDialog.addEventListener("keydown", (e) => {
+        if (e.key === "Escape") {
+            e.preventDefault();
+            goalDialog.close();
+        }
+    });
+    goalDialog.addEventListener("click", (e) => {
+        if (e.target === goalDialog) goalDialog.close();
+    });
+}
+
+document.addEventListener("keydown", (e) => {
+    if (e.target.matches("input, textarea, select")) return;
+    if (goalDialog?.open || e.target.closest("#scene-03b .m1-goal-accordion-scroll summary")) return;
+    const activeScene = document.querySelector(".scene.active");
+    if (!activeScene || !["scene-03", "scene-03b", "scene-04", "scene-04b"].includes(activeScene.id)) return;
+    if (e.key === "ArrowRight" || e.key === "Enter") {
+        const nextBtn = activeScene.querySelector(".btn-duo-next, .m1-sb-btn-next");
+        if (nextBtn) { e.preventDefault(); nextBtn.click(); }
+    } else if (e.key === "ArrowLeft") {
+        const backBtn = activeScene.querySelector(".btn-duo-back, .m1-sb-btn-back");
+        if (backBtn) { e.preventDefault(); backBtn.click(); }
+    }
+});
+</script>
 </body>
 </html>
