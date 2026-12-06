@@ -7473,8 +7473,8 @@ body .app-bar .score-trophy-icon {
 .module-page #scene-09 .risk-image-art {
     display: grid;
     flex: 0 0 auto;
-    width: clamp(40px, 7vh, 58px);
-    height: clamp(40px, 7vh, 58px);
+    width: clamp(60px, 10vh, 70px);
+    height: clamp(60px, 10vh, 70px);
     place-items: center;
 }
 
