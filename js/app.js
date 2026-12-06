@@ -8,7 +8,7 @@ const MODULES = {
     1: ['pengertian', 'tujuan', 'landasan', 'regulasi', 'kuis'],
     2: ['hvr', 'tahap', 'temukan', 'risiko', 'kendali', 'near', 'kuis'],
     3: ['apd-lihat', 'apd-latihan', 'kuis'],
-    4: ['prosedur', 'skenario']
+    4: ['prosedur', 'skenario', 'kuis']
 };
 const STORE = 'k3-bongkar-muat-progress';
 const QUIZ_STORE = 'k3-bongkar-muat-quiz-results';
@@ -237,6 +237,7 @@ const SCENE_FILE_MAP = {
     'scene-14': 'modul4.html',
     'scene-15': 'modul4.html#scene-15',
     'scene-16': 'modul4.html#scene-16',
+    'scene-16q': 'modul4.html#scene-16q',
     'scene-game': 'game.html'
 };
 
@@ -330,6 +331,18 @@ const QUIZ_PREP_CONFIG = {
         ],
         btnStart: 'MULAI KUIS',
         btnBack: 'Kembali ke Latihan APD'
+    },
+    'scene-16q': {
+        title: 'K3 BONGKAR MUAT',
+        subtitle: 'LEVEL 4: KUIS FORMATIF MODUL 4',
+        head: 'Petunjuk Kuis',
+        rules: [
+            'Jawab <b>5 soal pilihan ganda</b> tentang prosedur kerja aman bongkar muat.',
+            'Pilih satu jawaban paling tepat pada setiap pertanyaan.',
+            'Selesaikan kuis dengan minimal 3 jawaban benar untuk menuntaskan Modul 4.'
+        ],
+        btnStart: 'MULAI KUIS',
+        btnBack: 'Kembali ke Skenario'
     },
     'scene-18': {
         title: 'K3 BONGKAR MUAT',
@@ -737,17 +750,49 @@ function initSideMenu() {
                 <button type="button" data-menu-action="home"><span aria-hidden="true">⌂</span> Beranda</button>
                 <button type="button" data-menu-action="cover"><span aria-hidden="true">←</span> Cover / Mulai</button>
                 <button type="button" data-menu-action="profile"><span aria-hidden="true">♙</span> Profil Peserta</button>
+                <button type="button" data-menu-action="objectives"><span aria-hidden="true">◎</span> Tujuan</button>
                 <button type="button" data-menu-action="map"><span aria-hidden="true">▦</span> Peta Belajar</button>
                 <button type="button" data-menu-action="developers"><span aria-hidden="true">✦</span> Pengembang</button>
             </nav>
         </aside>`;
     document.body.appendChild(layer);
 
+    const objectivesDialog = document.createElement('dialog');
+    objectivesDialog.id = 'objectives-dialog';
+    objectivesDialog.className = 'objectives-dialog';
+    objectivesDialog.setAttribute('aria-labelledby', 'objectives-title');
+    objectivesDialog.innerHTML = `
+        <div class="dlg objectives-content">
+            <div class="dlg-head">
+                <h2 id="objectives-title">Tujuan</h2>
+                <button class="dlg-close" type="button" aria-label="Tutup">&times;</button>
+            </div>
+            <section class="objectives-section" aria-labelledby="objectives-general-title">
+                <h3 id="objectives-general-title">Tujuan Umum</h3>
+                <p>Meningkatkan pemahaman dan kemampuan peserta dalam menerapkan prinsip keselamatan dan kesehatan kerja (K3) pada aktivitas bongkar muat.</p>
+            </section>
+            <section class="objectives-section" aria-labelledby="objectives-specific-title">
+                <h3 id="objectives-specific-title">Tujuan Khusus</h3>
+                <p>Setelah mengikuti pelatihan melalui multimedia interaktif ini, peserta diharapkan mampu:</p>
+                <ol>
+                    <li>Menjelaskan prinsip dasar K3 dalam aktivitas bongkar muat sesuai dengan prosedur keselamatan kerja.</li>
+                    <li>Mengidentifikasi potensi bahaya yang dapat terjadi selama kegiatan bongkar muat.</li>
+                    <li>Memilih alat pelindung diri (APD) yang sesuai dengan kondisi pekerjaan.</li>
+                    <li>Memilih tindakan yang tepat sesuai dengan prosedur keselamatan kerja.</li>
+                </ol>
+            </section>
+        </div>`;
+    document.body.appendChild(objectivesDialog);
+    objectivesDialog.querySelector('.dlg-close').addEventListener('click', () => objectivesDialog.close());
+    objectivesDialog.addEventListener('click', event => {
+        if (event.target === objectivesDialog) objectivesDialog.close();
+    });
+
     const developers = [
-        { name: 'Kamelia Haniardi', id: '11016124051', photo: 'pengembang_1.png' },
-        { name: 'M. Haidar Syarif', id: '11016124093', photo: 'pengembang_2.png' },
-        { name: 'M. Razan Al Hazmi', id: '11016124014', photo: 'pengembang_3.png' },
-        { name: 'Riska Febriana', id: '11016124008', photo: 'pengembang_4.png' }
+        { name: 'Kamelia Haniardi', id: '11016124051', photo: 'assets/pengembang/kamelia.png' },
+        { name: 'M. Haidar Syarif', id: '11016124093', photo: 'assets/pengembang/haidar.png' },
+        { name: 'M. Razan Al Hazmi', id: '11016124014', photo: 'assets/pengembang/razan.png' },
+        { name: 'Riska Febriana', id: '11016124008', photo: 'assets/pengembang/riska.png' }
     ];
     const developersDialog = document.createElement('dialog');
     developersDialog.id = 'developers-dialog';
@@ -761,9 +806,8 @@ function initSideMenu() {
             <div class="developer-grid">
                 ${developers.map(person => `
                     <article class="developer-card">
-                        <div class="developer-photo" data-placeholder-file="${person.photo}" role="img" aria-label="Slot foto ${person.photo}">
-                            <span class="developer-photo-icon" aria-hidden="true">Foto</span>
-                            <small>${person.photo}</small>
+                        <div class="developer-photo">
+                            <img src="${person.photo}" alt="Foto ${person.name}" loading="lazy">
                         </div>
                         <h3>${person.name}</h3>
                         <p>${person.id}</p>
@@ -809,6 +853,7 @@ function initSideMenu() {
         if (kind === 'home') goTo('scene-02');
         if (kind === 'cover') goTo('scene-01');
         if (kind === 'profile') openLoginModal();
+        if (kind === 'objectives') objectivesDialog.showModal();
         if (kind === 'map') {
             const mapDialog = document.getElementById('map-dialog');
             if (mapDialog) mapDialog.showModal();
@@ -1147,216 +1192,144 @@ const QUIZ_M3 = [
     { q: 'Perlindungan yang tepat dari debu muatan adalah…', o: ['Masker dan kacamata', 'Topi kain dan sandal', 'Jaket tebal saja', 'Rompi saja'], a: 0, e: 'Masker melindungi saluran napas dan kacamata melindungi mata dari debu muatan.' }
 ];
 
+const QUIZ_M4 = [
+    { q: 'Apa pemeriksaan wajib pertama sebelum pekerja memasuki area operasional bongkar muat?', o: ['Langsung mengoperasikan hand pallet', 'Inspeksi APD mandiri (helm, sepatu, rompi, sarung tangan)', 'Menumpuk kardus di dekat pintu darurat', 'Menyalakan musik gudang'], a: 1, e: 'Langkah pertama Prosedur Kerja Aman adalah inspeksi kelayakan APD sebelum masuk area operasional.' },
+    { q: 'Saat hendak melintasi jalur forklift yang sedang bermanuver, tindakan paling tepat adalah…', o: ['Berlari cepat di depan forklift', 'Meminta rekan menahan laju forklift dari jauh', 'Berhenti di tempat aman, kontak mata dengan operator, dan tunggu isyarat aman', 'Melintas tepat di belakang forklift'], a: 2, e: 'Kontak mata dan menunggu isyarat memastikan operator mengetahui posisi Anda dan mencegah risiko tertabrak.' },
+    { q: 'Bagaimana posisi tubuh yang benar saat mengangkat beban berat secara manual dari lantai?', o: ['Tekuk lutut, jaga punggung tetap tegak, dan angkat dengan kekuatan kaki', 'Membungkukkan punggung dengan lutut lurus', 'Memutar pinggang secara mendadak sambil menahan beban', 'Melompat turun dari bak truk sambil membawa muatan'], a: 0, e: 'Menekuk lutut dan menjaga punggung tegak melindungi tulang belakang dari cedera.' },
+    { q: 'Dalam prinsip Stop–Think–Act, apa arti langkah "Think" ketika menemukan tumpukan muatan miring?', o: ['Segera melanjutkan pekerjaan agar target tercapai', 'Mengabaikan tumpukan jika belum roboh', 'Langsung memindahkan tumpukan sendirian tanpa pengaman', 'Menilai potensi bahaya, siapa yang terdampak, dan cara penanganan paling aman'], a: 3, e: 'Think berarti menilai bahaya, dampak, dan cara pengendalian paling aman sebelum bertindak.' },
+    { q: 'Kegiatan penutupan wajib setelah aktivitas bongkar muat selesai di akhir shift adalah…', o: ['Meninggalkan kabel dan palet di jalur lalu lintas', 'Merapikan area & alat serta melaporkan kondisi tidak aman atau near-miss', 'Melepas semua rambu peringatan agar gudang terlihat rapi', 'Langsung pulang tanpa memeriksa kondisi area'], a: 1, e: 'Langkah penutupan meliputi merapikan muatan/alat dan melaporkan kondisi tidak aman atau near-miss.' }
+];
+
 const QUIZ_FINAL = [
     {
-        case: {
-            tag: 'Studi Kasus 1 · Modul 1 (Prinsip & Hukum K3)',
-            text: 'Pak Budi (kanan) adalah karyawan baru di divisi bongkar muat. Meskipun papan aturan K3 terpasang jelas di dinding gudang, ia enggan memakai helm dan rompi karena merasa gerah dan menganggap aturan K3 hanya formalitas perusahaan untuk menghindari sanksi pemerintah. Saat memindahkan muatan tanpa prosedur, ia mengalami cedera punggung dan hampir tertimpa barang.',
-            svg: `<svg viewBox="0 0 360 190" role="img" aria-label="Ilustrasi Pak Budi tidak memakai APD di dekat papan aturan K3">
-                <rect width="360" height="190" fill="#eef3fb"/>
-                <rect y="142" width="360" height="48" fill="#c5cedb"/>
-                <rect x="22" y="24" width="110" height="66" rx="6" fill="#fff" stroke="#203d70" stroke-width="2.5"/>
-                <rect x="22" y="24" width="110" height="18" rx="4" fill="#203d70"/>
-                <text x="77" y="36" text-anchor="middle" font-family="Nunito,sans-serif" font-size="9" font-weight="900" fill="#fff">ATURAN WAJIB K3</text>
-                <text x="77" y="57" text-anchor="middle" font-family="Nunito,sans-serif" font-size="8.5" font-weight="800" fill="#1c2a44">Gunakan Helm &amp; Rompi</text>
-                <text x="77" y="72" text-anchor="middle" font-family="Nunito,sans-serif" font-size="8" font-weight="700" fill="#5b6b82">UU No. 1 Tahun 1970</text>
-                <g fill="#d2a15f" stroke="#9a6f33" stroke-width="1.5">
-                    <rect x="150" y="96" width="44" height="46" rx="3"/>
-                    <rect x="154" y="64" width="36" height="32" rx="3" transform="rotate(-12 172 80)"/>
-                </g>
-                <g transform="translate(245,56)">
-                    <circle cx="25" cy="18" r="12" fill="#f0c9a0" stroke="#162b50" stroke-width="2"/>
-                    <path d="M16 12c2-6 16-6 18 0" fill="#2d3748"/>
-                    <rect x="11" y="32" width="28" height="38" rx="6" fill="#64748b" stroke="#162b50" stroke-width="2"/>
-                    <rect x="14" y="70" width="9" height="22" fill="#334155"/>
-                    <rect x="27" y="70" width="9" height="22" fill="#334155"/>
-                    <circle cx="48" cy="14" r="11" fill="#fdeceb" stroke="#c0392b" stroke-width="2"/>
-                    <text x="48" y="18" text-anchor="middle" font-family="Nunito,sans-serif" font-size="12" font-weight="900" fill="#c0392b">!</text>
-                </g>
-            </svg>`
+        "case": {
+            "tag": "Studi Kasus 1 · Modul 1 (Prinsip & Hukum K3)",
+            "text": "Pak Budi (kanan) adalah karyawan baru di divisi bongkar muat. Meskipun papan aturan K3 terpasang jelas di dinding gudang, ia enggan memakai helm dan rompi karena merasa gerah dan menganggap aturan K3 hanya formalitas perusahaan untuk menghindari sanksi pemerintah. Saat memindahkan muatan tanpa prosedur, ia mengalami cedera punggung dan hampir tertimpa barang.",
+            "svg": "<svg viewBox=\"0 0 360 190\" role=\"img\" aria-label=\"Ilustrasi Pak Budi tidak memakai APD di dekat papan aturan K3\">\n                <rect width=\"360\" height=\"190\" fill=\"#eef3fb\"/>\n                <rect y=\"142\" width=\"360\" height=\"48\" fill=\"#c5cedb\"/>\n                <rect x=\"22\" y=\"24\" width=\"110\" height=\"66\" rx=\"6\" fill=\"#fff\" stroke=\"#203d70\" stroke-width=\"2.5\"/>\n                <rect x=\"22\" y=\"24\" width=\"110\" height=\"18\" rx=\"4\" fill=\"#203d70\"/>\n                <text x=\"77\" y=\"36\" text-anchor=\"middle\" font-family=\"Nunito,sans-serif\" font-size=\"9\" font-weight=\"900\" fill=\"#fff\">ATURAN WAJIB K3</text>\n                <text x=\"77\" y=\"57\" text-anchor=\"middle\" font-family=\"Nunito,sans-serif\" font-size=\"8.5\" font-weight=\"800\" fill=\"#1c2a44\">Gunakan Helm &amp; Rompi</text>\n                <text x=\"77\" y=\"72\" text-anchor=\"middle\" font-family=\"Nunito,sans-serif\" font-size=\"8\" font-weight=\"700\" fill=\"#5b6b82\">UU No. 1 Tahun 1970</text>\n                <g fill=\"#d2a15f\" stroke=\"#9a6f33\" stroke-width=\"1.5\">\n                    <rect x=\"150\" y=\"96\" width=\"44\" height=\"46\" rx=\"3\"/>\n                    <rect x=\"154\" y=\"64\" width=\"36\" height=\"32\" rx=\"3\" transform=\"rotate(-12 172 80)\"/>\n                </g>\n                <g transform=\"translate(245,56)\">\n                    <circle cx=\"25\" cy=\"18\" r=\"12\" fill=\"#f0c9a0\" stroke=\"#162b50\" stroke-width=\"2\"/>\n                    <path d=\"M16 12c2-6 16-6 18 0\" fill=\"#2d3748\"/>\n                    <rect x=\"11\" y=\"32\" width=\"28\" height=\"38\" rx=\"6\" fill=\"#64748b\" stroke=\"#162b50\" stroke-width=\"2\"/>\n                    <rect x=\"14\" y=\"70\" width=\"9\" height=\"22\" fill=\"#334155\"/>\n                    <rect x=\"27\" y=\"70\" width=\"9\" height=\"22\" fill=\"#334155\"/>\n                    <circle cx=\"48\" cy=\"14\" r=\"11\" fill=\"#fdeceb\" stroke=\"#c0392b\" stroke-width=\"2\"/>\n                    <text x=\"48\" y=\"18\" text-anchor=\"middle\" font-family=\"Nunito,sans-serif\" font-size=\"12\" font-weight=\"900\" fill=\"#c0392b\">!</text>\n                </g>\n            </svg>"
         },
-        q: 'Berdasarkan prinsip dasar dan landasan hukum K3 (UU No. 1 Tahun 1970 tentang Keselamatan Kerja), alasan utama mengapa perusahaan wajib menerapkan sistem K3 dan Pak Budi wajib mematuhinya adalah...',
-        o: [
-            'Agar perusahaan lolos audit administrasi dan tidak dikenakan denda pajak tahunan',
-            'Menjamin keselamatan setiap tenaga kerja di tempat kerja serta melindungi sumber produksi agar dapat digunakan secara aman dan efisien',
-            'Mengalihkan seluruh tanggung jawab kecelakaan kerja sepenuhnya kepada pihak karyawan apabila terjadi cedera',
-            'Mempercepat target bongkar muat harian meskipun harus mengabaikan waktu istirahat dan alat pelindung'
+        "q": "Berdasarkan prinsip dasar dan landasan hukum K3 (UU No. 1 Tahun 1970 tentang Keselamatan Kerja), alasan utama mengapa perusahaan wajib menerapkan sistem K3 dan Pak Budi wajib mematuhinya adalah...",
+        "o": [
+            "Agar perusahaan lolos audit administrasi dan tidak dikenakan denda pajak tahunan",
+            "Mengalihkan seluruh tanggung jawab kecelakaan kerja sepenuhnya kepada pihak karyawan apabila terjadi cedera",
+            "Menjamin keselamatan setiap tenaga kerja di tempat kerja serta melindungi sumber produksi agar dapat digunakan secara aman dan efisien",
+            "Mempercepat target bongkar muat harian meskipun harus mengabaikan waktu istirahat dan alat pelindung"
         ],
-        a: 1,
-        e: 'UU No. 1 Tahun 1970 bertujuan menjamin keselamatan setiap tenaga kerja dan orang lain di tempat kerja, serta memastikan sumber produksi digunakan secara aman dan efisien.'
+        "a": 2,
+        "e": "UU No. 1 Tahun 1970 bertujuan menjamin keselamatan setiap tenaga kerja dan orang lain di tempat kerja, serta memastikan sumber produksi digunakan secara aman dan efisien."
     },
     {
-        case: {
-            tag: 'Studi Kasus 2 · Modul 2 (Identifikasi & Pengendalian)',
-            text: 'Saat melakukan inspeksi area gudang sebelum shift bongkar muat dimulai, petugas menemukan genangan tumpahan oli di lantai tepat di dekat lintasan forklift dan tumpukan kardus yang menutup pintu darurat EXIT.',
-            svg: `<svg viewBox="0 0 360 190" role="img" aria-label="Ilustrasi tumpahan oli di dekat lintasan forklift dan pintu EXIT terhalang kardus">
-                <rect width="360" height="190" fill="#eef3fb"/>
-                <rect y="130" width="360" height="60" fill="#c5cedb"/>
-                <rect x="18" y="156" width="165" height="5" fill="#f5c542"/>
-                <ellipse cx="112" cy="148" rx="46" ry="12" fill="#1f2937" opacity="0.9"/>
-                <ellipse cx="102" cy="145" rx="14" ry="3.5" fill="#64748b" opacity="0.6"/>
-                <text x="112" y="176" text-anchor="middle" font-family="Nunito,sans-serif" font-size="9.5" font-weight="900" fill="#c0392b">TUMPAHAN OLI</text>
-                <g transform="translate(248,38)">
-                    <rect x="8" y="18" width="68" height="76" fill="#dfe6ee" stroke="#2f9a56" stroke-width="3"/>
-                    <rect x="18" y="0" width="48" height="16" rx="3" fill="#2f9a56"/>
-                    <text x="42" y="11" text-anchor="middle" font-family="Nunito,sans-serif" font-size="9.5" font-weight="900" fill="#fff">EXIT</text>
-                    <g fill="#d2a15f" stroke="#9a6f33" stroke-width="1.5">
-                        <rect x="2" y="60" width="40" height="34"/>
-                        <rect x="38" y="64" width="42" height="30"/>
-                        <rect x="18" y="34" width="36" height="28"/>
-                    </g>
-                </g>
-                <g transform="translate(24,52)">
-                    <rect x="0" y="38" width="54" height="28" rx="4" fill="#f5b82e" stroke="#162b50" stroke-width="2"/>
-                    <rect x="14" y="16" width="28" height="22" fill="none" stroke="#162b50" stroke-width="2.5"/>
-                    <circle cx="14" cy="68" r="9" fill="#1f2937"/><circle cx="42" cy="68" r="9" fill="#1f2937"/>
-                </g>
-            </svg>`
+        "case": {
+            "tag": "Studi Kasus 2 · Modul 2 (Identifikasi & Pengendalian)",
+            "text": "Saat melakukan inspeksi area gudang sebelum shift bongkar muat dimulai, petugas menemukan genangan tumpahan oli di lantai tepat di dekat lintasan forklift dan tumpukan kardus yang menutup pintu darurat EXIT.",
+            "svg": "<svg viewBox=\"0 0 360 190\" role=\"img\" aria-label=\"Ilustrasi tumpahan oli di dekat lintasan forklift dan pintu EXIT terhalang kardus\">\n                <rect width=\"360\" height=\"190\" fill=\"#eef3fb\"/>\n                <rect y=\"130\" width=\"360\" height=\"60\" fill=\"#c5cedb\"/>\n                <rect x=\"18\" y=\"156\" width=\"165\" height=\"5\" fill=\"#f5c542\"/>\n                <ellipse cx=\"112\" cy=\"148\" rx=\"46\" ry=\"12\" fill=\"#1f2937\" opacity=\"0.9\"/>\n                <ellipse cx=\"102\" cy=\"145\" rx=\"14\" ry=\"3.5\" fill=\"#64748b\" opacity=\"0.6\"/>\n                <text x=\"112\" y=\"176\" text-anchor=\"middle\" font-family=\"Nunito,sans-serif\" font-size=\"9.5\" font-weight=\"900\" fill=\"#c0392b\">TUMPAHAN OLI</text>\n                <g transform=\"translate(248,38)\">\n                    <rect x=\"8\" y=\"18\" width=\"68\" height=\"76\" fill=\"#dfe6ee\" stroke=\"#2f9a56\" stroke-width=\"3\"/>\n                    <rect x=\"18\" y=\"0\" width=\"48\" height=\"16\" rx=\"3\" fill=\"#2f9a56\"/>\n                    <text x=\"42\" y=\"11\" text-anchor=\"middle\" font-family=\"Nunito,sans-serif\" font-size=\"9.5\" font-weight=\"900\" fill=\"#fff\">EXIT</text>\n                    <g fill=\"#d2a15f\" stroke=\"#9a6f33\" stroke-width=\"1.5\">\n                        <rect x=\"2\" y=\"60\" width=\"40\" height=\"34\"/>\n                        <rect x=\"38\" y=\"64\" width=\"42\" height=\"30\"/>\n                        <rect x=\"18\" y=\"34\" width=\"36\" height=\"28\"/>\n                    </g>\n                </g>\n                <g transform=\"translate(24,52)\">\n                    <rect x=\"0\" y=\"38\" width=\"54\" height=\"28\" rx=\"4\" fill=\"#f5b82e\" stroke=\"#162b50\" stroke-width=\"2\"/>\n                    <rect x=\"14\" y=\"16\" width=\"28\" height=\"22\" fill=\"none\" stroke=\"#162b50\" stroke-width=\"2.5\"/>\n                    <circle cx=\"14\" cy=\"68\" r=\"9\" fill=\"#1f2937\"/><circle cx=\"42\" cy=\"68\" r=\"9\" fill=\"#1f2937\"/>\n                </g>\n            </svg>"
         },
-        q: 'Dalam konsep penilaian dan pengendalian risiko (Stop–Think–Act & Hierarki Pengendalian), manakah pernyataan yang paling tepat membedakan Hazard dan Risk serta langkah pengendalian pertama yang harus dilakukan pada tumpahan oli tersebut?',
-        o: [
-            'Terpeleset adalah hazard, sedangkan tumpahan oli adalah risk; pengendaliannya cukup memasang stiker peringatan kecil di dinding',
-            'Tumpahan oli adalah hazard (sumber bahaya), sedangkan peluang pekerja terpeleset atau forklift selip menabrak rak adalah risk (risiko); tindakan segera adalah menghentikan aktivitas di titik tersebut (Stop), memasang pembatas (cone), dan membersihkan oli hingga kering (Eliminasi)',
-            'Tumpahan oli tergolong risiko rendah sehingga aktivitas bongkar muat boleh dilanjutkan sambil menunggu petugas kebersihan di akhir shift',
-            'Pengendalian paling efektif untuk tumpahan oli adalah mewajibkan pekerja melompati genangan oli menggunakan sepatu bot karet'
+        "q": "Dalam konsep penilaian dan pengendalian risiko (Stop–Think–Act & Hierarki Pengendalian), manakah pernyataan yang paling tepat membedakan Hazard dan Risk serta langkah pengendalian pertama yang harus dilakukan pada tumpahan oli tersebut?",
+        "o": [
+            "Tumpahan oli adalah hazard (sumber bahaya), sedangkan peluang pekerja terpeleset atau forklift selip menabrak rak adalah risk (risiko); tindakan segera adalah menghentikan aktivitas di titik tersebut (Stop), memasang pembatas (cone), dan membersihkan oli hingga kering (Eliminasi)",
+            "Terpeleset adalah hazard, sedangkan tumpahan oli adalah risk; pengendaliannya cukup memasang stiker peringatan kecil di dinding",
+            "Tumpahan oli tergolong risiko rendah sehingga aktivitas bongkar muat boleh dilanjutkan sambil menunggu petugas kebersihan di akhir shift",
+            "Pengendalian paling efektif untuk tumpahan oli adalah mewajibkan pekerja melompati genangan oli menggunakan sepatu bot karet"
         ],
-        a: 1,
-        e: 'Tumpahan oli adalah sumber bahaya (hazard), sementara peluang terpeleset/selip adalah risikonya (risk). Langkah paling efektif adalah Stop, amankan area dengan cone, dan eliminasi tumpahan hingga kering.'
+        "a": 0,
+        "e": "Tumpahan oli adalah sumber bahaya (hazard), sementara peluang terpeleset/selip adalah risikonya (risk). Langkah paling efektif adalah Stop, amankan area dengan cone, dan eliminasi tumpahan hingga kering."
     },
     {
-        case: {
-            tag: 'Studi Kasus 3 · Modul 3 (Pemilihan & Inspeksi APD)',
-            text: 'Raka ditugaskan membongkar muatan peti berat di atas palet kayu yang tepinya kasar/berserpih serta memindahkan drum bahan kimia cair di area gudang yang ramai lalu lintas kendaraan angkut. Sebelum mulai bekerja, Raka memeriksa kondisi APD-nya dan menemukan bahwa sol sepatu safety-nya sudah tipis/licin serta bagian depan pelindung bajanya (steel toe) penyok.',
-            svg: `<svg viewBox="0 0 360 190" role="img" aria-label="Ilustrasi peti palet, drum kimia, dan sepatu safety rusak yang harus diganti">
-                <rect width="360" height="190" fill="#eef3fb"/>
-                <rect y="146" width="360" height="44" fill="#c5cedb"/>
-                <rect x="26" y="128" width="110" height="14" fill="#b48347" stroke="#7c5526" stroke-width="1.5"/>
-                <rect x="34" y="80" width="54" height="48" fill="#d2a15f" stroke="#7c5526" stroke-width="2"/>
-                <rect x="96" y="72" width="38" height="56" rx="5" fill="#3262ad" stroke="#162b50" stroke-width="2"/>
-                <rect x="96" y="92" width="38" height="8" fill="#f58b22"/>
-                <g transform="translate(178,34)">
-                    <rect width="156" height="106" rx="12" fill="#fff" stroke="#c0392b" stroke-width="2.5"/>
-                    <text x="78" y="22" text-anchor="middle" font-family="Nunito,sans-serif" font-size="10" font-weight="900" fill="#c0392b">SEPATU TIDAK LAYAK</text>
-                    <path d="M40 42h24v26l22 7c8 2 10 8 10 13H40z" fill="#334155" stroke="#162b50" stroke-width="2"/>
-                    <path d="M74 68l16 5c4 2 6 6 6 10H74z" fill="#94a3b8" stroke="#c0392b" stroke-width="2" stroke-dasharray="3 2"/>
-                    <text x="78" y="99" text-anchor="middle" font-family="Nunito,sans-serif" font-size="8.5" font-weight="800" fill="#5b6b82">Steel toe penyok &amp; sol tipis</text>
-                </g>
-            </svg>`
+        "case": {
+            "tag": "Studi Kasus 3 · Modul 3 (Pemilihan & Inspeksi APD)",
+            "text": "Raka ditugaskan membongkar muatan peti berat di atas palet kayu yang tepinya kasar/berserpih serta memindahkan drum bahan kimia cair di area gudang yang ramai lalu lintas kendaraan angkut. Sebelum mulai bekerja, Raka memeriksa kondisi APD-nya dan menemukan bahwa sol sepatu safety-nya sudah tipis/licin serta bagian depan pelindung bajanya (steel toe) penyok.",
+            "svg": "<svg viewBox=\"0 0 360 190\" role=\"img\" aria-label=\"Ilustrasi peti palet, drum kimia, dan sepatu safety rusak yang harus diganti\">\n                <rect width=\"360\" height=\"190\" fill=\"#eef3fb\"/>\n                <rect y=\"146\" width=\"360\" height=\"44\" fill=\"#c5cedb\"/>\n                <rect x=\"26\" y=\"128\" width=\"110\" height=\"14\" fill=\"#b48347\" stroke=\"#7c5526\" stroke-width=\"1.5\"/>\n                <rect x=\"34\" y=\"80\" width=\"54\" height=\"48\" fill=\"#d2a15f\" stroke=\"#7c5526\" stroke-width=\"2\"/>\n                <rect x=\"96\" y=\"72\" width=\"38\" height=\"56\" rx=\"5\" fill=\"#3262ad\" stroke=\"#162b50\" stroke-width=\"2\"/>\n                <rect x=\"96\" y=\"92\" width=\"38\" height=\"8\" fill=\"#f58b22\"/>\n                <g transform=\"translate(178,34)\">\n                    <rect width=\"156\" height=\"106\" rx=\"12\" fill=\"#fff\" stroke=\"#c0392b\" stroke-width=\"2.5\"/>\n                    <text x=\"78\" y=\"22\" text-anchor=\"middle\" font-family=\"Nunito,sans-serif\" font-size=\"10\" font-weight=\"900\" fill=\"#c0392b\">SEPATU TIDAK LAYAK</text>\n                    <path d=\"M40 42h24v26l22 7c8 2 10 8 10 13H40z\" fill=\"#334155\" stroke=\"#162b50\" stroke-width=\"2\"/>\n                    <path d=\"M74 68l16 5c4 2 6 6 6 10H74z\" fill=\"#94a3b8\" stroke=\"#c0392b\" stroke-width=\"2\" stroke-dasharray=\"3 2\"/>\n                    <text x=\"78\" y=\"99\" text-anchor=\"middle\" font-family=\"Nunito,sans-serif\" font-size=\"8.5\" font-weight=\"800\" fill=\"#5b6b82\">Steel toe penyok &amp; sol tipis</text>\n                </g>\n            </svg>"
         },
-        q: 'Kombinasi APD wajib yang paling sesuai untuk tugas Raka serta tindakan yang benar terkait kondisi sepatunya adalah...',
-        o: [
-            'Cukup memakai topi kain biasa dan sandal gunung asalkan berhati-hati saat mengangkat peti',
-            'Memakai safety helmet, rompi high-visibility, sarung tangan pelindung mekanis/kimia, dan segera menukar safety shoes berujung baja (steel toe) yang rusak dengan pasangan yang layak sebelum bekerja',
-            'Tetap memakai safety shoes yang penyok tersebut karena bagian atasnya masih tertutup kain kaus kaki tebal',
-            'Hanya memakai masker kain dan penutup telinga (earplug) karena risiko utama pekerjaan tersebut adalah kebisingan mesin'
+        "q": "Kombinasi APD wajib yang paling sesuai untuk tugas Raka serta tindakan yang benar terkait kondisi sepatunya adalah...",
+        "o": [
+            "Cukup memakai topi kain biasa dan sandal gunung asalkan berhati-hati saat mengangkat peti",
+            "Tetap memakai safety shoes yang penyok tersebut karena bagian atasnya masih tertutup kain kaus kaki tebal",
+            "Hanya memakai masker kain dan penutup telinga (earplug) karena risiko utama pekerjaan tersebut adalah kebisingan mesin",
+            "Memakai safety helmet, rompi high-visibility, sarung tangan pelindung mekanis/kimia, dan segera menukar safety shoes berujung baja (steel toe) yang rusak dengan pasangan yang layak sebelum bekerja"
         ],
-        a: 1,
-        e: 'Pekerjaan peti kasar, drum kimia, dan area lalu lintas alat berat mewajibkan helm, rompi high-vis, sarung tangan sesuai bahaya, serta sepatu safety yang layak (sepatu penyok/aus wajib diganti sebelum bekerja).'
+        "a": 3,
+        "e": "Pekerjaan peti kasar, drum kimia, dan area lalu lintas alat berat mewajibkan helm, rompi high-vis, sarung tangan sesuai bahaya, serta sepatu safety yang layak (sepatu penyok/aus wajib diganti sebelum bekerja)."
     },
     {
-        case: {
-            tag: 'Studi Kasus 4 · Modul 4 (Prosedur Kerja Aman)',
-            text: 'Dina hendak menyeberangi jalur kuning lintas forklift untuk mengantar dokumen pengiriman. Dari arah kiri, sebuah forklift sedang melaju sambil membawa tumpukan kardus tinggi yang menghalangi pandangan depan operator (blind spot), sementara lampu rotari forklift menyala.',
-            svg: `<svg viewBox="0 0 360 190" role="img" aria-label="Ilustrasi forklift bermuatan tinggi dengan blind spot dan Dina berhenti di luar garis kuning">
-                <rect width="360" height="190" fill="#eef3fb"/>
-                <rect y="136" width="360" height="54" fill="#c5cedb"/>
-                <rect x="0" y="150" width="360" height="5" fill="#f5c542"/>
-                <g transform="translate(24,52)">
-                    <rect x="0" y="42" width="66" height="34" rx="4" fill="#f5b82e" stroke="#162b50" stroke-width="2"/>
-                    <rect x="16" y="16" width="32" height="26" fill="none" stroke="#162b50" stroke-width="2.5"/>
-                    <circle cx="32" cy="11" r="5" fill="#f58b22"/>
-                    <rect x="68" y="8" width="7" height="72" fill="#334155"/>
-                    <rect x="75" y="70" width="44" height="5" fill="#475569"/>
-                    <rect x="77" y="18" width="42" height="50" fill="#d2a15f" stroke="#9a6f33" stroke-width="1.8"/>
-                    <text x="98" y="46" text-anchor="middle" font-family="Nunito,sans-serif" font-size="8" font-weight="900" fill="#7c2d12">BLIND</text>
-                    <text x="98" y="56" text-anchor="middle" font-family="Nunito,sans-serif" font-size="8" font-weight="900" fill="#7c2d12">SPOT</text>
-                    <circle cx="16" cy="78" r="10" fill="#1f2937"/><circle cx="52" cy="78" r="10" fill="#1f2937"/>
-                </g>
-                <g transform="translate(268,66)">
-                    <circle cx="20" cy="14" r="10" fill="#f0c9a0" stroke="#162b50" stroke-width="2"/>
-                    <path d="M9 12a11 11 0 0 1 22 0z" fill="#f5b82e" stroke="#162b50" stroke-width="1.5"/>
-                    <rect x="8" y="26" width="24" height="34" rx="5" fill="#f58b22" stroke="#162b50" stroke-width="2"/>
-                    <rect x="11" y="60" width="7" height="20" fill="#203d70"/><rect x="22" y="60" width="7" height="20" fill="#203d70"/>
-                    <rect x="-4" y="-14" width="48" height="16" rx="8" fill="#203d70"/>
-                    <text x="20" y="-3" text-anchor="middle" font-family="Nunito,sans-serif" font-size="8.5" font-weight="900" fill="#fff">STOP</text>
-                </g>
-            </svg>`
+        "case": {
+            "tag": "Studi Kasus 4 · Modul 4 (Prosedur Kerja Aman)",
+            "text": "Dina hendak menyeberangi jalur kuning lintas forklift untuk mengantar dokumen pengiriman. Dari arah kiri, sebuah forklift sedang melaju sambil membawa tumpukan kardus tinggi yang menghalangi pandangan depan operator (blind spot), sementara lampu rotari forklift menyala.",
+            "svg": "<svg viewBox=\"0 0 360 190\" role=\"img\" aria-label=\"Ilustrasi forklift bermuatan tinggi dengan blind spot dan Dina berhenti di luar garis kuning\">\n                <rect width=\"360\" height=\"190\" fill=\"#eef3fb\"/>\n                <rect y=\"136\" width=\"360\" height=\"54\" fill=\"#c5cedb\"/>\n                <rect x=\"0\" y=\"150\" width=\"360\" height=\"5\" fill=\"#f5c542\"/>\n                <g transform=\"translate(24,52)\">\n                    <rect x=\"0\" y=\"42\" width=\"66\" height=\"34\" rx=\"4\" fill=\"#f5b82e\" stroke=\"#162b50\" stroke-width=\"2\"/>\n                    <rect x=\"16\" y=\"16\" width=\"32\" height=\"26\" fill=\"none\" stroke=\"#162b50\" stroke-width=\"2.5\"/>\n                    <circle cx=\"32\" cy=\"11\" r=\"5\" fill=\"#f58b22\"/>\n                    <rect x=\"68\" y=\"8\" width=\"7\" height=\"72\" fill=\"#334155\"/>\n                    <rect x=\"75\" y=\"70\" width=\"44\" height=\"5\" fill=\"#475569\"/>\n                    <rect x=\"77\" y=\"18\" width=\"42\" height=\"50\" fill=\"#d2a15f\" stroke=\"#9a6f33\" stroke-width=\"1.8\"/>\n                    <text x=\"98\" y=\"46\" text-anchor=\"middle\" font-family=\"Nunito,sans-serif\" font-size=\"8\" font-weight=\"900\" fill=\"#7c2d12\">BLIND</text>\n                    <text x=\"98\" y=\"56\" text-anchor=\"middle\" font-family=\"Nunito,sans-serif\" font-size=\"8\" font-weight=\"900\" fill=\"#7c2d12\">SPOT</text>\n                    <circle cx=\"16\" cy=\"78\" r=\"10\" fill=\"#1f2937\"/><circle cx=\"52\" cy=\"78\" r=\"10\" fill=\"#1f2937\"/>\n                </g>\n                <g transform=\"translate(268,66)\">\n                    <circle cx=\"20\" cy=\"14\" r=\"10\" fill=\"#f0c9a0\" stroke=\"#162b50\" stroke-width=\"2\"/>\n                    <path d=\"M9 12a11 11 0 0 1 22 0z\" fill=\"#f5b82e\" stroke=\"#162b50\" stroke-width=\"1.5\"/>\n                    <rect x=\"8\" y=\"26\" width=\"24\" height=\"34\" rx=\"5\" fill=\"#f58b22\" stroke=\"#162b50\" stroke-width=\"2\"/>\n                    <rect x=\"11\" y=\"60\" width=\"7\" height=\"20\" fill=\"#203d70\"/><rect x=\"22\" y=\"60\" width=\"7\" height=\"20\" fill=\"#203d70\"/>\n                    <rect x=\"-4\" y=\"-14\" width=\"48\" height=\"16\" rx=\"8\" fill=\"#203d70\"/>\n                    <text x=\"20\" y=\"-3\" text-anchor=\"middle\" font-family=\"Nunito,sans-serif\" font-size=\"8.5\" font-weight=\"900\" fill=\"#fff\">STOP</text>\n                </g>\n            </svg>"
         },
-        q: 'Berdasarkan prosedur kerja aman melintasi area operasi alat angkut, langkah keputusan terbaik yang harus diambil Dina adalah...',
-        o: [
-            'Berlari cepat menyeberang di depan forklift sebelum jaraknya semakin dekat agar pekerjaan cepat selesai',
-            'Berhenti di luar garis kuning (Stop), memastikan forklift berhenti atau lewat sepenuhnya, melakukan kontak mata/isyarat tangan dengan operator, lalu melintas lewat jalur pejalan kaki yang aman',
-            'Berjalan santai melewati jalur kuning karena pejalan kaki selalu memiliki prioritas utama sehingga forklift pasti mengerem mendadak',
-            'Melintas tepat di belakang forklift tanpa memberi tanda karena area belakang forklift tidak berbahaya'
+        "q": "Berdasarkan prosedur kerja aman melintasi area operasi alat angkut, langkah keputusan terbaik yang harus diambil Dina adalah...",
+        "o": [
+            "Berlari cepat menyeberang di depan forklift sebelum jaraknya semakin dekat agar pekerjaan cepat selesai",
+            "Berhenti di luar garis kuning (Stop), memastikan forklift berhenti atau lewat sepenuhnya, melakukan kontak mata/isyarat tangan dengan operator, lalu melintas lewat jalur pejalan kaki yang aman",
+            "Berjalan santai melewati jalur kuning karena pejalan kaki selalu memiliki prioritas utama sehingga forklift pasti mengerem mendadak",
+            "Melintas tepat di belakang forklift tanpa memberi tanda karena area belakang forklift tidak berbahaya"
         ],
-        a: 1,
-        e: 'Muatan tinggi menciptakan blind spot bagi operator. Dina harus berhenti di luar garis kuning, memastikan forklift berhenti/lewat, melakukan kontak mata/isyarat tangan, lalu melintas melalui jalur aman.'
+        "a": 1,
+        "e": "Muatan tinggi menciptakan blind spot bagi operator. Dina harus berhenti di luar garis kuning, memastikan forklift berhenti/lewat, melakukan kontak mata/isyarat tangan, lalu melintas melalui jalur aman."
     },
     {
-        q: 'Seorang kepala gudang ingin menyusun aturan keselamatan baru bagi tim bongkar muat. Dalam prinsip regulasi K3 di Indonesia, standar prosedur internal gudang (SOP) tidak boleh bertentangan dengan peraturan yang lebih tinggi. Urutan acuan dasar penyelenggaraan keselamatan kerja di tempat kerja secara umum berlandaskan pada...',
-        o: [
-            'Kesepakatan lisan antarpekerja → Peraturan Perusahaan → UU No. 1 Tahun 1970',
-            'UU No. 1 Tahun 1970 & PP tentang Penerapan SMK3 → Peraturan Menteri Ketenagakerjaan → SOP & Instruksi Kerja Perusahaan',
-            'Jadwal pengiriman logistik → Target lembur gudang → Buku panduan alat',
-            'Kebijakan vendor ekspedisi → Peraturan daerah tentang parkir → Tata tertib karyawan'
+        "q": "Seorang kepala gudang ingin menyusun aturan keselamatan baru bagi tim bongkar muat. Dalam prinsip regulasi K3 di Indonesia, standar prosedur internal gudang (SOP) tidak boleh bertentangan dengan peraturan yang lebih tinggi. Urutan acuan dasar penyelenggaraan keselamatan kerja di tempat kerja secara umum berlandaskan pada...",
+        "o": [
+            "Kesepakatan lisan antarpekerja → Peraturan Perusahaan → UU No. 1 Tahun 1970",
+            "Jadwal pengiriman logistik → Target lembur gudang → Buku panduan alat",
+            "UU No. 1 Tahun 1970 & PP tentang Penerapan SMK3 → Peraturan Menteri Ketenagakerjaan → SOP & Instruksi Kerja Perusahaan",
+            "Kebijakan vendor ekspedisi → Peraturan daerah tentang parkir → Tata tertib karyawan"
         ],
-        a: 1,
-        e: 'Hierarki regulasi K3 berlandaskan Undang-Undang (UU No. 1/1970) dan Peraturan Pemerintah (PP 50/2012 SMK3), diturunkan ke Permenaker, lalu menjadi SOP & Instruksi Kerja internal perusahaan.'
+        "a": 2,
+        "e": "Hierarki regulasi K3 berlandaskan Undang-Undang (UU No. 1/1970) dan Peraturan Pemerintah (PP 50/2012 SMK3), diturunkan ke Permenaker, lalu menjadi SOP & Instruksi Kerja internal perusahaan."
     },
     {
-        q: 'Saat menurunkan kardus dari rak tingkat dua, sebuah kotak selip dan jatuh hanya berjarak 20 cm di samping kaki seorang pekerja. Tidak ada pekerja yang terluka dan barang tidak rusak. Dalam penerapan teori manajemen bahaya K3, peristiwa ini dikategorikan sebagai...',
-        o: [
-            'Fatal accident yang mewajibkan penutupan seluruh gudang selama sebulan',
-            'Near miss (hampir celaka) yang tetap wajib dilaporkan melalui formulir pelaporan agar akar penyebabnya segera diperbaiki sebelum menimbulkan korban',
-            'Kejadian normal dalam bongkar muat yang tidak perlu dicatat karena tidak ada kerugian materiil',
-            'Pelanggaran ringan yang cukup diselesaikan dengan menegur pekerja tanpa mengecek kondisi rak'
+        "q": "Saat menurunkan kardus dari rak tingkat dua, sebuah kotak selip dan jatuh hanya berjarak 20 cm di samping kaki seorang pekerja. Tidak ada pekerja yang terluka dan barang tidak rusak. Dalam penerapan teori manajemen bahaya K3, peristiwa ini dikategorikan sebagai...",
+        "o": [
+            "Near miss (hampir celaka) yang tetap wajib dilaporkan melalui formulir pelaporan agar akar penyebabnya segera diperbaiki sebelum menimbulkan korban",
+            "Fatal accident yang mewajibkan penutupan seluruh gudang selama sebulan",
+            "Kejadian normal dalam bongkar muat yang tidak perlu dicatat karena tidak ada kerugian materiil",
+            "Pelanggaran ringan yang cukup diselesaikan dengan menegur pekerja tanpa mengecek kondisi rak"
         ],
-        a: 1,
-        e: 'Near miss adalah kejadian hampir celaka tanpa cedera/kerusakan, tetapi wajib dilaporkan agar akar penyebabnya diperbaiki sebelum menimbulkan kecelakaan fatal.'
+        "a": 0,
+        "e": "Near miss adalah kejadian hampir celaka tanpa cedera/kerusakan, tetapi wajib dilaporkan agar akar penyebabnya diperbaiki sebelum menimbulkan kecelakaan fatal."
     },
     {
-        q: 'Area bongkar muat memiliki kebisingan tinggi dan jalur kabel listrik yang melintang di lantai tempat pekerja sering lewat. Jika diterapkan urutan Hierarki Pengendalian Bahaya dari tingkat perlindungan paling efektif hingga paling akhir, urutan yang benar adalah...',
-        o: [
-            'APD → Administrasi → Rekayasa Teknik → Substitusi → Eliminasi',
-            'Eliminasi → Substitusi → Rekayasa Teknik (Engineering Control) → Pengendalian Administrasi → APD',
-            'Pengendalian Administrasi → APD → Eliminasi → Substitusi → Rekayasa Teknik',
-            'Rekayasa Teknik → Eliminasi → APD → Substitusi → Pengendalian Administrasi'
+        "q": "Area bongkar muat memiliki kebisingan tinggi dan jalur kabel listrik yang melintang di lantai tempat pekerja sering lewat. Jika diterapkan urutan Hierarki Pengendalian Bahaya dari tingkat perlindungan paling efektif hingga paling akhir, urutan yang benar adalah...",
+        "o": [
+            "APD → Administrasi → Rekayasa Teknik → Substitusi → Eliminasi",
+            "Pengendalian Administrasi → APD → Eliminasi → Substitusi → Rekayasa Teknik",
+            "Rekayasa Teknik → Eliminasi → APD → Substitusi → Pengendalian Administrasi",
+            "Eliminasi → Substitusi → Rekayasa Teknik (Engineering Control) → Pengendalian Administrasi → APD"
         ],
-        a: 1,
-        e: 'Hierarki pengendalian dari yang paling efektif hingga paling akhir adalah: Eliminasi → Substitusi → Rekayasa Teknik → Pengendalian Administrasi → APD.'
+        "a": 3,
+        "e": "Hierarki pengendalian dari yang paling efektif hingga paling akhir adalah: Eliminasi → Substitusi → Rekayasa Teknik → Pengendalian Administrasi → APD."
     },
     {
-        q: 'Sebelum mengenakan safety helmet dan sarung tangan kerja untuk operasional bongkar muat, pekerja wajib melakukan pemeriksaan fisik (pre-use inspection). Indikator bahwa safety helmet tidak lagi layak pakai dan harus diganti adalah...',
-        o: [
-            'Warna cat helm mulai sedikit pudar terkena sinar matahari',
-            'Terdapat retakan pada tempurung helm, tali suspensi bagian dalam putus/kendur, atau helm pernah menerima benturan keras',
-            'Terdapat stiker nama pekerja dan nomor divisi di bagian samping helm',
-            'Bagian luar helm berdebu setelah dipakai bekerja seharian'
+        "q": "Sebelum mengenakan safety helmet dan sarung tangan kerja untuk operasional bongkar muat, pekerja wajib melakukan pemeriksaan fisik (pre-use inspection). Indikator bahwa safety helmet tidak lagi layak pakai dan harus diganti adalah...",
+        "o": [
+            "Warna cat helm mulai sedikit pudar terkena sinar matahari",
+            "Terdapat retakan pada tempurung helm, tali suspensi bagian dalam putus/kendur, atau helm pernah menerima benturan keras",
+            "Terdapat stiker nama pekerja dan nomor divisi di bagian samping helm",
+            "Bagian luar helm berdebu setelah dipakai bekerja seharian"
         ],
-        a: 1,
-        e: 'Retakan tempurung, suspensi/tali dagu rusak, atau riwayat benturan keras menurunkan daya tahan helm sehingga wajib segera diganti.'
+        "a": 1,
+        "e": "Retakan tempurung, suspensi/tali dagu rusak, atau riwayat benturan keras menurunkan daya tahan helm sehingga wajib segera diganti."
     },
     {
-        q: 'Seorang pekerja bongkar muat harus memindahkan kardus bermassa 18 kg dari lantai ke atas troli tanpa menggunakan alat bantu mekanis. Penerapan teknik angkat manual (ergonomic lifting) yang benar untuk mencegah cedera tulang belakang adalah...',
-        o: [
-            'Membungkukkan punggung dengan posisi lutut lurus, lalu menarik kardus sekuat tenaga',
-            'Mendekatkan tubuh ke beban, menekuk lutut (posisi jongkok setengah), menjaga punggung tetap tegak lurus, dan mengangkat menggunakan kekuatan otot kaki',
-            'Memutar pinggang secara tiba-tiba saat kardus sudah terangkat agar cepat berpindah ke samping',
-            'Mengangkat dua kardus sekaligus dengan posisi tangan terjulur jauh di depan dada'
+        "q": "Seorang pekerja bongkar muat harus memindahkan kardus bermassa 18 kg dari lantai ke atas troli tanpa menggunakan alat bantu mekanis. Penerapan teknik angkat manual (ergonomic lifting) yang benar untuk mencegah cedera tulang belakang adalah...",
+        "o": [
+            "Mendekatkan tubuh ke beban, menekuk lutut (posisi jongkok setengah), menjaga punggung tetap tegak lurus, dan mengangkat menggunakan kekuatan otot kaki",
+            "Membungkukkan punggung dengan posisi lutut lurus, lalu menarik kardus sekuat tenaga",
+            "Memutar pinggang secara tiba-tiba saat kardus sudah terangkat agar cepat berpindah ke samping",
+            "Mengangkat dua kardus sekaligus dengan posisi tangan terjulur jauh di depan dada"
         ],
-        a: 1,
-        e: 'Teknik ergonomic lifting menjaga beban dekat tubuh, lutut ditekuk, punggung tegak lurus, dan bertumpu pada otot kaki agar tulang belakang terlindungi.'
+        "a": 0,
+        "e": "Teknik ergonomic lifting menjaga beban dekat tubuh, lutut ditekuk, punggung tegak lurus, dan bertumpu pada otot kaki agar tulang belakang terlindungi."
     },
     {
-        q: 'Dalam penerapan prosedur kerja aman (Standard Operating Procedure) pada aktivitas bongkar muat harian, tahapan pemeriksaan kesiapan kerja yang dilakukan secara berurutan dari awal hingga akhir shift adalah...',
-        o: [
-            'Mulai angkat barang → Pakai APD jika sempat → Pulang setelah muatan habis',
-            'Cek kondisi fisik & kelengkapan APD → Inspeksi area kerja & alat bantu → Jalankan bongkar muat sesuai batas beban & jalur aman → Rapikan area & laporkan temuan bahaya sebelum selesai shift',
-            'Tanda tangan absensi → Langsung operasikan alat angkut → Bersihkan tumpahan hanya jika diminta pengawas',
-            'Inspeksi alat di akhir shift → Pakai APD saat ada pengawas → Simpan barang di depan jalur evakuasi sementara'
+        "q": "Dalam penerapan prosedur kerja aman (Standard Operating Procedure) pada aktivitas bongkar muat harian, tahapan pemeriksaan kesiapan kerja yang dilakukan secara berurutan dari awal hingga akhir shift adalah...",
+        "o": [
+            "Mulai angkat barang → Pakai APD jika sempat → Pulang setelah muatan habis",
+            "Tanda tangan absensi → Langsung operasikan alat angkut → Bersihkan tumpahan hanya jika diminta pengawas",
+            "Cek kondisi fisik & kelengkapan APD → Inspeksi area kerja & alat bantu → Jalankan bongkar muat sesuai batas beban & jalur aman → Rapikan area & laporkan temuan bahaya sebelum selesai shift",
+            "Inspeksi alat di akhir shift → Pakai APD saat ada pengawas → Simpan barang di depan jalur evakuasi sementara"
         ],
-        a: 1,
-        e: 'Urutan SOP kerja aman dimulai dari cek APD, inspeksi area & alat, kerja aman sesuai prosedur, lalu penutupan dengan merapikan area dan melapor.'
+        "a": 2,
+        "e": "Urutan SOP kerja aman dimulai dari cek APD, inspeksi area & alat, kerja aman sesuai prosedur, lalu penutupan dengan merapikan area dan melapor."
     }
 ];
 
@@ -1662,6 +1635,11 @@ onEnter['scene-13q'] = () => {
     if (qHost) runQuiz(qHost, QUIZ_M3, { title: 'Kuis Pilihan APD Modul 3', statKey: 'm3', pass: 0.6, passLabel: 'Selesai, Kembali ke Latihan APD', passTo: 'scene-13', onPass: () => mark(3, 'kuis') });
 };
 
+onEnter['scene-16q'] = () => {
+    const qHost = $('#quiz-m4');
+    if (qHost) runQuiz(qHost, QUIZ_M4, { title: 'Kuis Formatif Modul 4', statKey: 'm4', pass: 0.6, passLabel: 'Selesai, Kembali ke Menu', passTo: 'scene-02', onPass: () => mark(4, 'kuis') });
+};
+
 function buildRadarSvg(axes) {
     const cx = 150, cy = 132, r = 82;
     const n = axes.length;
@@ -1703,14 +1681,14 @@ function renderLearningSummary() {
         ['Modul 1', 'Prinsip Dasar K3', 1, 'm1', 'Kuis'],
         ['Modul 2', 'Bahaya & Risiko', 2, 'm2', 'Kuis'],
         ['Modul 3', 'Memilih APD', 3, 'm3', 'Kuis'],
-        ['Modul 4', 'Prosedur Kerja Aman', 4, 'm4', 'Skenario']
+        ['Modul 4', 'Prosedur Kerja Aman', 4, 'm4', 'Kuis']
     ];
     const completedModules = modules.filter(([, , m]) => isComplete(m)).length;
     const quizItems = [
         ['Modul 1', 'm1'],
         ['Modul 2', 'm2'],
         ['Modul 3', 'm3'],
-        ['Modul 4 (Skenario)', 'm4'],
+        ['Modul 4', 'm4'],
         ['Kuis Akhir', 'final']
     ];
     const attempted = quizItems.filter(([, key]) => quizResults[key]).length;
@@ -2515,10 +2493,10 @@ $$('[data-scenario]').forEach(b => b.addEventListener('click', () => {
     $('#scenario-card').className = 'result-card m4r-card ' + r.cls;
     $('#scenario-title').textContent = r.t; $('#scenario-desc').textContent = r.d; $('#scenario-score').textContent = `Skor: ${r.s}`;
     $('#scenario-actions').innerHTML = r.cls === 'good'
-        ? '<button class="btn btn-success hint-pulse" type="button" id="sc-finish">Selesai Modul 4</button>'
+        ? '<button class="btn btn-success hint-pulse" type="button" id="sc-finish">Lanjut ke Kuis Formatif</button>'
         : '<button class="btn btn-primary hint-pulse" type="button" id="sc-retry">Coba Lagi</button>';
     const f = $('#sc-finish'), t = $('#sc-retry');
-    if (f) f.addEventListener('click', () => { mark(4, 'skenario'); goTo('scene-02'); });
+    if (f) f.addEventListener('click', () => { mark(4, 'skenario'); goTo('scene-16q'); });
     if (t) t.addEventListener('click', () => goTo('scene-15'));
     goTo('scene-16');
 }));
