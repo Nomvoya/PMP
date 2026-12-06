@@ -1929,6 +1929,33 @@ body .app-bar > div[style*="background:rgba(255,255,255,0.15)"][style*="padding:
     color: var(--navy);
     font-size: 21px;
     text-align: center;
+}.objectives-dialog {
+    max-height: calc(100vh - 32px);
+}.objectives-content {
+    max-height: calc(100vh - 32px);
+    overflow-y: auto;
+}.objectives-content .dlg-head h2 {
+    margin: 0;
+}.objectives-section + .objectives-section {
+    margin-top: 18px;
+    padding-top: 16px;
+    border-top: 1px solid var(--line);
+}.objectives-section h3 {
+    margin: 0 0 6px;
+    color: var(--navy);
+    font-size: 16px;
+}.objectives-section p {
+    margin: 0 0 8px;
+    color: var(--muted);
+    line-height: 1.55;
+}.objectives-section ol {
+    display: grid;
+    gap: 8px;
+    margin: 0;
+    padding-left: 22px;
+}.objectives-section li {
+    padding-left: 3px;
+    line-height: 1.5;
 }body.menu-open {
     overflow: hidden;
 }/* Hamburger menempel di pojok kiri taskbar tanpa kotak pembungkus. */
@@ -4258,32 +4285,18 @@ body .app-bar .score-trophy-icon {
     min-width: 0;
     text-align: center;
 }.developer-photo {
-    display: flex;
     aspect-ratio: 1 / 1;
-    flex-direction: column;
-    align-items: center;
-    justify-content: center;
-    gap: 16px;
     margin-bottom: 14px;
-    padding: 12px;
-    border: 2px dashed #cbd6e1;
+    overflow: hidden;
+    border: 2px solid #cbd6e1;
     border-radius: 12px;
-    background: linear-gradient(180deg, #f1f5fb, #e8eef5);
-    color: var(--muted);
-}.developer-photo-icon {
-    display: grid;
-    width: 58px;
-    height: 58px;
-    place-items: center;
-    border: 1px solid #d9e0ea;
-    border-radius: 50%;
-    background: #fff;
-    color: var(--blue);
-    font-size: 11px;
-    font-weight: 900;
-}.developer-photo small {
-    font-size: 12px;
-    font-weight: 800;
+    background: #f1f5fb;
+}.developer-photo img {
+    display: block;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    object-position: center;
 }.developer-card h3 {
     margin: 0 0 4px;
     color: var(--ink);
@@ -5573,7 +5586,8 @@ body .app-bar .score-trophy-icon {
 /* === UNIFIED MODUL-4 QUIZ UI (MODUL 1, 2, 3 & FINAL) === */
 #scene-05 .quiz-top-header,
 #scene-11b .quiz-top-header,
-#scene-13q .quiz-top-header {
+#scene-13q .quiz-top-header,
+#scene-16q .quiz-top-header {
     display: flex;
     align-items: flex-end;
     justify-content: space-between;
@@ -5581,14 +5595,16 @@ body .app-bar .score-trophy-icon {
     margin-bottom: 12px;
 }#scene-05 .quiz-top-header .eyebrow,
 #scene-11b .quiz-top-header .eyebrow,
-#scene-13q .quiz-top-header .eyebrow {
+#scene-13q .quiz-top-header,
+#scene-16q .quiz-top-header .eyebrow {
     margin: 0 0 2px;
     color: #3262ad;
     font-size: 12.5px;
     font-weight: 900;
 }#scene-05 .quiz-top-header h1,
 #scene-11b .quiz-top-header h1,
-#scene-13q .quiz-top-header h1 {
+#scene-13q .quiz-top-header,
+#scene-16q .quiz-top-header h1 {
     margin: 0;
     color: #203d70;
     font-family: "Fredoka", "Nunito", sans-serif;
@@ -5596,14 +5612,16 @@ body .app-bar .score-trophy-icon {
     line-height: 1.15;
 }#scene-05 .quiz-top-header .m2i-lead,
 #scene-11b .quiz-top-header .m2i-lead,
-#scene-13q .quiz-top-header .m2i-lead {
+#scene-13q .quiz-top-header,
+#scene-16q .quiz-top-header .m2i-lead {
     margin: 4px 0 0;
     color: #5b6b82;
     font-size: 14px;
     font-weight: 700;
 }#scene-05 .m2i-progress-badge,
 #scene-11b .m2i-progress-badge,
-#scene-13q .m2i-progress-badge {
+#scene-13q .m2i-progress-badge,
+#scene-16q .m2i-progress-badge {
     flex: 0 0 auto;
     display: flex;
     align-items: center;
@@ -5618,27 +5636,32 @@ body .app-bar .score-trophy-icon {
     font-weight: 800;
 }#scene-05 .m2i-progress-dots,
 #scene-11b .m2i-progress-dots,
-#scene-13q .m2i-progress-dots {
+#scene-13q .m2i-progress-dots,
+#scene-16q .m2i-progress-dots {
     display: flex;
     gap: 5px;
 }#scene-05 .m2i-progress-dots span,
 #scene-11b .m2i-progress-dots span,
-#scene-13q .m2i-progress-dots span {
+#scene-13q .m2i-progress-dots,
+#scene-16q .m2i-progress-dots span {
     width: 9px;
     height: 9px;
     border-radius: 50%;
     background: #d9e2ec;
 }#scene-05 .m2i-progress-dots span.done,
 #scene-11b .m2i-progress-dots span.done,
-#scene-13q .m2i-progress-dots span.done {
+#scene-13q .m2i-progress-dots,
+#scene-16q .m2i-progress-dots span.done {
     background: #2f9a56;
 }#scene-05 .m2i-progress-dots span.active,
 #scene-11b .m2i-progress-dots span.active,
-#scene-13q .m2i-progress-dots span.active {
+#scene-13q .m2i-progress-dots,
+#scene-16q .m2i-progress-dots span.active {
     background: #f58b22;
 }#scene-05 .m2i-stage-tag,
 #scene-11b .m2i-stage-tag,
-#scene-13q .m2i-stage-tag {
+#scene-13q .m2i-stage-tag,
+#scene-16q .m2i-stage-tag {
     display: inline-block;
     margin-bottom: 4px;
     padding: 2px 9px;
@@ -5798,7 +5821,8 @@ body .app-bar .score-trophy-icon {
 
 @media (max-width: 700px) {#scene-05 .quiz-top-header,
 #scene-11b .quiz-top-header,
-#scene-13q .quiz-top-header {
+#scene-13q .quiz-top-header,
+#scene-16q .quiz-top-header {
         flex-direction: column;
         align-items: flex-start;
         gap: 8px;
@@ -9892,6 +9916,7 @@ body .app-bar .score-trophy-icon {
     #scene-05 .page,
     #scene-11b .page,
     #scene-13q .page,
+    #scene-16q .page,
     #scene-18 .page {
         justify-content: flex-start !important;
         padding: clamp(10px, 1.5vh, 18px) clamp(20px, 3.5vw, 44px) 14px !important;
@@ -9901,6 +9926,7 @@ body .app-bar .score-trophy-icon {
     #scene-05 .quiz-top-header,
     #scene-11b .quiz-top-header,
     #scene-13q .quiz-top-header,
+#scene-16q .quiz-top-header,
     #scene-18 .quiz-top-header {
         flex: 0 0 auto;
         margin-bottom: 4px !important;
@@ -9908,14 +9934,16 @@ body .app-bar .score-trophy-icon {
 
     #scene-05 .quiz-top-header h1,
     #scene-11b .quiz-top-header h1,
-    #scene-13q .quiz-top-header h1,
+    #scene-13q .quiz-top-header,
+#scene-16q .quiz-top-header h1,
     #scene-18 .quiz-top-header h1 {
         font-size: clamp(20px, 1.9vw, 26px) !important;
     }
 
     #scene-05 .quiz-top-header .m2i-lead,
     #scene-11b .quiz-top-header .m2i-lead,
-    #scene-13q .quiz-top-header .m2i-lead,
+    #scene-13q .quiz-top-header,
+#scene-16q .quiz-top-header .m2i-lead,
     #scene-18 .quiz-top-header .m2i-lead {
         font-size: 13px !important;
         margin-top: 2px !important;
