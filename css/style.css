@@ -1247,123 +1247,15 @@ dialog {
     font-size: 24px;
 }#scene-10 .actions { margin-top: 20px; }
 
-@media (max-width: 700px) {#scene-10 .page { padding-top: 10px; padding-bottom: 12px; }#scene-10 .eyebrow,
-#scene-10 .page > .lead,
-#scene-10 .control-reminder { display: none; }#scene-10 .page > h1 { margin-bottom: 8px; font-size: 21px; }#scene-10 .control-layout { grid-template-columns: 1fr; gap: 12px; }#scene-10 .control-layout { gap: 8px; }#scene-10 .control-topics { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 6px; }#scene-10 .control-topic {
-        grid-template-columns: 26px minmax(0, 1fr);
-        gap: 6px;
-        min-height: 48px;
-        padding: 6px 24px 6px 7px;
-        font-size: 11px;
-    }#scene-10 .control-topic-icon { width: 26px; height: 26px; font-size: 14px; }#scene-10 .control-topic-number { top: 3px; right: 3px; width: 17px; height: 17px; font-size: 9px; }#scene-10 .control-panel { padding: 10px; }#scene-10 .control-panel h2 { margin-bottom: 8px; font-size: 16px; }#scene-10 .control-guides { grid-template-columns: 1fr; gap: 7px; }#scene-10 .control-guide summary { padding: 7px 10px; font-size: 13px; }#scene-10 .control-guide ul { gap: 6px; padding: 9px 10px 9px 30px; }#scene-10 .control-guide li { font-size: 12px; }#scene-10 .actions { margin-top: 10px; }
-}/* Modul 2 scene 10 mobile — panel ringkas tanpa menggeser viewport. */
+/* Sembunyikan widget progres inline lama di taskbar aplikasi */
 body .app-bar > div[style*="background:rgba(255,255,255,0.15)"][style*="padding:4px 12px"] {
     display: none !important;
 }
 
-@media (max-width: 700px) {#scene-10.active {
-        width: 100%;
-        height: 100svh;
-        min-height: 100svh;
-        max-height: 100svh;
-        overflow: hidden;
-    }#scene-10 .app-bar {
-        flex: 0 0 52px;
-        min-height: 52px;
-        width: 100%;
-    }#scene-10 .page {
-        width: 100%;
-        height: calc(100svh - 52px);
-        min-height: 0;
-        overflow: hidden;
-        padding: 14px 18px 12px !important;
-    }#scene-10 .page > h1 {
-        flex: 0 0 auto;
-        margin: 0 0 12px !important;
-        font-size: 24px !important;
-        line-height: 1.15;
-    }#scene-10 .control-layout {
-        display: flex;
-        flex: 1;
-        min-height: 0;
-        flex-direction: column;
-        gap: 10px !important;
-    }#scene-10 .control-topics {
-        flex: 0 0 auto;
-        grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
-        gap: 8px !important;
-    }#scene-10 .control-topic {
-        min-height: 60px !important;
-        padding: 7px 25px 7px 8px !important;
-        border-radius: 12px;
-        font-size: 12px !important;
-        line-height: 1.2;
-    }#scene-10 .control-topic-icon {
-        width: 32px;
-        height: 32px;
-        font-size: 16px;
-    }#scene-10 .control-topic-number {
-        top: 5px;
-        right: 5px;
-        width: 19px;
-        height: 19px;
-    }#scene-10 .control-panels {
-        flex: 0 0 auto;
-    }#scene-10 .control-empty {
-        height: 185px;
-        min-height: 185px;
-        padding: 18px 12px;
-        border-radius: 12px;
-        font-size: 12px;
-    }#scene-10 .control-empty strong { font-size: 16px; }#scene-10 .control-panel {
-        height: 185px;
-        min-height: 185px;
-        overflow: hidden;
-        padding: 14px 12px !important;
-        border-radius: 12px;
-    }#scene-10 .control-panel h2 {
-        margin: 0 0 10px !important;
-        font-size: 18px !important;
-        line-height: 1.18;
-    }#scene-10 .control-guides {
-        display: grid;
-        grid-template-columns: 1fr;
-        gap: 8px !important;
-    }#scene-10 .control-guide {
-        border-radius: 14px;
-    }#scene-10 .control-guide summary {
-        padding: 11px 12px !important;
-        font-size: 14px !important;
-    }#scene-10 .control-guide ul {
-        display: none;
-    }#scene-10 .actions {
-        flex: 0 0 auto;
-        margin-top: 12px !important;
-    }#scene-10 .actions .btn {
-        min-height: 48px;
-        padding-inline: 18px;
-    }
-}#control-guide-dialog {
+#control-guide-dialog {
     max-width: 560px;
     max-height: min(80vh, 640px);
     overflow-y: auto;
-}/* Scene identifikasi bahaya selalu tampil penuh tanpa scroll halaman. */
-#scene-07.active {
-    height: 100svh;
-    min-height: 100svh;
-    max-height: 100svh;
-    overflow: hidden;
-}#scene-07 .page {
-    display: flex;
-    flex-direction: column;
-    height: calc(100svh - 52px);
-    min-height: 0;
-    overflow: hidden;
-}#scene-07 .section {
-    min-height: 0;
-    overflow: hidden;
-}#scene-07 .actions.split {
-    flex-shrink: 0;
 }/* Seluruh halaman modul menggunakan satu viewport tanpa scroll. */
 .module-page {
     overflow: hidden;
@@ -1419,60 +1311,7 @@ body .app-bar > div[style*="background:rgba(255,255,255,0.15)"][style*="padding:
         border-radius: 18px;
     }
 }
-
-/* Modul 2 mobile — tinggi panel stabil saat isi interaktif berubah. */
-@media (max-width: 700px) {#scene-06 .hvr-callout {
-        height: 205px !important;
-        min-height: 205px !important;
-    }#scene-07.active {
-        height: 100svh !important;
-        min-height: 100svh !important;
-        max-height: 100svh !important;
-        overflow: hidden !important;
-    }#scene-07 .page {
-        height: calc(100svh - 52px) !important;
-        min-height: 0 !important;
-        overflow: hidden !important;
-        padding: 10px 12px 12px !important;
-    }#scene-07 .panel.accent {
-        height: 92px !important;
-        min-height: 92px !important;
-        max-height: 92px !important;
-        overflow: hidden !important;
-        padding: 10px 12px !important;
-    }#scene-07 .panel.accent h3 {
-        font-size: 15px !important;
-        margin-bottom: 4px !important;
-    }#scene-07 .panel.accent p {
-        font-size: 12px !important;
-        line-height: 1.35 !important;
-    }#scene-07 .section {
-        min-height: 0 !important;
-        margin-top: 10px !important;
-    }#scene-07 .term-grid {
-        grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
-        gap: 6px !important;
-    }#scene-07 .term {
-        min-width: 0 !important;
-        padding: 8px !important;
-        border-radius: 12px !important;
-    }#scene-07 .term strong {
-        font-size: 12px !important;
-        margin-bottom: 2px !important;
-    }#scene-07 .term span {
-        font-size: 10px !important;
-        line-height: 1.25 !important;
-    }#scene-07 .method-card {
-        min-height: 50px !important;
-        padding: 7px 10px !important;
-        border-color: var(--blue) !important;
-        background: #eef3fb !important;
-        animation: method-card-pulse 3.6s ease-in-out infinite;
-    }#scene-07 .method-card strong {
-        margin-bottom: 0 !important;
-        font-size: 12px !important;
-    }#scene-07 .method-card:nth-child(2) { animation-delay: .35s; }#scene-07 .method-card:nth-child(3) { animation-delay: .7s; }#scene-07 .method-card:nth-child(4) { animation-delay: 1.05s; }#scene-07 .method-card:nth-child(5) { animation-delay: 1.4s; }
-}/* =====================================================================
+/* =====================================================================
    MODAL DIALOG PERSIAPAN KUIS (Petunjuk Kuis & Konfirmasi Siap)
    Sesuai desain K3 Walk: Header Fredoka, Card Petunjuk, Navy Button
    ===================================================================== */
@@ -1709,13 +1548,6 @@ body .app-bar > div[style*="background:rgba(255,255,255,0.15)"][style*="padding:
 @media (max-width: 700px) {.module-page .app-bar {
         height: 48px;
         min-height: 48px;
-    }.module-page #scene-10 .app-bar {
-        height: 48px !important;
-        min-height: 48px !important;
-    }.module-page #scene-07 .page,
-.module-page #scene-10 .page {
-        height: calc(100svh - 48px) !important;
-        max-height: calc(100svh - 48px) !important;
     }.module-page .scene.active > .page {
         height: calc(100svh - 48px);
         max-height: calc(100svh - 48px);
@@ -1761,29 +1593,6 @@ body .app-bar > div[style*="background:rgba(255,255,255,0.15)"][style*="padding:
         color: var(--ink);
         font-size: 13px;
         line-height: 1.45;
-    }#scene-07 .page {
-        padding-top: 8px !important;
-    }#scene-07 .panel.accent {
-        height: 84px !important;
-        min-height: 84px !important;
-        max-height: 84px !important;
-    }#scene-07 .section {
-        margin-top: 7px !important;
-    }#scene-07 .section h2 {
-        font-size: 18px !important;
-        margin-bottom: 7px !important;
-    }#scene-07 .term-grid {
-        gap: 5px !important;
-    }#scene-07 .method-card {
-        min-height: 44px !important;
-        padding: 5px 9px !important;
-        border-radius: 12px !important;
-        box-shadow: 0 3px 0 var(--navy-d) !important;
-        animation: none !important;
-    }#scene-07 .method-card strong {
-        font-size: 11px !important;
-    }#scene-07 .actions.split {
-        margin-top: 8px !important;
     }
 }/* =====================================================================
    TOMBOL MENU TASKBAR (STANDAR 3 GARIS / HAMBURGER ICON)
@@ -2753,23 +2562,6 @@ body .app-bar .score-trophy-icon {
 .module-page #scene-06 .app-bar .app-nav .btn-sound {
         height: 40px !important;
         min-height: 40px !important;
-    }/* 2. Kontainer Utama 1240px & Terpusat Vertikal */
-    .module-page #scene-06 .page {
-        width: 100% !important;
-        max-width: 1240px !important;
-        height: calc(100svh - 62px) !important;
-        max-height: calc(100svh - 62px) !important;
-        margin: 0 auto !important;
-        padding: clamp(14px, 2.2vh, 22px) clamp(32px, 4.5vw, 56px) !important;
-        display: flex !important;
-        flex-direction: column !important;
-        justify-content: center !important;
-        gap: clamp(12px, 1.8vh, 18px) !important;
-        overflow: hidden !important;
-    }.module-page #scene-06 .page > .eyebrow {
-        flex: 0 0 auto !important;
-        font-size: 13.5px !important;
-        margin: 0 0 -4px !important;
     }/* 3. Kartu Utama 2 Kolom (Tinggi Proporsional & Padat) */
     .module-page #scene-06 .m2-card {
         flex: 0 1 auto !important;
@@ -2855,262 +2647,10 @@ body .app-bar .score-trophy-icon {
         width: 100% !important;
         height: 100% !important;
         object-fit: contain !important;
-    }/* 4. Tombol Kembali & Lanjut Terkunci Sejajar */
-    .module-page #scene-06 .nav-split {
-        flex: 0 0 44px !important;
-        height: 44px !important;
-        width: 100% !important;
-        margin-top: 2px !important;
-        padding: 0 !important;
-        display: flex !important;
-        justify-content: space-between !important;
-        align-items: center !important;
-    }.module-page #scene-06 .nav-split .btn {
-        min-height: 44px !important;
-        padding: 0 26px !important;
-        font-size: 15px !important;
     }
 }
-
-/* =====================================================================
-   STANDAR PROPORSI & INTERAKTIVITAS MODUL 2 - HALAMAN 2 (#scene-07)
-   - Anti-potong 100% di semua tinggi layar desktop
-   - Koordinat tombol Kembali & Lanjut terkunci identik dengan Halaman 1
-   - Wave halus hanya pada tombol/kartu yang belum diklik
-   ===================================================================== */
-@keyframes wave-step-calm {
-    0%, 55%, 100% {
-        transform: translateY(0);
-        box-shadow: 0 3px 0 #b8c7d9, 0 0 0 0 rgba(245, 139, 34, 0);
-    }
-    75% {
-        transform: translateY(-2px);
-        box-shadow: 0 5px 0 #b8c7d9, 0 0 0 5px rgba(245, 139, 34, 0.22);
-    }
-}
-
-@keyframes wave-card-calm {
-    0%, 60%, 100% {
-        transform: translateY(0);
-        box-shadow: 0 4px 0 #0e1d38, 0 0 0 0 rgba(50, 98, 173, 0);
-    }
-    80% {
-        transform: translateY(-2px);
-        box-shadow: 0 6px 0 #0e1d38, 0 0 0 4px rgba(245, 139, 34, 0.22);
-    }
-}
-
-@media (min-width: 701px) {/* 1. Taskbar 62px tetap */
-    .module-page #scene-07 .app-bar {
-        height: 62px !important;
-        min-height: 62px !important;
-        padding-inline: 24px !important;
-    }.module-page #scene-07 .app-bar .app-nav > .btn:not(.btn-menu):not(.btn-sound),
-.module-page #scene-07 .app-bar .app-nav .btn-sound {
-        height: 40px !important;
-        min-height: 40px !important;
-    }/* 2. Kontainer Utama 1240px & Terjangkar Atas-Bawah Sama Persis dengan Hal. 1 */
-    .module-page #scene-07 .page {
-        width: 100% !important;
-        max-width: 1240px !important;
-        height: calc(100svh - 62px) !important;
-        max-height: calc(100svh - 62px) !important;
-        margin: 0 auto !important;
-        padding: clamp(16px, 2.5vh, 24px) clamp(32px, 4.5vw, 56px) !important;
-        display: flex !important;
-        flex-direction: column !important;
-        justify-content: space-between !important;
-        gap: clamp(8px, 1.3vh, 14px) !important;
-        overflow: hidden !important;
-    }/* Grup Heading Atas */
-    .module-page #scene-07 .page > .eyebrow {
-        flex: 0 0 auto !important;
-        font-size: 13px !important;
-        margin: 0 !important;
-    }.module-page #scene-07 .page > h1 {
-        flex: 0 0 auto !important;
-        font-size: clamp(24px, 2.2vw, 30px) !important;
-        line-height: 1.15 !important;
-        margin: -4px 0 0 !important;
-    }.module-page #scene-07 .page > .lead {
-        flex: 0 0 auto !important;
-        font-size: 14.5px !important;
-        margin: -4px 0 0 !important;
-        display: inline-flex !important;
-        align-items: center !important;
-        gap: 7px !important;
-        color: var(--ink) !important;
-    }.module-page #scene-07 .page > .lead::before {
-        content: "👆";
-        font-size: 15px;
-    }/* 3. STEPPER 1-6 (Proporsional & Tanpa Terpotong) */
-    .module-page #scene-07 .steps {
-        flex: 0 0 auto !important;
-        margin: 2px 0 !important;
-        padding: 4px 6px !important;
-        align-items: center !important;
-    }.module-page #scene-07 .step {
-        width: 48px !important;
-        height: 48px !important;
-        border-radius: 50% !important;
-        border: 2.5px solid #b8c7d9 !important;
-        border-bottom-width: 4px !important;
-        background: #ffffff !important;
-        color: var(--navy) !important;
-        font-family: "Fredoka", "Nunito", sans-serif !important;
-        font-size: 18px !important;
-        font-weight: 700 !important;
-        cursor: pointer !important;
-        position: relative !important;
-        transition: transform 0.16s ease, border-color 0.16s ease, background-color 0.16s ease !important;
-    }.module-page #scene-07 .step:not(.seen):not(.active) {
-        animation: wave-step-calm 3.6s infinite ease-in-out;
-    }.module-page #scene-07 .step:nth-of-type(2):not(.seen):not(.active) { animation-delay: 0.25s; }.module-page #scene-07 .step:nth-of-type(3):not(.seen):not(.active) { animation-delay: 0.50s; }.module-page #scene-07 .step:nth-of-type(4):not(.seen):not(.active) { animation-delay: 0.75s; }.module-page #scene-07 .step:nth-of-type(5):not(.seen):not(.active) { animation-delay: 1.00s; }.module-page #scene-07 .step:nth-of-type(6):not(.seen):not(.active) { animation-delay: 1.25s; }.module-page #scene-07 .step:hover {
-        animation: none !important;
-        transform: translateY(-2px) scale(1.05) !important;
-        border-color: var(--orange) !important;
-        background: #fff8f0 !important;
-        color: var(--orange-d) !important;
-    }.module-page #scene-07 .step:active {
-        transform: translateY(2px) !important;
-        border-bottom-width: 2px !important;
-    }.module-page #scene-07 .step.active,
-.module-page #scene-07 .step[aria-current="step"] {
-        background: var(--orange) !important;
-        border-color: #c96d12 !important;
-        color: #ffffff !important;
-        transform: scale(1.06) !important;
-        animation: none !important;
-    }.module-page #scene-07 .step.seen:not(.active) {
-        background: #eaf8ef !important;
-        border-color: var(--green) !important;
-        color: var(--green-d) !important;
-        animation: none !important;
-    }/* 4. Panel Detail Tahap (Rapi & Pas) */
-    .module-page #scene-07 .panel.accent {
-        flex: 0 0 auto !important;
-        min-height: clamp(74px, 10vh, 92px) !important;
-        padding: 13px 20px !important;
-        border: 2px solid #cbd6e1 !important;
-        border-left: 6px solid var(--navy) !important;
-        border-radius: 16px !important;
-        background: #ffffff !important;
-        display: flex !important;
-        flex-direction: column !important;
-        justify-content: center !important;
-    }.module-page #scene-07 .panel.accent h3 {
-        font-size: 16.5px !important;
-        color: var(--navy) !important;
-        margin: 0 0 3px !important;
-    }.module-page #scene-07 .panel.accent p {
-        font-size: 14.5px !important;
-        line-height: 1.4 !important;
-        color: var(--ink) !important;
-    }/* 5. Bagian Metode Identifikasi (Anti-Potong dengan Ruang Shadow Bawah) */
-    .module-page #scene-07 .section {
-        flex: 0 0 auto !important;
-        margin: 0 !important;
-        padding-bottom: 4px !important;
-    }.module-page #scene-07 .section > h2 {
-        font-size: 18px !important;
-        margin: 0 0 8px !important;
-        display: flex !important;
-        align-items: center !important;
-        gap: 10px !important;
-    }.module-page #scene-07 .section > h2::after {
-        content: "Klik kartu untuk detail metode";
-        font-family: "Nunito", sans-serif;
-        font-size: 11.5px;
-        font-weight: 800;
-        color: var(--blue);
-        background: #eef4fc;
-        border: 1.5px solid #c7d8f0;
-        padding: 2px 10px;
-        border-radius: 20px;
-    }.module-page #scene-07 .term-grid {
-        display: grid !important;
-        grid-template-columns: repeat(5, minmax(0, 1fr)) !important;
-        gap: 14px !important;
-    }.module-page #scene-07 .method-card {
-        position: relative !important;
-        min-height: clamp(102px, 13.5vh, 122px) !important;
-        padding: 12px 14px 30px !important;
-        border-radius: 16px !important;
-        background: #1b3664 !important;
-        border: 2px solid #122546 !important;
-        border-bottom: 4px solid #0e1d38 !important;
-        box-shadow: 0 4px 0 #0e1d38 !important;
-        color: #ffffff !important;
-        text-align: left !important;
-        display: flex !important;
-        flex-direction: column !important;
-        justify-content: flex-start !important;
-        gap: 5px !important;
-        cursor: pointer !important;
-        transition: transform 0.16s ease, background-color 0.16s ease, border-color 0.16s ease !important;
-    }.module-page #scene-07 .method-card:not(.seen) {
-        animation: wave-card-calm 4.4s infinite ease-in-out;
-    }.module-page #scene-07 .method-card:nth-child(2):not(.seen) { animation-delay: 0.35s; }.module-page #scene-07 .method-card:nth-child(3):not(.seen) { animation-delay: 0.70s; }.module-page #scene-07 .method-card:nth-child(4):not(.seen) { animation-delay: 1.05s; }.module-page #scene-07 .method-card:nth-child(5):not(.seen) { animation-delay: 1.40s; }.module-page #scene-07 .method-card::before {
-        font-size: 18px;
-        line-height: 1;
-        margin-bottom: 1px;
-    }.module-page #scene-07 .method-card:nth-child(1)::before { content: "👁️"; }.module-page #scene-07 .method-card:nth-child(2)::before { content: "🗣️"; }.module-page #scene-07 .method-card:nth-child(3)::before { content: "📋"; }.module-page #scene-07 .method-card:nth-child(4)::before { content: "📂"; }.module-page #scene-07 .method-card:nth-child(5)::before { content: "⚙️"; }.module-page #scene-07 .method-card::after {
-        content: "Detail ↗";
-        position: absolute;
-        right: 10px;
-        bottom: 8px;
-        font-size: 11px;
-        font-weight: 800;
-        color: #ffd45e;
-        background: rgba(255, 255, 255, 0.12);
-        padding: 2px 8px;
-        border-radius: 10px;
-        transition: background-color 0.15s ease, transform 0.15s ease;
-    }.module-page #scene-07 .method-card.seen::after {
-        content: "Dibuka ✓";
-        color: #7fdc9d;
-        background: rgba(47, 154, 86, 0.25);
-    }.module-page #scene-07 .method-card strong {
-        font-size: 15px !important;
-        line-height: 1.25 !important;
-        color: #ffffff !important;
-    }.module-page #scene-07 .method-card span {
-        display: none !important;
-    }.module-page #scene-07 .method-card:hover {
-        animation: none !important;
-        transform: translateY(-3px) !important;
-        background: #254882 !important;
-        border-color: var(--orange) !important;
-        border-bottom-color: #c96d12 !important;
-    }.module-page #scene-07 .method-card:hover::after {
-        background: var(--orange);
-        color: #ffffff;
-        transform: translateX(2px);
-    }.module-page #scene-07 .method-card:active {
-        transform: translateY(2px) !important;
-        border-bottom-width: 2px !important;
-    }/* 6. Kunci Koordinat Tombol Kembali & Lanjut Identik dengan Hal. 1 */
-    .module-page #scene-07 .actions.split {
-        flex: 0 0 44px !important;
-        height: 44px !important;
-        width: 100% !important;
-        margin: 0 !important;
-        padding: 0 !important;
-        display: flex !important;
-        justify-content: space-between !important;
-        align-items: center !important;
-    }.module-page #scene-07 .actions.split .btn {
-        min-height: 44px !important;
-        padding: 0 26px !important;
-        font-size: 15px !important;
-    }
-}/* Redesign Langkah 2: konten terisolasi agar taskbar dan identitas aplikasi tetap utuh. */
-.module-page #scene-07.active {
-    height: auto !important;
-    min-height: 100svh !important;
-    max-height: none !important;
-    overflow: visible !important;
-}.module-page #scene-07 .m2-identify-page {
+/* Redesign Langkah 2: variabel & komponen internal (kontainer & nav diatur .mod-shell / .mod-footer). */
+.module-page #scene-07 .m2-identify-page {
     --m2i-navy: #203d70;
     --m2i-blue: #3262ad;
     --m2i-orange: #f58b22;
@@ -3118,15 +2658,6 @@ body .app-bar .score-trophy-icon {
     --m2i-ink: #1c2a44;
     --m2i-muted: #5b6b82;
     --m2i-line: #cbd6e1;
-    width: 100%;
-    max-width: 1240px;
-    min-height: calc(100svh - 62px);
-    margin: 0 auto;
-    padding: clamp(16px, 2.5vh, 24px) clamp(28px, 4.5vw, 56px);
-    display: flex;
-    flex-direction: column;
-    justify-content: space-between;
-    gap: clamp(10px, 1.5vh, 16px);
     color: var(--m2i-ink);
     font-family: "Nunito", "Segoe UI", system-ui, sans-serif;
 }.module-page #scene-07 .m2i-top-header {
@@ -3412,14 +2943,6 @@ body .app-bar .score-trophy-icon {
     color: var(--m2i-blue);
     font-size: 11.5px;
     font-weight: 800;
-}.module-page #scene-07 .m2i-nav {
-    flex: 0 0 44px;
-    min-height: 44px;
-    margin: 0;
-}.module-page #scene-07 .m2i-nav .btn {
-    min-height: 44px;
-    padding: 0 26px;
-    font-size: 15px;
 }.module-page #scene-07 .m2i-dialog {
     width: min(500px, calc(100% - 32px));
     max-width: 500px;
@@ -3510,11 +3033,7 @@ body .app-bar .score-trophy-icon {
     }
 }
 
-@media (max-width: 700px) {.module-page #scene-07 .m2-identify-page {
-        min-height: calc(100svh - 52px);
-        padding: 18px 16px 28px;
-        gap: 18px;
-    }.module-page #scene-07 .m2i-top-header {
+@media (max-width: 700px) {.module-page #scene-07 .m2i-top-header {
         align-items: flex-start;
         flex-direction: column;
     }.module-page #scene-07 .m2i-progress-badge {
@@ -3937,314 +3456,7 @@ body .app-bar .score-trophy-icon {
     }
 }
 
-/* Modul 2 desktop: keep every lesson inside one fixed viewport. */
-@media (min-width: 901px) {.module-page #scene-06 .page {
-        justify-content: space-between !important;
-        gap: clamp(8px, 1.6vh, 12px) !important;
-    }.module-page #scene-07.active {
-        height: 100svh !important;
-        min-height: 100svh !important;
-        max-height: 100svh !important;
-        overflow: hidden !important;
-    }.module-page #scene-07 .m2-identify-page {
-        height: calc(100svh - 62px) !important;
-        min-height: 0 !important;
-        max-height: calc(100svh - 62px) !important;
-        padding: clamp(12px, 1.8vh, 16px) clamp(32px, 4.5vw, 56px) !important;
-        gap: clamp(6px, 1vh, 8px) !important;
-        overflow: hidden !important;
-    }.module-page #scene-07 .m2i-stage-slot {
-        min-height: clamp(108px, 17vh, 126px) !important;
-    }.module-page #scene-07 .m2i-methods {
-        gap: 6px !important;
-    }.module-page #scene-07 .m2i-method-grid {
-        gap: 12px !important;
-    }.module-page #scene-08.active,
-.module-page #scene-09.active,
-.module-page #scene-10.active,
-.module-page #scene-11.active {
-        height: 100svh !important;
-        min-height: 100svh !important;
-        max-height: 100svh !important;
-        overflow: hidden !important;
-    }.module-page #scene-08 > .page,
-.module-page #scene-09 > .page,
-.module-page #scene-10 > .page,
-.module-page #scene-11 > .page {
-        width: 100% !important;
-        max-width: 1240px !important;
-        height: calc(100svh - 62px) !important;
-        min-height: 0 !important;
-        max-height: calc(100svh - 62px) !important;
-        margin: 0 auto !important;
-        padding: clamp(14px, 2vh, 20px) clamp(32px, 4.5vw, 56px) !important;
-        gap: clamp(6px, 1.2vh, 10px) !important;
-        overflow: hidden !important;
-    }.module-page #scene-08 > .page > .eyebrow,
-.module-page #scene-09 > .page > .eyebrow,
-.module-page #scene-10 > .page > .eyebrow,
-.module-page #scene-11 > .page > .eyebrow {
-        flex: 0 0 auto;
-        margin: 0;
-        color: var(--blue);
-        font-size: 13px;
-    }.module-page #scene-08 > .page > h1,
-.module-page #scene-09 > .page > h1,
-.module-page #scene-10 > .page > h1,
-.module-page #scene-11 > .page > h1 {
-        flex: 0 0 auto;
-        margin: 0;
-        font-family: "Fredoka", "Nunito", sans-serif;
-        font-size: clamp(24px, 2.2vw, 30px);
-        line-height: 1.15;
-    }.module-page #scene-08 > .page > .lead,
-.module-page #scene-09 > .page > .lead,
-.module-page #scene-10 > .page > .lead,
-.module-page #scene-11 > .page > .lead {
-        flex: 0 0 auto;
-        margin: 0;
-        color: var(--muted);
-        font-size: 14.5px;
-        line-height: 1.4;
-    }.module-page #scene-08 > .page > .actions.split,
-.module-page #scene-09 > .page > .actions.split,
-.module-page #scene-10 > .page > .actions.split,
-.module-page #scene-11 > .page > .actions.split {
-        flex: 0 0 44px;
-        min-height: 44px;
-        height: 44px;
-        margin: auto 0 0 !important;
-        padding: 0;
-        align-items: center;
-    }.module-page #scene-08 > .page > .actions.split .btn,
-.module-page #scene-09 > .page > .actions.split .btn,
-.module-page #scene-10 > .page > .actions.split .btn,
-.module-page #scene-11 > .page > .actions.split .btn {
-        min-height: 44px;
-        padding: 0 26px;
-        font-size: 15px;
-    }.module-page #scene-08 .stage {
-        flex: 0 0 auto;
-        align-self: center;
-        width: min(100%, 90vh, 640px);
-        height: min(45vh, 320px);
-        margin: 0;
-        border: 2px solid var(--line);
-        border-radius: 18px;
-    }.module-page #scene-08 .stage svg {
-        width: 100%;
-        height: 100%;
-    }.module-page #scene-08 .found-list {
-        flex: 0 0 auto;
-        grid-template-columns: repeat(5, minmax(0, 1fr));
-        gap: 8px;
-        margin: 0;
-        padding-bottom: 5px;
-    }.module-page #scene-08 .found-list:empty {
-        display: none;
-    }.module-page #scene-08 .found-list li {
-        padding: 7px 9px;
-        border-radius: 11px;
-        font-size: 12px;
-        line-height: 1.3;
-    }.module-page #scene-09 .pick-row {
-        display: grid;
-        flex: 0 0 auto;
-        grid-template-columns: repeat(3, minmax(0, 1fr));
-        gap: 12px;
-        margin: 0;
-    }.module-page #scene-09 .pick {
-        min-height: clamp(58px, 9vh, 70px);
-        padding: 10px 14px;
-        border-radius: 14px;
-        font-size: 14px;
-        text-align: left;
-    }.module-page #scene-09 .risk-cols {
-        flex: 0 0 auto;
-        gap: 12px;
-    }.module-page #scene-09 .risk-col {
-        min-height: clamp(96px, 15vh, 112px);
-        padding: 10px;
-        border-radius: 14px;
-    }.module-page #scene-09 .risk-col strong {
-        margin-bottom: 6px;
-        font-size: 14px;
-    }.module-page #scene-09 .risk-col span {
-        padding: 5px 7px;
-        border-radius: 8px;
-        font-size: 12px;
-        line-height: 1.25;
-    }.module-page #scene-09 .msg {
-        flex: 0 0 auto;
-        min-height: 22px;
-        margin: 0;
-        font-size: 13px;
-    }.module-page #scene-09 > .page > .section {
-        flex: 0 0 auto;
-        margin: 0;
-        padding: 12px 14px;
-        border: 2px solid var(--line);
-        border-radius: 16px;
-        background: #fff;
-    }.module-page #scene-09 .section > h2 {
-        margin: 0 0 8px;
-        font-family: "Fredoka", "Nunito", sans-serif;
-        font-size: 18px;
-    }.module-page #scene-09 .sta div {
-        padding: 9px 12px;
-        border-radius: 12px;
-        font-size: 13px;
-    }.module-page #scene-09 .sta strong {
-        font-size: 16px;
-    }.module-page #scene-10 .control-layout {
-        display: flex;
-        flex: 1 1 auto;
-        min-height: 0;
-        flex-direction: column;
-        gap: 10px;
-    }.module-page #scene-10 .control-topics {
-        flex: 0 0 auto;
-        grid-template-columns: repeat(5, minmax(0, 1fr));
-        gap: 8px;
-    }.module-page #scene-10 .control-topic {
-        min-height: 68px;
-        padding: 9px 30px 9px 9px;
-        border-radius: 14px;
-        grid-template-columns: 32px minmax(0, 1fr);
-        gap: 8px;
-        font-size: 13px;
-    }.module-page #scene-10 .control-topic-icon {
-        width: 32px;
-        height: 32px;
-        font-size: 17px;
-    }.module-page #scene-10 .control-panels {
-        flex: 1 1 auto;
-        min-height: 0;
-    }.module-page #scene-10 .control-empty {
-        height: 100%;
-        min-height: 0;
-        padding: 16px;
-        border-radius: 16px;
-    }.module-page #scene-10 .control-panel {
-        display: flex;
-        height: 100%;
-        min-height: 0;
-        flex-direction: column;
-        padding: 12px 16px;
-        border-radius: 16px;
-    }.module-page #scene-10 .control-panel h2 {
-        flex: 0 0 auto;
-        margin: 0 0 8px;
-        font-family: "Fredoka", "Nunito", sans-serif;
-        font-size: 19px;
-    }.module-page #scene-10 .control-guides {
-        flex: 1 1 auto;
-        min-height: 0;
-        gap: 10px;
-    }.module-page #scene-10 .control-guide ul {
-        gap: 5px;
-        padding: 9px 12px 9px 30px;
-    }.module-page #scene-10 .control-guide li {
-        font-size: 13px;
-        line-height: 1.3;
-    }.module-page #scene-10 .control-reminder {
-        flex: 0 0 auto;
-        min-height: 52px;
-        margin-top: 8px;
-        padding: 8px 12px;
-        font-size: 13px;
-    }.module-page #scene-10 .control-reminder span {
-        flex-basis: 36px;
-        width: 36px;
-        height: 36px;
-        font-size: 20px;
-    }.module-page #scene-11 .flow {
-        flex: 0 0 auto;
-        grid-template-columns: repeat(5, minmax(0, 1fr));
-        gap: 10px;
-    }.module-page #scene-11 .flow li {
-        min-height: 60px;
-        padding: 12px 10px 12px 42px;
-        border: 2px solid var(--line);
-        border-radius: 14px;
-        font-size: 14px;
-    }.module-page #scene-11 .panel.accent-red {
-        flex: 1 1 auto;
-        min-height: 0;
-        display: flex;
-        flex-direction: column;
-        margin: 0;
-        padding: 16px 18px;
-        border: 2px solid var(--line);
-        border-left: 5px solid var(--red);
-        border-radius: 16px;
-        background: #fff;
-        overflow: hidden;
-    }.module-page #scene-11 .panel.accent-red h2 {
-        margin: 0 0 8px;
-        font-family: "Fredoka", "Nunito", sans-serif;
-        font-size: 20px;
-    }.module-page #scene-11 .panel.accent-red ul {
-        flex: 1 1 auto;
-        display: grid;
-        grid-template-columns: repeat(2, minmax(0, 1fr));
-        grid-template-rows: repeat(3, minmax(0, 1fr));
-        gap: 8px 18px;
-        margin: 0;
-        padding: 0;
-        list-style: none;
-    }.module-page #scene-11 .panel.accent-red li {
-        position: relative;
-        display: flex;
-        align-items: center;
-        margin: 0;
-        padding: 8px 10px 8px 30px;
-        border-radius: 10px;
-        background: #f7f9fc;
-        font-size: 13.5px;
-        line-height: 1.35;
-    }.module-page #scene-11 .panel.accent-red li::before {
-        position: absolute;
-        top: 50%;
-        left: 10px;
-        transform: translateY(-50%);
-        color: var(--red);
-        content: "!";
-        font-weight: 900;
-    }
-}
-
-@media (min-width: 901px) and (max-height: 640px) {.module-page #scene-07 .m2-identify-page {
-        padding-top: 6px !important;
-        padding-bottom: 6px !important;
-        gap: 4px !important;
-    }.module-page #scene-07 .m2i-stage-slot {
-        min-height: 96px !important;
-    }.module-page #scene-07 .m2i-stage-panel {
-        min-height: 96px !important;
-        gap: 12px !important;
-        padding: 8px 14px !important;
-    }.module-page #scene-07 .m2i-stage-icon {
-        width: 40px !important;
-        height: 40px !important;
-        flex-basis: 40px !important;
-        font-size: 20px !important;
-    }.module-page #scene-07 .m2i-stage-body h2 {
-        font-size: 16px !important;
-    }.module-page #scene-07 .m2i-stage-body p {
-        font-size: 13px !important;
-        line-height: 1.3 !important;
-    }.module-page #scene-07 .m2i-next-step {
-        height: 36px !important;
-        padding: 0 12px !important;
-    }.module-page #scene-07 .m2i-methods {
-        gap: 4px !important;
-    }.module-page #scene-07 .m2i-method-grid {
-        gap: 10px !important;
-    }.module-page #scene-07 .m2i-method-card {
-        min-height: 128px !important;
-    }
-}#developers-dialog {
+#developers-dialog {
     width: min(1120px, calc(100% - 32px));
     max-width: 1120px;
     max-height: min(88vh, 760px);
@@ -4408,41 +3620,7 @@ body .app-bar .score-trophy-icon {
     background: #2f9a56;
 }
 
-@media (min-width: 701px) {/* Unified outer container & FIXED bottom nav across Pages 1, 2, 3 */
-    .module-page #scene-06 .page,
-.module-page #scene-07 .m2-identify-page,
-.module-page #scene-08 > .page {
-        width: 100% !important;
-        max-width: 1240px !important;
-        height: calc(100svh - 62px) !important;
-        min-height: 0 !important;
-        max-height: calc(100svh - 62px) !important;
-        margin: 0 auto !important;
-        padding: clamp(14px, 2vh, 20px) clamp(28px, 4.5vw, 56px) 20px !important;
-        display: flex !important;
-        flex-direction: column !important;
-        justify-content: flex-start !important;
-        gap: clamp(10px, 1.4vh, 14px) !important;
-        overflow: hidden !important;
-    }.module-page #scene-06 .nav-split,
-.module-page #scene-07 .m2i-nav,
-.module-page #scene-08 > .page > .actions.split {
-        flex: 0 0 44px !important;
-        height: 44px !important;
-        min-height: 44px !important;
-        width: 100% !important;
-        margin: auto 0 0 !important;
-        padding: 0 !important;
-        display: flex !important;
-        justify-content: space-between !important;
-        align-items: center !important;
-    }.module-page #scene-06 .nav-split .btn,
-.module-page #scene-07 .m2i-nav .btn,
-.module-page #scene-08 > .page > .actions.split .btn {
-        min-height: 44px !important;
-        padding: 0 26px !important;
-        font-size: 15px !important;
-    }/* Page 1 (#scene-06) styled like Page 2 */
+@media (min-width: 701px) {/* Page 1 (#scene-06) styled like Page 2 */
     .module-page #scene-06 .m2-card {
         flex: 0 1 auto !important;
         margin: auto 0 !important;
@@ -7149,113 +6327,9 @@ body .app-bar .score-trophy-icon {
     }
 }
 
-.module-page .m2-course-nav {
-    display: flex;
-    align-items: center;
-    gap: 6px;
-    width: 100%;
-    max-width: 1120px;
-    flex: 0 0 auto;
-    margin: 0 auto 2px;
-    padding: 8px 0;
-    border-bottom: 2px solid #dbe4f0;
-    overflow-x: auto;
-    scrollbar-width: thin;
-}
-
-.module-page .m2-course-nav-tab {
-    display: inline-flex;
-    flex: 1 1 0;
-    align-items: center;
-    justify-content: flex-start;
-    gap: 5px;
-    min-width: 0;
-    min-height: 40px;
-    padding: 0 6px;
-    border: 2px solid #cbd6e1;
-    border-bottom-width: 4px;
-    border-radius: 13px;
-    background: #fff;
-    color: #52647e;
-    font: 800 11.5px "Nunito", "Segoe UI", sans-serif;
-    white-space: nowrap;
-    cursor: pointer;
-    transition: transform .1s ease, border-color .15s ease, background .15s ease, color .15s ease;
-}
-
-.module-page .m2-course-nav-tab > span:last-child {
-    overflow: hidden;
-    text-overflow: ellipsis;
-}
-
-.module-page .m2-course-nav-num {
-    flex-basis: 20px;
-    width: 20px;
-    height: 20px;
-}
-
-.module-page .m2-course-nav-tab:hover {
-    border-color: var(--orange, #f28c28);
-    background: #fffaf4;
-    color: var(--navy, #1f3a6e);
-}
-
-.module-page .m2-course-nav-tab:active {
-    transform: translateY(2px);
-    border-bottom-width: 2px;
-}
-
-.module-page .m2-course-nav-tab[aria-current="page"] {
-    border-color: var(--orange, #f28c28);
-    border-bottom-color: var(--orange-d, #cf6e12);
-    background: var(--orange, #f28c28);
-    color: #fff;
-}
-
-.module-page .m2-course-nav-num {
-    display: grid;
-    flex: 0 0 20px;
-    width: 20px;
-    height: 20px;
-    place-items: center;
-    border-radius: 50%;
-    background: #eef3fa;
-    color: var(--navy, #1f3a6e);
-    font-size: 12px;
-    font-weight: 900;
-}
-
-.module-page .m2-course-nav-tab[aria-current="page"] .m2-course-nav-num {
-    background: #fff;
-    color: var(--orange-d, #cf6e12);
-}
-
-@media (max-width: 760px) {
-    .module-page .m2-course-nav {
-        gap: 8px;
-        padding: 8px 0;
-    }
-
-    .module-page .m2-course-nav-tab {
-        flex: 0 0 auto;
-        min-width: max-content;
-        min-height: 36px;
-        padding: 0 12px 0 9px;
-        font-size: 12.5px;
-    }
-}
-
-.module-page #scene-09 > .risk-page {
-    width: 100%;
-    max-width: 1240px;
-    gap: 10px;
-    padding: 10px 24px 12px;
-}
-
 .module-page #scene-09 .risk-brief,
 .module-page #scene-09 .risk-level-panel,
-.module-page #scene-09 .risk-image-card,
-.module-page #scene-09 .risk-dock {
+.module-page #scene-09 .risk-image-card {
     border: 2px solid #cbd6e5;
     border-bottom-width: 5px;
     border-radius: 16px;
@@ -7559,57 +6633,8 @@ body .app-bar .score-trophy-icon {
     line-height: 1.2;
 }
 
-.module-page #scene-09 .risk-dock {
-    display: flex;
-    flex: 0 0 auto;
-    align-items: center;
-    gap: 12px;
-    padding: 8px 12px;
-}
-
-.module-page #scene-09 .risk-nav-btn,
-.module-page #scene-09 .risk-check-button {
-    min-height: 42px;
-    padding: 0 15px;
-    border: 2px solid #cbd6e5;
-    border-bottom-width: 5px;
-    border-radius: 12px;
-    background: #fff;
-    color: var(--navy);
-    font-size: 12px;
-    font-weight: 900;
-    white-space: nowrap;
-    cursor: pointer;
-}
-
-.module-page #scene-09 .risk-nav-btn:hover:not(:disabled) {
-    border-color: var(--blue);
-    background: #eef3fb;
-}
-
-.module-page #scene-09 .risk-nav-next {
-    border-color: var(--blue);
-    border-bottom-color: var(--navy);
-    background: var(--blue);
-    color: #fff;
-}
-
-.module-page #scene-09 .risk-count {
-    color: var(--navy);
-    font: 600 16px "Fredoka", "Nunito", sans-serif;
-    white-space: nowrap;
-}
-
 .module-page #scene-09 .risk-count b {
     color: var(--orange-d);
-}
-
-.module-page #scene-09 .risk-message {
-    flex: 1;
-    min-width: 0;
-    color: var(--muted);
-    font-size: 12px;
-    font-weight: 800;
 }
 
 .module-page #scene-09 .risk-message.bad {
@@ -7620,27 +6645,6 @@ body .app-bar .score-trophy-icon {
     color: var(--green-d);
 }
 
-.module-page #scene-09 .risk-check-button {
-    border-color: var(--orange);
-    border-bottom-color: var(--orange-d);
-    background: var(--orange);
-    color: #fff;
-    text-transform: uppercase;
-}
-
-.module-page #scene-09 .risk-check-button:hover:not(:disabled) {
-    background: #f79a3d;
-}
-
-.module-page #scene-09 .risk-check-button:disabled,
-.module-page #scene-09 .risk-nav-btn:disabled {
-    border-color: #dde2ea;
-    border-bottom-color: #c5ccd8;
-    background: #dde2ea;
-    color: #7b8799;
-    cursor: not-allowed;
-}
-
 @keyframes risk-card-shake {
     20% { transform: translateX(-4px); }
     40% { transform: translateX(4px); }
@@ -7649,21 +6653,6 @@ body .app-bar .score-trophy-icon {
 }
 
 @media (max-width: 900px) {
-    .module-page #scene-09.scene.active {
-        height: auto !important;
-        min-height: 100svh !important;
-        max-height: none !important;
-        overflow: visible !important;
-    }
-
-    .module-page #scene-09 > .risk-page {
-        height: auto !important;
-        min-height: calc(100svh - 62px) !important;
-        max-height: none !important;
-        overflow: visible !important;
-        padding: 10px 16px 24px !important;
-    }
-
     .module-page #scene-09 .risk-play {
         flex: 0 0 auto;
         grid-template-columns: 1fr;
@@ -7685,45 +6674,9 @@ body .app-bar .score-trophy-icon {
     .module-page #scene-09 .risk-image-card {
         min-height: 150px;
     }
-
-    .module-page #scene-09 .risk-dock {
-        display: grid;
-        grid-template-columns: auto 1fr auto;
-    }
-
-    .module-page #scene-09 .risk-message {
-        grid-column: 1 / -1;
-        grid-row: 2;
-    }
 }
 
 @media (max-width: 760px) {
-    .module-page #scene-09.scene.active {
-        height: 100svh !important;
-        min-height: 100svh !important;
-        max-height: 100svh !important;
-        overflow: hidden !important;
-    }
-
-    .module-page #scene-09 > .risk-page {
-        width: 100%;
-        height: calc(100svh - 62px) !important;
-        min-height: 0 !important;
-        max-height: calc(100svh - 62px) !important;
-        overflow: hidden !important;
-        gap: 6px;
-        padding: 7px 12px 8px !important;
-    }
-
-    .module-page #scene-09 .m2-course-nav {
-        flex: 0 0 auto;
-        gap: 8px;
-        padding: 2px 0 5px;
-        overflow-x: auto;
-        scrollbar-width: thin;
-        scroll-snap-type: x proximity;
-    }
-
     .module-page #scene-09 .risk-brief {
         position: relative;
         min-height: 62px;
@@ -7907,19 +6860,6 @@ body .app-bar .score-trophy-icon {
         -webkit-line-clamp: 2;
     }
 
-    .module-page #scene-09 .risk-dock {
-        grid-template-columns: repeat(2, minmax(0, 1fr));
-        gap: 8px;
-        padding: 8px;
-    }
-
-    .module-page #scene-09 .risk-nav-btn,
-    .module-page #scene-09 .risk-check-button {
-        width: 100%;
-        padding-inline: 7px;
-        font-size: 11px;
-    }
-
     .module-page #scene-09 .risk-count {
         font-size: 14px;
     }
@@ -7936,19 +6876,6 @@ body .app-bar .score-trophy-icon {
 }
 
 @media (max-width: 760px) and (max-height: 700px) {
-    .module-page #scene-09 > .risk-page {
-        gap: 4px;
-        padding: 4px 8px 5px !important;
-    }
-
-    .module-page #scene-09 .m2-course-nav {
-        padding-block: 0 3px;
-    }
-
-    .module-page #scene-09 .m2-course-nav-tab {
-        min-height: 32px;
-    }
-
     .module-page #scene-09 .risk-brief {
         min-height: 54px;
         padding-block: 5px;
@@ -7971,32 +6898,12 @@ body .app-bar .score-trophy-icon {
         padding: 5px;
     }
 
-    .module-page #scene-09 .risk-dock {
-        gap: 5px;
-        padding: 5px;
-    }
-
-    .module-page #scene-09 .risk-nav-btn,
-    .module-page #scene-09 .risk-check-button {
-        min-height: 36px;
-    }
-
     .module-page #scene-09 .risk-message {
         font-size: 10px;
     }
 }
 
 @media (min-width: 901px) and (max-height: 820px) {
-    .module-page #scene-09 > .risk-page {
-        padding-top: 7px !important;
-        padding-bottom: 8px !important;
-        gap: 7px !important;
-    }
-
-    .module-page #scene-09 .m2-course-nav-tab {
-        min-height: 36px;
-    }
-
     .module-page #scene-09 .risk-brief {
         min-height: 58px;
         padding-block: 6px;
@@ -8020,11 +6927,6 @@ body .app-bar .score-trophy-icon {
     .module-page #scene-09 .risk-image-card {
         gap: 4px;
         padding: 7px;
-    }
-
-    .module-page #scene-09 .risk-dock {
-        gap: 8px;
-        padding: 6px 9px;
     }
 }
 
@@ -8500,514 +7402,6 @@ body .app-bar .score-trophy-icon {
     }
 }
 
-.module-page #scene-11 .near-miss-page {
-    gap: clamp(6px, 1.1vh, 10px);
-}
-
-.module-page #scene-11 .near-miss-page > .m2-course-nav {
-    flex: 0 0 auto;
-}
-
-.module-page #scene-11 .near-miss-intro {
-    display: flex;
-    flex: 0 0 auto;
-    align-items: center;
-    justify-content: space-between;
-    gap: 16px;
-}
-
-.module-page #scene-11 .near-miss-intro > div:first-child {
-    min-width: 0;
-}
-
-.module-page #scene-11 .near-miss-intro .eyebrow {
-    margin: 0 0 2px;
-}
-
-.module-page #scene-11 .near-miss-intro h1 {
-    margin: 0;
-    font: 700 clamp(23px, 2.2vw, 30px)/1.12 "Fredoka", "Nunito", sans-serif;
-}
-
-.module-page #scene-11 .near-miss-intro .lead {
-    margin: 4px 0 0;
-    font-size: 13px;
-}
-
-.module-page #scene-11 .near-miss-step-count {
-    display: flex;
-    flex: 0 0 auto;
-    align-items: center;
-    gap: 8px;
-    padding: 7px 12px;
-    border: 1px solid #d9e4f2;
-    border-radius: 14px;
-    background: #eef3fb;
-    color: var(--navy);
-    font-size: 11px;
-    font-weight: 800;
-    line-height: 1.15;
-}
-
-.module-page #scene-11 .near-miss-step-count strong {
-    color: var(--blue);
-    font: 700 25px/1 "Fredoka", "Nunito", sans-serif;
-}
-
-.module-page #scene-11 .near-miss-flow-card {
-    display: flex;
-    flex: 0 0 auto;
-    flex-direction: column;
-    gap: 10px;
-    padding: 12px 16px;
-    border: 2px solid #cbd6e1;
-    border-bottom-width: 4px;
-    border-radius: 18px;
-    background: #fff;
-}
-
-.module-page #scene-11 .near-miss-section-head {
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-    gap: 12px;
-}
-
-.module-page #scene-11 .near-miss-section-head h2 {
-    margin: 0;
-    font: 700 18px/1.2 "Fredoka", "Nunito", sans-serif;
-}
-
-.module-page #scene-11 .near-miss-section-head p {
-    margin: 2px 0 0;
-    color: var(--muted);
-    font-size: 11px;
-    line-height: 1.3;
-}
-
-.module-page #scene-11 .near-miss-flow-label {
-    flex: 0 0 auto;
-    color: var(--blue);
-    font-size: 10px;
-    font-weight: 900;
-    letter-spacing: .07em;
-}
-
-.module-page #scene-11 .near-miss-flow {
-    display: grid;
-    flex: 1 1 auto;
-    grid-template-columns: repeat(5, minmax(0, 1fr));
-    gap: 0;
-    margin: 0;
-    padding: 0;
-    list-style: none;
-}
-
-.module-page #scene-11 .near-miss-flow li {
-    display: flex;
-    min-width: 0;
-    min-height: 100px;
-    flex-direction: column;
-    align-items: flex-start;
-    gap: 5px;
-    padding: 7px 12px;
-    border-right: 1px solid #dfe7f1;
-}
-
-.module-page #scene-11 .near-miss-flow li:last-child {
-    border-right: 0;
-}
-
-.module-page #scene-11 .near-miss-step-num {
-    display: grid;
-    width: 25px;
-    height: 25px;
-    flex: 0 0 25px;
-    place-items: center;
-    border-radius: 9px;
-    background: var(--navy);
-    color: #fff;
-    font-size: 11px;
-    font-weight: 900;
-}
-
-.module-page #scene-11 .near-miss-flow li:nth-child(2) .near-miss-step-num,
-.module-page #scene-11 .near-miss-flow li:nth-child(4) .near-miss-step-num {
-    background: var(--blue);
-}
-
-.module-page #scene-11 .near-miss-flow li:nth-child(5) .near-miss-step-num {
-    background: var(--green);
-}
-
-.module-page #scene-11 .near-miss-flow strong {
-    color: var(--navy);
-    font-size: 13px;
-    line-height: 1.2;
-}
-
-.module-page #scene-11 .near-miss-flow p {
-    margin: 0;
-    color: var(--muted);
-    font-size: 11px;
-    line-height: 1.3;
-}
-
-.module-page #scene-11 .near-miss-emergency {
-    display: grid;
-    flex: 1 1 0;
-    min-height: 0;
-    grid-template-columns: minmax(220px, .72fr) minmax(0, 1.28fr);
-    align-items: center;
-    gap: 16px;
-    padding: 12px 16px;
-    overflow: hidden;
-    border: 1px solid #f1c9c6;
-    border-left: 5px solid var(--red);
-    border-radius: 16px;
-    background: #fff;
-}
-
-.module-page #scene-11 .near-miss-emergency-head {
-    display: flex;
-    align-items: center;
-    gap: 10px;
-}
-
-.module-page #scene-11 .near-miss-alert-icon {
-    display: grid;
-    width: 38px;
-    height: 38px;
-    flex: 0 0 38px;
-    place-items: center;
-    border-radius: 50%;
-    background: #fdeceb;
-    color: var(--red);
-    font: 900 21px/1 "Fredoka", "Nunito", sans-serif;
-}
-
-.module-page #scene-11 .near-miss-emergency-head .eyebrow {
-    margin: 0 0 2px;
-    color: var(--red);
-    font-size: 10px;
-}
-
-.module-page #scene-11 .near-miss-emergency-head h2 {
-    margin: 0;
-    color: var(--navy);
-    font: 700 17px/1.2 "Fredoka", "Nunito", sans-serif;
-}
-
-.module-page #scene-11 .near-miss-emergency-head p {
-    margin: 3px 0 0;
-    color: var(--muted);
-    font-size: 11px;
-    line-height: 1.3;
-}
-
-.module-page #scene-11 .near-miss-response {
-    display: grid;
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-    gap: 5px 14px;
-    margin: 0;
-    padding: 0;
-    counter-reset: emergency;
-    list-style: none;
-}
-
-.module-page #scene-11 .near-miss-response li {
-    position: relative;
-    min-width: 0;
-    margin: 0;
-    padding: 4px 0 4px 25px;
-    color: var(--ink);
-    font-size: 12px;
-    line-height: 1.3;
-    counter-increment: emergency;
-}
-
-.module-page #scene-11 .near-miss-response li::before {
-    position: absolute;
-    top: 3px;
-    left: 0;
-    display: grid;
-    width: 18px;
-    height: 18px;
-    place-items: center;
-    border-radius: 50%;
-    background: #fdeceb;
-    color: var(--red);
-    content: counter(emergency);
-    font-size: 10px;
-    font-weight: 900;
-}
-
-@media (min-width: 701px) and (max-height: 640px) {
-    .module-page #scene-11 > .page {
-        gap: 5px !important;
-        padding-top: 8px !important;
-        padding-bottom: 8px !important;
-    }
-
-    .module-page #scene-11 .near-miss-intro h1 {
-        font-size: 23px;
-    }
-
-    .module-page #scene-11 .near-miss-intro .lead {
-        font-size: 11px;
-    }
-
-    .module-page #scene-11 .near-miss-flow-card {
-        gap: 6px;
-        padding: 8px 12px;
-    }
-
-    .module-page #scene-11 .near-miss-section-head h2 {
-        font-size: 15px;
-    }
-
-    .module-page #scene-11 .near-miss-section-head p {
-        font-size: 10px;
-    }
-
-    .module-page #scene-11 .near-miss-flow li {
-        min-height: 84px;
-        gap: 3px;
-        padding: 4px 8px;
-    }
-
-    .module-page #scene-11 .near-miss-step-num {
-        width: 21px;
-        height: 21px;
-        flex-basis: 21px;
-        border-radius: 7px;
-        font-size: 10px;
-    }
-
-    .module-page #scene-11 .near-miss-flow strong {
-        font-size: 11px;
-    }
-
-    .module-page #scene-11 .near-miss-flow p {
-        font-size: 10px;
-        line-height: 1.2;
-    }
-
-    .module-page #scene-11 .near-miss-emergency {
-        gap: 10px;
-        padding: 8px 12px;
-    }
-
-    .module-page #scene-11 .near-miss-alert-icon {
-        width: 30px;
-        height: 30px;
-        flex-basis: 30px;
-        font-size: 17px;
-    }
-
-    .module-page #scene-11 .near-miss-emergency-head h2 {
-        font-size: 14px;
-    }
-
-    .module-page #scene-11 .near-miss-emergency-head p,
-    .module-page #scene-11 .near-miss-response li {
-        font-size: 10px;
-    }
-
-    .module-page #scene-11 .near-miss-response {
-        gap: 2px 10px;
-    }
-
-    .module-page #scene-11 .near-miss-response li {
-        padding: 3px 0 3px 21px;
-        line-height: 1.2;
-    }
-
-    .module-page #scene-11 .near-miss-response li::before {
-        top: 3px;
-        width: 16px;
-        height: 16px;
-        font-size: 9px;
-    }
-}
-
-@media (max-width: 700px) {
-    .module-page #scene-11.active {
-        height: 100svh !important;
-        min-height: 100svh !important;
-        max-height: 100svh !important;
-        overflow: hidden !important;
-    }
-
-    .module-page #scene-11 > .page {
-        height: calc(100svh - 52px) !important;
-        min-height: 0 !important;
-        max-height: calc(100svh - 52px) !important;
-        gap: 5px !important;
-        padding: 6px 12px 8px !important;
-        overflow: hidden !important;
-    }
-
-    .module-page #scene-11 .near-miss-page > .m2-course-nav {
-        flex: 0 0 38px;
-        gap: 6px;
-        padding: 1px 0 4px;
-    }
-
-    .module-page #scene-11 .m2-course-nav-tab {
-        min-height: 32px;
-        padding-inline: 8px;
-        font-size: 11px;
-    }
-
-    .module-page #scene-11 .near-miss-intro {
-        gap: 6px;
-    }
-
-    .module-page #scene-11 .near-miss-intro .eyebrow {
-        font-size: 9px;
-    }
-
-    .module-page #scene-11 .near-miss-intro h1 {
-        font-size: clamp(18px, 5vw, 23px);
-    }
-
-    .module-page #scene-11 .near-miss-intro .lead {
-        max-width: 270px;
-        margin-top: 2px;
-        font-size: 10px;
-        line-height: 1.2;
-    }
-
-    .module-page #scene-11 .near-miss-step-count {
-        gap: 5px;
-        padding: 5px 7px;
-        border-radius: 10px;
-        font-size: 9px;
-    }
-
-    .module-page #scene-11 .near-miss-step-count strong {
-        font-size: 20px;
-    }
-
-    .module-page #scene-11 .near-miss-flow-card {
-        flex: 1 1 0;
-        min-height: 0;
-        gap: 6px;
-        padding: 8px 9px;
-        border-radius: 14px;
-    }
-
-    .module-page #scene-11 .near-miss-section-head h2 {
-        font-size: 15px;
-    }
-
-    .module-page #scene-11 .near-miss-section-head p {
-        font-size: 10px;
-    }
-
-    .module-page #scene-11 .near-miss-flow-label {
-        display: none;
-    }
-
-    .module-page #scene-11 .near-miss-flow {
-        display: flex;
-        min-height: 0;
-        gap: 7px;
-        overflow-x: auto;
-        overflow-y: hidden;
-        padding: 0 1px 4px;
-        scrollbar-width: thin;
-    }
-
-    .module-page #scene-11 .near-miss-flow li {
-        flex: 0 0 min(68vw, 190px);
-        min-height: 0;
-        gap: 4px;
-        padding: 7px 8px;
-        border: 1px solid #dfe7f1;
-        border-radius: 11px;
-        background: #f7f9fc;
-    }
-
-    .module-page #scene-11 .near-miss-step-num {
-        width: 22px;
-        height: 22px;
-        flex-basis: 22px;
-        font-size: 10px;
-    }
-
-    .module-page #scene-11 .near-miss-flow strong {
-        font-size: 11px;
-    }
-
-    .module-page #scene-11 .near-miss-flow p {
-        font-size: 10px;
-        line-height: 1.2;
-    }
-
-    .module-page #scene-11 .near-miss-emergency {
-        flex: 0 0 auto;
-        grid-template-columns: 1fr;
-        gap: 5px;
-        padding: 7px 9px;
-        border-radius: 13px;
-    }
-
-    .module-page #scene-11 .near-miss-alert-icon {
-        width: 27px;
-        height: 27px;
-        flex-basis: 27px;
-        font-size: 15px;
-    }
-
-    .module-page #scene-11 .near-miss-emergency-head {
-        gap: 7px;
-    }
-
-    .module-page #scene-11 .near-miss-emergency-head .eyebrow {
-        display: none;
-    }
-
-    .module-page #scene-11 .near-miss-emergency-head h2 {
-        font-size: 13px;
-    }
-
-    .module-page #scene-11 .near-miss-emergency-head p {
-        margin-top: 1px;
-        font-size: 9px;
-    }
-
-    .module-page #scene-11 .near-miss-response {
-        grid-template-columns: 1fr;
-        gap: 1px;
-    }
-
-    .module-page #scene-11 .near-miss-response li {
-        padding: 2px 0 2px 21px;
-        font-size: 9.5px;
-        line-height: 1.15;
-    }
-
-    .module-page #scene-11 .near-miss-response li::before {
-        top: 2px;
-        width: 15px;
-        height: 15px;
-        font-size: 8px;
-    }
-
-    .module-page #scene-11 .actions {
-        flex: 0 0 38px;
-        min-height: 38px;
-    }
-
-    .module-page #scene-11 .actions .btn {
-        min-height: 36px;
-        padding-inline: 14px;
-        font-size: 12px;
-    }
-}
-
 .module-page #scene-11 .m2-report-page {
     gap: clamp(6px, 1.1vh, 10px);
 }
@@ -9207,12 +7601,6 @@ body .app-bar .score-trophy-icon {
 }
 
 @media (min-width: 701px) and (max-height: 640px) {
-    .module-page #scene-11 > .m2-report-page {
-        gap: 5px !important;
-        padding-top: 8px !important;
-        padding-bottom: 8px !important;
-    }
-
     .module-page #scene-11 .m2-report-header h1 {
         font-size: 23px;
     }
@@ -9272,61 +7660,6 @@ body .app-bar .score-trophy-icon {
 }
 
 @media (max-width: 700px) {
-    .module-page #scene-11 > .m2-report-page {
-        height: calc(100svh - 52px) !important;
-        max-height: calc(100svh - 52px) !important;
-        gap: 5px !important;
-        padding: 6px 12px 8px !important;
-    }
-
-    .module-page #scene-11 .m2-report-page > .m2-course-nav {
-        flex: 0 0 38px;
-        gap: 6px;
-        padding: 1px 0 4px;
-    }
-
-    .module-page #scene-11 .m2-course-nav-tab {
-        min-height: 32px;
-        padding-inline: 8px;
-        font-size: 11px;
-    }
-
-    .module-page #scene-11 .m2-report-header {
-        align-items: center;
-        gap: 7px;
-    }
-
-    .module-page #scene-11 .m2-report-header .eyebrow {
-        font-size: 9px;
-    }
-
-    .module-page #scene-11 .m2-report-header h1 {
-        font-size: clamp(18px, 5vw, 23px);
-    }
-
-    .module-page #scene-11 .m2-report-header .m2i-lead {
-        max-width: 260px;
-        margin-top: 2px;
-        font-size: 10px;
-        line-height: 1.2;
-    }
-
-    .module-page #scene-11 .m2-report-header .m2i-progress-badge {
-        gap: 6px;
-        padding: 5px 7px;
-        border-radius: 10px;
-        font-size: 9px;
-    }
-
-    .module-page #scene-11 .m2-report-header .m2i-progress-dots {
-        gap: 3px;
-    }
-
-    .module-page #scene-11 .m2-report-header .m2i-progress-dots span {
-        width: 6px;
-        height: 6px;
-    }
-
     .module-page #scene-11 .m2-report-grid {
         grid-template-columns: minmax(0, 1fr);
         grid-template-rows: minmax(0, 1fr) 54px;
@@ -9395,18 +7728,6 @@ body .app-bar .score-trophy-icon {
         border-radius: 8px;
         font-size: 10px;
     }
-
-    .module-page #scene-11 > .m2-report-page > .actions.split {
-        flex: 0 0 38px;
-        height: 38px;
-        min-height: 38px;
-    }
-
-    .module-page #scene-11 > .m2-report-page > .actions.split .btn {
-        min-height: 36px;
-        padding-inline: 14px;
-        font-size: 12px;
-    }
 }
 
 @media (max-width: 380px) {
@@ -9442,100 +7763,6 @@ body .app-bar .score-trophy-icon {
     }
 }
 
-/* Keep Modul 2 bottom navigation controls aligned across lesson pages. */
-.module-page #scene-06 .nav-split,
-.module-page #scene-07 .m2i-nav,
-.module-page #scene-08 > .page > .actions.split,
-.module-page #scene-10 > .page > .actions.split,
-.module-page #scene-11 > .m2-report-page > .actions.split {
-    box-sizing: border-box !important;
-    flex: 0 0 44px !important;
-    height: 44px !important;
-    min-height: 44px !important;
-    margin: auto 0 0 !important;
-    padding: 0 !important;
-    border: 0 !important;
-    border-radius: 0 !important;
-    background: transparent !important;
-    box-shadow: none !important;
-    display: flex !important;
-    justify-content: space-between !important;
-    align-items: center !important;
-    gap: 0 !important;
-}
-
-.module-page #scene-06 .nav-split .btn,
-.module-page #scene-07 .m2i-nav .btn,
-.module-page #scene-08 > .page > .actions.split .btn,
-.module-page #scene-10 > .page > .actions.split .btn,
-.module-page #scene-11 > .m2-report-page > .actions.split .btn {
-    box-sizing: border-box !important;
-    min-height: 42px !important;
-    padding: 0 15px !important;
-    border: 2px solid #cbd6e5 !important;
-    border-bottom-width: 5px !important;
-    border-radius: 12px !important;
-    background: #fff !important;
-    color: var(--navy) !important;
-    font-size: 12px !important;
-    font-weight: 900 !important;
-    white-space: nowrap !important;
-    cursor: pointer !important;
-}
-
-.module-page #scene-06 .nav-split .btn-primary,
-.module-page #scene-07 .m2i-nav .btn-primary,
-.module-page #scene-08 > .page > .actions.split .btn-primary,
-.module-page #scene-10 > .page > .actions.split .btn-primary,
-.module-page #scene-11 > .m2-report-page > .actions.split .btn-primary {
-    border-color: var(--blue) !important;
-    border-bottom-color: var(--navy) !important;
-    background: var(--blue) !important;
-    color: #fff !important;
-}
-
-.module-page #scene-06 .nav-split .btn-secondary:hover:not(:disabled),
-.module-page #scene-07 .m2i-nav .btn-secondary:hover:not(:disabled),
-.module-page #scene-08 > .page > .actions.split .btn-secondary:hover:not(:disabled),
-.module-page #scene-10 > .page > .actions.split .btn-secondary:hover:not(:disabled),
-.module-page #scene-11 > .m2-report-page > .actions.split .btn-secondary:hover:not(:disabled) {
-    border-color: var(--blue) !important;
-    background: #eef3fb !important;
-}
-
-.module-page #scene-06 .nav-split .btn:disabled,
-.module-page #scene-07 .m2i-nav .btn:disabled,
-.module-page #scene-08 > .page > .actions.split .btn:disabled,
-.module-page #scene-10 > .page > .actions.split .btn:disabled,
-.module-page #scene-11 > .m2-report-page > .actions.split .btn:disabled {
-    border-color: #dde2ea !important;
-    border-bottom-color: #c5ccd8 !important;
-    background: #dde2ea !important;
-    color: #7b8799 !important;
-    cursor: not-allowed !important;
-}
-
-@media (max-width: 760px) {
-    .module-page #scene-06 .nav-split,
-    .module-page #scene-07 .m2i-nav,
-    .module-page #scene-08 > .page > .actions.split,
-    .module-page #scene-10 > .page > .actions.split,
-    .module-page #scene-11 > .m2-report-page > .actions.split {
-        flex-basis: 44px !important;
-        height: 44px !important;
-        min-height: 44px !important;
-    }
-
-    .module-page #scene-06 .nav-split .btn,
-    .module-page #scene-07 .m2i-nav .btn,
-    .module-page #scene-08 > .page > .actions.split .btn,
-    .module-page #scene-10 > .page > .actions.split .btn,
-    .module-page #scene-11 > .m2-report-page > .actions.split .btn {
-        min-height: 36px !important;
-        padding: 0 12px !important;
-    }
-}
-
 /* Use the same unboxed bottom navigation on Modul 1 and Modul 3 lesson pages. */
 .module-page #scene-03 .module-layout > .actions.split,
 .module-page #scene-03b .module-layout > .actions.split,
@@ -9565,16 +7792,17 @@ body .app-bar .score-trophy-icon {
 .module-page #scene-04b .module-layout > .actions.split .btn,
 .module-page #scene-12 .m3-apd-page > .actions.split .btn {
     box-sizing: border-box !important;
-    min-width: 0 !important;
+    min-width: 118px !important;
+    height: 42px !important;
     min-height: 42px !important;
-    padding: 0 15px !important;
-    border: 2px solid #cbd6e5 !important;
-    border-bottom-width: 5px !important;
+    padding: 0 24px !important;
+    border: 2px solid #cbd6e1 !important;
+    border-bottom: 4px solid #b5c3d3 !important;
     border-radius: 12px !important;
     background: #fff !important;
     color: var(--navy) !important;
-    font-size: 12px !important;
-    font-weight: 900 !important;
+    font-size: 14.5px !important;
+    font-weight: 800 !important;
     white-space: nowrap !important;
     cursor: pointer !important;
 }
@@ -9584,9 +7812,9 @@ body .app-bar .score-trophy-icon {
 .module-page #scene-04 .module-layout > .actions.split .btn-primary,
 .module-page #scene-04b .module-layout > .actions.split .btn-primary,
 .module-page #scene-12 .m3-apd-page > .actions.split .btn-primary {
-    border-color: var(--blue) !important;
+    border-color: #2f63b8 !important;
     border-bottom-color: var(--navy) !important;
-    background: var(--blue) !important;
+    background: #2f63b8 !important;
     color: #fff !important;
 }
 
@@ -9853,16 +8081,17 @@ body .app-bar .score-trophy-icon {
 .module-page #scene-15 .m4-page > .actions.split .btn,
 .module-page #scene-16 .m4-page > .actions.split .btn {
     box-sizing: border-box !important;
-    min-width: 0 !important;
+    min-width: 118px !important;
+    height: 42px !important;
     min-height: 42px !important;
-    padding: 0 15px !important;
-    border: 2px solid #cbd6e5 !important;
-    border-bottom-width: 5px !important;
+    padding: 0 24px !important;
+    border: 2px solid #cbd6e1 !important;
+    border-bottom: 4px solid #b5c3d3 !important;
     border-radius: 12px !important;
     background: #fff !important;
     color: var(--navy) !important;
-    font-size: 12px !important;
-    font-weight: 900 !important;
+    font-size: 14.5px !important;
+    font-weight: 800 !important;
     white-space: nowrap !important;
     cursor: pointer !important;
 }
@@ -9870,9 +8099,9 @@ body .app-bar .score-trophy-icon {
 .module-page #scene-14 .m4-page > .actions.split .btn-primary,
 .module-page #scene-15 .m4-page > .actions.split .btn-primary,
 .module-page #scene-16 .m4-page > .actions.split .btn-primary {
-    border-color: var(--blue) !important;
+    border-color: #2f63b8 !important;
     border-bottom-color: var(--navy) !important;
-    background: var(--blue) !important;
+    background: #2f63b8 !important;
     color: #fff !important;
 }
 
@@ -10211,5 +8440,1055 @@ body .app-bar .score-trophy-icon {
     #scene-17b .cert-footer-info {
         padding-top: 8px !important;
         font-size: 11.5px !important;
+    }
+}
+
+
+/* =====================================================================
+   SISTEM KOMPONEN MODUL DAUR ULANG (.mod-*)
+   Fondasi bersama lintas modul (Modul 1–4) agar ukuran kontainer, tab atas,
+   header judul, kartu materi, dan koordinat tombol Kembali/Lanjut konsisten
+   tanpa perlu membuat CSS per-#scene baru.
+   ===================================================================== */
+
+/* 1. Scene & Kontainer Halaman Materi (.mod-scene & .mod-shell) */
+@media (min-width: 901px) {
+    body.module-page .mod-scene.scene.active {
+        height: 100svh !important;
+        min-height: 100svh !important;
+        max-height: 100svh !important;
+        overflow: hidden !important;
+    }
+
+    body.module-page .mod-scene > .app-bar {
+        height: 62px !important;
+        min-height: 62px !important;
+        padding-inline: 24px !important;
+    }
+
+    body.module-page .mod-scene > .mod-shell {
+        box-sizing: border-box !important;
+        max-width: 1140px !important;
+        width: 100% !important;
+        height: calc(100svh - 62px) !important;
+        min-height: 0 !important;
+        max-height: calc(100svh - 62px) !important;
+        margin: 0 auto !important;
+        padding: 14px 28px 18px !important;
+        display: flex !important;
+        flex-direction: column !important;
+        justify-content: flex-start !important;
+        gap: 10px !important;
+        overflow: hidden !important;
+    }
+}
+
+/* 2. Navigasi Sub-Materi Atas (.mod-tabs, .mod-tab, .mod-tab-num) */
+body.module-page .mod-tabs {
+    box-sizing: border-box !important;
+    display: flex !important;
+    align-items: center !important;
+    gap: 8px !important;
+    width: 100% !important;
+    max-width: none !important;
+    flex: 0 0 auto !important;
+    margin: 0 !important;
+    padding: 2px 0 8px !important;
+    border-bottom: 2px solid #dbe4f0 !important;
+    overflow: visible !important;
+}
+
+body.module-page .mod-tab {
+    box-sizing: border-box !important;
+    display: inline-flex !important;
+    flex: 1 1 0 !important;
+    align-items: center !important;
+    justify-content: flex-start !important;
+    gap: 7px !important;
+    min-width: 0 !important;
+    height: 40px !important;
+    min-height: 40px !important;
+    padding: 0 10px !important;
+    border: 2px solid #cbd6e1 !important;
+    border-bottom-width: 4px !important;
+    border-radius: 13px !important;
+    background: #fff !important;
+    color: #52647e !important;
+    font: 800 12.5px "Nunito", "Segoe UI", sans-serif !important;
+    white-space: nowrap !important;
+    cursor: pointer !important;
+    transition: transform 0.1s ease, border-color 0.15s ease, background-color 0.15s ease, color 0.15s ease !important;
+}
+
+body.module-page .mod-tab > span:last-child {
+    overflow: hidden;
+    text-overflow: ellipsis;
+}
+
+body.module-page .mod-tab:hover {
+    border-color: var(--orange) !important;
+    background: #fffaf4 !important;
+    color: var(--navy) !important;
+}
+
+body.module-page .mod-tab:active {
+    transform: translateY(2px);
+    border-bottom-width: 2px !important;
+}
+
+body.module-page .mod-tab[aria-current="page"],
+body.module-page .mod-tab.is-active {
+    border-color: var(--orange) !important;
+    border-bottom-color: var(--orange-d) !important;
+    background: var(--orange) !important;
+    color: #fff !important;
+}
+
+body.module-page .mod-tab-num {
+    display: grid !important;
+    flex: 0 0 21px !important;
+    width: 21px !important;
+    height: 21px !important;
+    place-items: center !important;
+    border-radius: 50% !important;
+    background: #eef3fa !important;
+    color: var(--navy) !important;
+    font-size: 12px !important;
+    font-weight: 900 !important;
+}
+
+body.module-page .mod-tab[aria-current="page"] .mod-tab-num,
+body.module-page .mod-tab.is-active .mod-tab-num {
+    background: #fff !important;
+    color: var(--orange-d) !important;
+}
+
+/* 3. Header Judul & Lencana Progres (.mod-header, .mod-badge, .mod-dots) */
+body.module-page .mod-header {
+    flex: 0 0 auto !important;
+    display: flex !important;
+    align-items: flex-end !important;
+    justify-content: space-between !important;
+    gap: 16px !important;
+    margin: 0 !important;
+}
+
+body.module-page .mod-header .eyebrow,
+body.module-page .mod-eyebrow {
+    margin: 0 0 2px !important;
+    color: #3262ad !important;
+    font-size: 12px !important;
+    font-weight: 900 !important;
+    letter-spacing: 0.08em !important;
+    text-transform: uppercase !important;
+    line-height: 1.2 !important;
+}
+
+body.module-page .mod-header h1 {
+    margin: 0 !important;
+    color: #203d70 !important;
+    font-family: "Fredoka", "Nunito", sans-serif !important;
+    font-size: clamp(23px, 2.05vw, 28px) !important;
+    font-weight: 700 !important;
+    line-height: 1.15 !important;
+}
+
+body.module-page .mod-lead {
+    margin: 4px 0 0 !important;
+    color: var(--muted) !important;
+    font-size: 14px !important;
+    font-weight: 600 !important;
+    line-height: 1.38 !important;
+    max-width: none !important;
+}
+
+body.module-page .mod-badge {
+    flex: 0 0 auto !important;
+    display: flex !important;
+    align-items: center !important;
+    gap: 10px !important;
+    padding: 7px 14px !important;
+    border: 2px solid #cbd6e1 !important;
+    border-bottom-width: 4px !important;
+    border-radius: 999px !important;
+    background: #fff !important;
+    color: #203d70 !important;
+    font-size: 13px !important;
+    font-weight: 800 !important;
+}
+
+body.module-page .mod-dots {
+    display: flex !important;
+    gap: 5px !important;
+}
+
+body.module-page .mod-dots span {
+    width: 9px !important;
+    height: 9px !important;
+    border-radius: 50% !important;
+    background: #dce4ee !important;
+    transition: background-color 0.2s ease !important;
+}
+
+body.module-page .mod-dots span.done {
+    background: #2f9a56 !important;
+}
+
+/* 4. Kartu Konten Standar (.mod-card) */
+body.module-page .mod-card {
+    border: 2px solid #cbd6e1;
+    border-bottom-width: 4px;
+    border-radius: 18px;
+    background: #fff;
+}
+
+/* 5. Navigasi Bawah Terkunci (.mod-footer, .mod-btn-back, .mod-btn-next) */
+body.module-page .mod-footer {
+    box-sizing: border-box !important;
+    flex: 0 0 44px !important;
+    height: 44px !important;
+    min-height: 44px !important;
+    display: flex !important;
+    align-items: center !important;
+    justify-content: space-between !important;
+    width: 100% !important;
+    margin: auto 0 0 !important;
+    padding: 0 !important;
+    border: 0 !important;
+    border-radius: 0 !important;
+    background: transparent !important;
+    box-shadow: none !important;
+    gap: 12px !important;
+}
+
+body.module-page .mod-footer [hidden] {
+    display: none !important;
+}
+
+body.module-page .mod-footer .mod-btn-back:not([hidden]),
+body.module-page .mod-footer .mod-btn-next:not([hidden]),
+body.module-page .mod-footer .mod-btn-action:not([hidden]) {
+    box-sizing: border-box !important;
+    min-width: 118px !important;
+    height: 42px !important;
+    min-height: 42px !important;
+    padding: 0 24px !important;
+    border-radius: 12px !important;
+    font-family: "Nunito", "Segoe UI", sans-serif !important;
+    font-size: 14.5px !important;
+    font-weight: 800 !important;
+    line-height: 1 !important;
+    text-transform: none !important;
+    display: inline-flex !important;
+    align-items: center !important;
+    justify-content: center !important;
+    white-space: nowrap !important;
+    cursor: pointer !important;
+    transition: transform 0.15s ease, filter 0.15s ease, background-color 0.15s ease, border-color 0.15s ease !important;
+}
+
+body.module-page .mod-footer .mod-btn-back {
+    background: #fff !important;
+    border: 2px solid #cbd6e1 !important;
+    border-bottom: 4px solid #b5c3d3 !important;
+    color: #203d70 !important;
+}
+
+body.module-page .mod-footer .mod-btn-back:hover:not(:disabled) {
+    border-color: #3262ad !important;
+    border-bottom-color: #203d70 !important;
+    background: #f2f6fc !important;
+}
+
+body.module-page .mod-footer .mod-btn-next {
+    background: #2f63b8 !important;
+    border: 2px solid #2f63b8 !important;
+    border-bottom: 4px solid #203d70 !important;
+    color: #fff !important;
+}
+
+body.module-page .mod-footer .mod-btn-action {
+    background: #f58b22 !important;
+    border: 2px solid #f58b22 !important;
+    border-bottom: 4px solid #cf6e12 !important;
+    color: #fff !important;
+    padding: 0 20px !important;
+    font-size: 14px !important;
+}
+
+body.module-page .mod-footer .mod-btn-next:hover:not(:disabled),
+body.module-page .mod-footer .mod-btn-action:hover:not(:disabled) {
+    filter: brightness(1.06) !important;
+    transform: translateY(-1px) !important;
+}
+
+body.module-page .mod-footer .mod-btn-back:disabled,
+body.module-page .mod-footer .mod-btn-next:disabled,
+body.module-page .mod-footer .mod-btn-action:disabled {
+    background: #dde2ea !important;
+    border-color: #dde2ea !important;
+    border-bottom-color: #c5ccd8 !important;
+    color: #8c99ad !important;
+    cursor: not-allowed !important;
+    transform: none !important;
+    filter: none !important;
+}
+
+/* Slot informasi opsional di tengah .mod-footer (mis. skor/status latihan) */
+@media (min-width: 761px) {
+    body.module-page .mod-footer .mod-footer-meta,
+    body.module-page .mod-footer .risk-count {
+        padding: 6px 12px !important;
+        border: 1.5px solid #cbd6e1 !important;
+        border-radius: 999px !important;
+        background: #fff !important;
+        color: var(--navy) !important;
+        font-size: 13px !important;
+        font-weight: 800 !important;
+        line-height: 1.2 !important;
+        white-space: nowrap !important;
+    }
+
+    body.module-page .mod-footer .mod-footer-msg,
+    body.module-page .mod-footer .risk-message {
+        flex: 1 1 auto !important;
+        min-width: 0 !important;
+        padding: 7px 14px !important;
+        border: 1.5px solid #dbe4f0 !important;
+        border-radius: 12px !important;
+        background: rgba(255, 255, 255, 0.92) !important;
+        font-size: 13px !important;
+        font-weight: 800 !important;
+        white-space: nowrap !important;
+        overflow: hidden !important;
+        text-overflow: ellipsis !important;
+    }
+}
+
+/* =====================================================================
+   PENYESUAIAN KONTEN SPESIFIK MODUL 2 (DI ATAS FONDASI .mod-*)
+   ===================================================================== */
+@media (min-width: 901px) {
+    body.module-page #scene-06 .m2-card {
+        flex: 0 1 auto !important;
+        min-height: 0 !important;
+        max-height: calc(100svh - 235px) !important;
+        margin: auto 0 !important;
+    }
+
+    body.module-page #scene-07 .m2i-stepper {
+        flex: 0 0 auto !important;
+        padding: 0 !important;
+    }
+
+    body.module-page #scene-07 .m2i-stage-slot {
+        flex: 0 1 auto !important;
+        min-height: 0 !important;
+        margin: auto 0 0 !important;
+    }
+
+    body.module-page #scene-07 .m2i-methods {
+        flex: 0 1 auto !important;
+        min-height: 0 !important;
+        margin: 0 0 auto !important;
+    }
+
+    body.module-page #scene-09 .risk-brief {
+        min-height: 60px !important;
+        padding: 8px 14px !important;
+    }
+
+    body.module-page #scene-09 .risk-play {
+        flex: 1 1 0 !important;
+        min-height: 0 !important;
+    }
+}
+
+/* Halaman 5 Modul 2 (#scene-10): Gaya Tabel 2 Kolom Menyatu */
+body.module-page #scene-10 .control-layout {
+    flex: 1 1 0;
+    min-height: 0;
+    max-height: clamp(360px, 60vh, 490px);
+    margin: auto 0;
+    align-items: stretch;
+}
+
+body.module-page #scene-10 .control-panel {
+    justify-content: stretch;
+    gap: 0;
+    padding: 0;
+    overflow-y: auto;
+    background: #fff;
+}
+
+body.module-page #scene-10 .control-detail-head {
+    display: none !important;
+}
+
+body.module-page #scene-10 .control-guides {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 0;
+    height: 100%;
+    align-items: stretch;
+}
+
+body.module-page #scene-10 .control-guide {
+    display: flex;
+    flex-direction: column;
+    margin: 0;
+    border: 0;
+    border-radius: 0;
+    background: #fff;
+    box-shadow: none;
+}
+
+body.module-page #scene-10 .control-guide + .control-guide {
+    border-left: 1.5px solid #d5e0ec;
+}
+
+body.module-page #scene-10 .control-guide summary {
+    margin: 0;
+    padding: 11px 22px;
+    border-radius: 0;
+    font-size: 14.5px;
+    letter-spacing: 0.01em;
+}
+
+body.module-page #scene-10 .control-guide ul {
+    flex: 1 1 auto;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-evenly;
+    gap: 0;
+    margin: 0;
+    padding: 8px 22px 12px 40px;
+    border: 0;
+    border-radius: 0;
+    background: #fff;
+}
+
+body.module-page #scene-10 .control-guide li {
+    padding: 7px 0;
+    border-bottom: 1px solid #edf2f7;
+    font-size: clamp(12.5px, 0.9vw, 13.5px);
+    line-height: 1.38;
+}
+
+body.module-page #scene-10 .control-guide li:last-child {
+    border-bottom: 0;
+}
+
+body.module-page #scene-10 .control-guide li::before {
+    top: 7px;
+    left: -20px;
+}
+
+body.module-page #scene-10 .control-topics {
+    grid-template-rows: repeat(5, minmax(0, 1fr));
+    gap: 9px;
+}
+
+body.module-page #scene-10 .control-topic {
+    position: relative;
+    display: flex;
+    align-items: center;
+    justify-content: flex-start !important;
+    gap: 12px;
+    padding: 8px 46px 8px 12px;
+    font-size: 14px;
+    text-align: left;
+}
+
+body.module-page #scene-10 .control-topic-icon {
+    flex: 0 0 36px;
+    width: 36px;
+    height: 36px;
+    font-size: 18px;
+}
+
+body.module-page #scene-10 .control-topic-number {
+    top: 50%;
+    right: 12px;
+    transform: translateY(-50%);
+    width: 24px;
+    height: 24px;
+    font-size: 11.5px;
+}
+
+body.module-page #scene-10 .control-topic.seen::after {
+    content: none !important;
+    display: none !important;
+}
+
+/* Halaman 6 Modul 2 (#scene-11): Proporsi Kartu Detail & Langkah */
+body.module-page #scene-11 .m2-report-grid {
+    grid-template-columns: minmax(0, 1.6fr) minmax(260px, 0.85fr);
+    gap: clamp(16px, 2vw, 24px);
+    max-height: clamp(350px, 58vh, 460px);
+    margin: auto 0;
+    align-items: stretch;
+}
+
+body.module-page #scene-11 .m2-report-detail {
+    justify-content: flex-start;
+    gap: 14px;
+    padding: clamp(20px, 2.5vh, 28px);
+    overflow-y: auto;
+}
+
+body.module-page #scene-11 .m2-report-detail-head {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    flex: 0 0 auto;
+}
+
+body.module-page #scene-11 .m2-report-badge {
+    display: grid;
+    width: 44px;
+    height: 44px;
+    flex: 0 0 44px;
+    place-items: center;
+    border-radius: 13px;
+    background: var(--orange);
+    color: #fff;
+    font-family: "Fredoka", "Nunito", sans-serif;
+    font-size: 22px;
+    font-weight: 700;
+}
+
+body.module-page #scene-11 .m2-report-detail-head .m2i-stage-tag {
+    display: inline-block;
+    margin-bottom: 3px;
+    padding: 2px 9px;
+    border-radius: 999px;
+    background: #fff4e8;
+    color: #c5650c;
+    font-size: 11px;
+    font-weight: 900;
+    letter-spacing: 0.04em;
+    text-transform: uppercase;
+}
+
+body.module-page #scene-11 .m2-report-detail-head h2 {
+    margin: 0;
+    color: var(--navy);
+    font-family: "Fredoka", "Nunito", sans-serif;
+    font-size: clamp(19px, 1.6vw, 23px);
+    line-height: 1.2;
+}
+
+body.module-page #scene-11 .m2-report-detail > p {
+    font-size: clamp(15px, 1.1vw, 16.5px);
+    line-height: 1.52;
+    color: var(--ink);
+}
+
+body.module-page #scene-11 .m2-report-checklist {
+    padding: 14px 18px;
+    border-left: 4px solid var(--blue);
+    border-radius: 14px;
+    background: #f4f7fb;
+}
+
+body.module-page #scene-11 .m2-report-checklist > strong {
+    margin-bottom: 8px;
+    color: var(--navy);
+    font-size: 15px;
+}
+
+body.module-page #scene-11 .m2-report-checklist ul {
+    font-size: clamp(14px, 1vw, 15px);
+    line-height: 1.48;
+    color: var(--ink);
+}
+
+body.module-page #scene-11 .m2-report-checklist li + li {
+    margin-top: 5px;
+}
+
+body.module-page #scene-11 .m2-report-example {
+    margin-top: 12px;
+    padding-top: 10px;
+    border-top: 1px solid #d5deea;
+    color: var(--ink);
+    font-size: clamp(13.5px, 0.95vw, 14.5px);
+    line-height: 1.45;
+}
+
+body.module-page #scene-11 .m2-report-example strong {
+    color: var(--orange-d);
+}
+
+body.module-page #scene-11 .m2-report-steps {
+    grid-template-rows: repeat(5, minmax(0, 1fr));
+    gap: 10px;
+}
+
+body.module-page #scene-11 .m2-report-steps button {
+    gap: 12px;
+    padding: 10px 14px;
+    font-size: 14.5px;
+}
+
+body.module-page #scene-11 .m2-report-step-number {
+    width: 34px;
+    height: 34px;
+    flex-basis: 34px;
+    border-radius: 10px;
+    font-size: 14px;
+}
+
+/* Kepadatan Konten Tengah di Layar Laptop Pendek (tanpa menggeser tab/tombol) */
+@media (min-width: 901px) and (max-height: 760px) {
+    body.module-page #scene-06 .m2-card {
+        padding: 14px 20px !important;
+    }
+
+    body.module-page #scene-06 .video-wrapper {
+        max-height: clamp(185px, 34vh, 250px) !important;
+    }
+
+    body.module-page #scene-07 .m2i-step-circle {
+        width: 40px !important;
+        height: 40px !important;
+        font-size: 16px !important;
+    }
+
+    body.module-page #scene-07 .m2i-stepper::before {
+        top: 20px !important;
+    }
+
+    body.module-page #scene-07 .m2i-stage-panel {
+        min-height: 82px !important;
+        padding: 10px 16px !important;
+    }
+
+    body.module-page #scene-07 .m2i-method-card {
+        padding: 10px 12px !important;
+        gap: 6px !important;
+    }
+
+    body.module-page #scene-09 .risk-image-art {
+        width: clamp(44px, 7.5vh, 60px) !important;
+        height: clamp(44px, 7.5vh, 60px) !important;
+    }
+
+    body.module-page #scene-10 .control-guide summary {
+        padding: 9px 18px;
+        font-size: 13.5px;
+    }
+
+    body.module-page #scene-10 .control-guide ul {
+        padding: 6px 18px 8px 36px;
+    }
+
+    body.module-page #scene-10 .control-guide li {
+        padding: 5px 0;
+        font-size: 12.5px;
+        line-height: 1.32;
+    }
+}
+
+@media (min-width: 901px) and (max-height: 680px) {
+    body.module-page #scene-07 .m2i-step-circle {
+        width: 36px !important;
+        height: 36px !important;
+        font-size: 15px !important;
+    }
+
+    body.module-page #scene-07 .m2i-stepper::before {
+        top: 18px !important;
+    }
+
+    body.module-page #scene-07 .m2i-stage-panel {
+        min-height: 74px !important;
+        padding: 8px 14px !important;
+    }
+
+    body.module-page #scene-07 .m2i-stage-body h2 {
+        font-size: 17px !important;
+    }
+
+    body.module-page #scene-07 .m2i-stage-body p {
+        font-size: 12.5px !important;
+        line-height: 1.32 !important;
+    }
+
+    body.module-page #scene-07 .m2i-section-head h2 {
+        font-size: 15px !important;
+    }
+
+    body.module-page #scene-07 .m2i-method-card {
+        padding: 8px 10px !important;
+        gap: 4px !important;
+    }
+
+    body.module-page #scene-11 .m2-report-grid {
+        max-height: calc(100svh - 235px);
+    }
+
+    body.module-page #scene-11 .m2-report-detail {
+        gap: 10px;
+        padding: 14px 18px;
+    }
+
+    body.module-page #scene-11 .m2-report-badge {
+        width: 38px;
+        height: 38px;
+        flex-basis: 38px;
+        font-size: 18px;
+    }
+
+    body.module-page #scene-11 .m2-report-detail > p {
+        font-size: 14px;
+        line-height: 1.42;
+    }
+
+    body.module-page #scene-11 .m2-report-checklist {
+        padding: 10px 14px;
+    }
+
+    body.module-page #scene-11 .m2-report-checklist > strong {
+        font-size: 13.5px;
+        margin-bottom: 4px;
+    }
+
+    body.module-page #scene-11 .m2-report-checklist ul {
+        font-size: 13px;
+        line-height: 1.38;
+    }
+
+    body.module-page #scene-11 .m2-report-example {
+        margin-top: 8px;
+        padding-top: 7px;
+        font-size: 12.5px;
+    }
+
+    body.module-page #scene-11 .m2-report-steps {
+        gap: 7px;
+    }
+
+    body.module-page #scene-11 .m2-report-steps button {
+        padding: 7px 12px;
+        font-size: 13.5px;
+    }
+
+    body.module-page #scene-11 .m2-report-step-number {
+        width: 28px;
+        height: 28px;
+        flex-basis: 28px;
+        font-size: 12.5px;
+    }
+}
+
+/* Responsif Tablet & Mobile untuk Komponen .mod-* & Modul 2 (<= 900px) */
+@media (max-width: 900px) {
+    body.module-page:has(.mod-scene.active) {
+        overflow-x: hidden !important;
+        overflow-y: auto !important;
+    }
+
+    body.module-page .mod-scene.scene.active {
+        height: auto !important;
+        min-height: 100svh !important;
+        max-height: none !important;
+        overflow: visible !important;
+    }
+
+    body.module-page .mod-scene.scene.active > .mod-shell {
+        box-sizing: border-box !important;
+        max-width: 1140px !important;
+        width: 100% !important;
+        height: auto !important;
+        min-height: calc(100svh - 62px) !important;
+        max-height: none !important;
+        overflow: visible !important;
+        margin: 0 auto !important;
+        padding: 16px 20px 28px !important;
+        display: flex !important;
+        flex-direction: column !important;
+        gap: 14px !important;
+    }
+
+    body.module-page .mod-tabs {
+        padding: 4px 0 8px !important;
+        overflow-x: auto !important;
+        -webkit-overflow-scrolling: touch;
+    }
+
+    body.module-page .mod-tab {
+        flex: 0 0 auto !important;
+        min-width: max-content !important;
+        height: 36px !important;
+        min-height: 36px !important;
+        padding: 0 12px 0 9px !important;
+    }
+
+    body.module-page #scene-06 .m2-card {
+        max-height: none !important;
+        margin: 0 !important;
+        padding: 18px !important;
+    }
+
+    body.module-page #scene-06 .m2-grid {
+        grid-template-columns: 1fr !important;
+        gap: 18px !important;
+    }
+
+    body.module-page #scene-06 .hvr-callout {
+        display: flex !important;
+        height: auto !important;
+        min-height: 0 !important;
+    }
+
+    body.module-page #scene-06 .video-wrapper {
+        max-height: 340px !important;
+    }
+
+    body.module-page #scene-07 .m2i-stage-slot {
+        min-height: 0 !important;
+        height: auto !important;
+    }
+
+    body.module-page #scene-07 .m2i-method-grid {
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+    }
+
+    body.module-page #scene-08 .m2h-grid {
+        grid-template-columns: 1fr !important;
+        max-height: none !important;
+        margin: 0 !important;
+        gap: 14px !important;
+    }
+
+    body.module-page #scene-08 .m2h-stage-card {
+        padding: 10px;
+    }
+
+    body.module-page #scene-08 .m2h-stage-card .stage {
+        height: auto !important;
+        max-height: none !important;
+    }
+
+    body.module-page #scene-08 .found-list.m2h-checklist {
+        grid-template-rows: auto !important;
+        gap: 8px;
+    }
+
+    body.module-page #scene-10 .control-layout {
+        display: flex !important;
+        flex-direction: column !important;
+        max-height: none !important;
+        margin: 0 !important;
+        gap: 12px !important;
+    }
+
+    body.module-page #scene-10 .control-topics {
+        order: 1 !important;
+        display: flex !important;
+        flex: 0 0 auto !important;
+        gap: 8px;
+        overflow-x: auto;
+        padding: 2px 2px 6px;
+    }
+
+    body.module-page #scene-10 .control-topic {
+        flex: 0 0 auto !important;
+        min-width: 170px;
+        min-height: 52px !important;
+    }
+
+    body.module-page #scene-10 .control-panels {
+        order: 2 !important;
+        flex: 0 0 auto !important;
+    }
+
+    body.module-page #scene-10 .control-panel {
+        height: auto !important;
+        min-height: 0 !important;
+        overflow: visible !important;
+        padding: 16px !important;
+    }
+
+    body.module-page #scene-10 .control-detail-head {
+        display: flex !important;
+        position: static !important;
+        width: auto !important;
+        height: auto !important;
+        margin: 0 0 12px !important;
+        overflow: visible !important;
+        clip: auto !important;
+        white-space: normal !important;
+    }
+
+    body.module-page #scene-10 .control-guides {
+        grid-template-columns: 1fr !important;
+        gap: 10px !important;
+    }
+
+    body.module-page #scene-10 .control-guide + .control-guide {
+        border-left: 0;
+        border-top: 1.5px solid #d5e0ec;
+    }
+
+    body.module-page #scene-11 .m2-report-grid {
+        grid-template-columns: 1fr !important;
+        grid-template-rows: auto auto !important;
+        max-height: none !important;
+        margin: 0 !important;
+        gap: 14px !important;
+    }
+
+    body.module-page #scene-11 .m2-report-detail {
+        overflow: visible !important;
+        padding: 18px !important;
+    }
+
+    body.module-page #scene-11 .m2-report-steps {
+        display: grid !important;
+        grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
+        grid-template-rows: auto !important;
+        gap: 8px !important;
+    }
+
+    body.module-page #scene-11 .m2-report-steps button {
+        flex: initial !important;
+        width: 100% !important;
+        min-height: 48px !important;
+        padding: 10px 12px !important;
+        font-size: 13.5px !important;
+    }
+}
+
+@media (max-width: 760px) {
+    /* Khusus scene dengan carousel kartu sentuh 1 layar penuh di mobile */
+    body.module-page .mod-scene--carousel-mobile.scene.active {
+        height: 100svh !important;
+        min-height: 100svh !important;
+        max-height: 100svh !important;
+        overflow: hidden !important;
+    }
+
+    body.module-page .mod-scene--carousel-mobile.scene.active > .mod-shell {
+        height: calc(100svh - 62px) !important;
+        min-height: 0 !important;
+        max-height: calc(100svh - 62px) !important;
+        padding: 7px 12px 8px !important;
+        gap: 6px !important;
+        overflow: hidden !important;
+    }
+
+    body.module-page .mod-scene--carousel-mobile .risk-dock.mod-footer {
+        flex: 0 0 auto !important;
+        height: auto !important;
+        min-height: 0 !important;
+        display: grid !important;
+        grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
+        gap: 8px !important;
+        padding: 8px !important;
+        border: 2px solid #cbd6e5 !important;
+        border-bottom-width: 5px !important;
+        border-radius: 16px !important;
+        background: #fff !important;
+    }
+
+    body.module-page .mod-scene--carousel-mobile .risk-dock.mod-footer .mod-btn-back:not([hidden]),
+    body.module-page .mod-scene--carousel-mobile .risk-dock.mod-footer .mod-btn-next:not([hidden]),
+    body.module-page .mod-scene--carousel-mobile .risk-dock.mod-footer .mod-btn-action:not([hidden]) {
+        min-width: 0 !important;
+        width: 100% !important;
+        height: 38px !important;
+        min-height: 38px !important;
+        padding: 0 10px !important;
+        font-size: 12px !important;
+    }
+}
+
+@media (max-width: 700px) {
+    body.module-page .mod-scene:not(.mod-scene--carousel-mobile).scene.active > .mod-shell {
+        min-height: calc(100svh - 48px) !important;
+        padding: 12px 14px 24px !important;
+        gap: 12px !important;
+    }
+
+    body.module-page .mod-scene--carousel-mobile.scene.active > .mod-shell {
+        height: calc(100svh - 48px) !important;
+        max-height: calc(100svh - 48px) !important;
+    }
+
+    body.module-page .mod-header {
+        flex-direction: column !important;
+        align-items: flex-start !important;
+        gap: 8px !important;
+    }
+
+    body.module-page #scene-06 .hvr-pills {
+        display: grid !important;
+        grid-template-columns: 1fr !important;
+        gap: 8px !important;
+    }
+
+    body.module-page #scene-06 .hvr-callout {
+        padding: 14px !important;
+    }
+
+    body.module-page #scene-07 .m2i-stepper {
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+        row-gap: 10px;
+    }
+
+    body.module-page #scene-07 .m2i-method-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 10px;
+    }
+
+    body.module-page #scene-11 .m2-report-steps {
+        grid-template-columns: 1fr !important;
+    }
+}
+
+@media (max-width: 440px) {
+    body.module-page #scene-07 .m2i-method-grid {
+        grid-template-columns: 1fr;
+    }
+}
+
+
+/* Penyesuaian konten tengah Modul 1 (#scene-03 s/d #scene-04b) di atas fondasi .mod-* */
+body.module-page #scene-03 .m1-sb-stage {
+    max-width: none !important;
+    padding: 0 !important;
+    flex: 1 1 0 !important;
+    min-height: 0 !important;
+    justify-content: center !important;
+    margin: auto 0 !important;
+}
+
+body.module-page #scene-04 .m1-law-layout,
+body.module-page #scene-04b .m1-law-layout {
+    flex: 1 1 0;
+    min-height: 0;
+    max-height: clamp(360px, 60vh, 490px);
+    margin: auto 0;
+}
+
+body.module-page #scene-04 .m1-law-detail,
+body.module-page #scene-04b .m1-law-detail {
+    overflow-y: auto;
+    justify-content: flex-start;
+}
+
+@media (max-width: 900px) {
+    body.module-page #scene-03 .m1-sb-stage {
+        flex: 0 0 auto !important;
+        margin: 0 !important;
+    }
+
+    body.module-page #scene-04 .m1-law-layout,
+    body.module-page #scene-04b .m1-law-layout {
+        max-height: none;
+        margin: 0;
     }
 }
