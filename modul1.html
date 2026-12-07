@@ -12,7 +12,7 @@
 <body class="module-page">
 
 <!-- SCENE 3: PENGERTIAN K3 -->
-<section id="scene-03" class="scene active">
+<section id="scene-03" class="scene mod-scene active">
     <header class="app-bar">
         <div class="brand">K3 BONGKAR MUAT</div>
         <span class="crumb">Modul 1 &middot; Prinsip Dasar</span>
@@ -36,34 +36,37 @@
         </div>
     </header>
 
-    <div class="page module-layout m1-sb-layout">
+    <div class="page mod-shell">
         <!-- Bar Sub-Tab Bagian Modul 1 -->
-        <nav class="m1-sb-tabs" aria-label="Sub-materi Modul 1">
-            <button class="m1-sb-tab active" type="button" data-go="scene-03" aria-current="page">
-                <span class="m1-sb-tab-num">1</span>
+        <nav class="mod-tabs" aria-label="Sub-materi Modul 1">
+            <button class="mod-tab" type="button" data-go="scene-03" aria-current="page">
+                <span class="mod-tab-num">1</span>
                 <span>Pengertian</span>
             </button>
-            <button class="m1-sb-tab" type="button" data-go="scene-03b">
-                <span class="m1-sb-tab-num">2</span>
+            <button class="mod-tab" type="button" data-go="scene-03b">
+                <span class="mod-tab-num">2</span>
                 <span>Tujuan K3</span>
             </button>
-            <button class="m1-sb-tab" type="button" data-go="scene-04">
-                <span class="m1-sb-tab-num">3</span>
+            <button class="mod-tab" type="button" data-go="scene-04">
+                <span class="mod-tab-num">3</span>
                 <span>Landasan Hukum</span>
             </button>
-            <button class="m1-sb-tab" type="button" data-go="scene-04b">
-                <span class="m1-sb-tab-num">4</span>
+            <button class="mod-tab" type="button" data-go="scene-04b">
+                <span class="mod-tab-num">4</span>
                 <span>Regulasi Teknis</span>
             </button>
         </nav>
 
+        <div class="mod-header">
+            <div>
+                <div class="eyebrow mod-eyebrow">Bagian 1 dari 4 &middot; Modul 1</div>
+                <h1>Apa itu K3?</h1>
+                <p class="mod-lead">Pahami definisi dasar K3 dan bandingkan standar nasional maupun internasional.</p>
+            </div>
+        </div>
+
         <!-- Area Konten Utama: Kartu Materi Kiri + Maskot Gambar Kanan -->
         <div class="m1-sb-stage">
-            <div class="m1-sb-card-head">
-                <span class="m1-sb-eyebrow">Materi 1 &middot; Definisi Dasar</span>
-                <h1>Apa itu K3?</h1>
-                <span class="m1-sb-underline" aria-hidden="true"></span>
-            </div>
 
             <div class="m1-sb-grid">
                 <!-- Kolom Kiri: Kartu Penjelasan & 3 Tombol Standar -->
@@ -123,28 +126,18 @@
                     </div>
                 </aside>
             </div>
+        </div>
 
-            <!-- Bar Navigasi Bawah: < Menu dan Lanjut > -->
-            <div class="actions split m1-sb-actions">
-                <button class="btn m1-sb-btn-back" type="button" data-go="scene-02">
-                    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-                        <polyline points="15 18 9 12 15 6"></polyline>
-                    </svg>
-                    <span>Menu</span>
-                </button>
-                <button class="btn btn-primary m1-sb-btn-next" type="button" data-go="scene-03b" data-mark="1:pengertian">
-                    <span>Lanjut</span>
-                    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-                        <polyline points="9 18 15 12 9 6"></polyline>
-                    </svg>
-                </button>
-            </div>
+        <!-- Bar Navigasi Bawah Seragam -->
+        <div class="mod-footer">
+            <button class="btn btn-secondary mod-btn-back" type="button" data-go="scene-02">Kembali</button>
+            <button class="btn btn-primary mod-btn-next" type="button" data-go="scene-03b" data-mark="1:pengertian">Lanjut</button>
         </div>
     </div>
 </section>
 
 <!-- SCENE 3B: TUJUAN K3 -->
-<section id="scene-03b" class="scene">
+<section id="scene-03b" class="scene mod-scene">
     <header class="app-bar">
         <div class="brand">K3 BONGKAR MUAT</div>
         <span class="crumb">Modul 1 &middot; Tujuan K3</span>
@@ -166,16 +159,19 @@
             </button>
         </div>
     </header>
-    <div class="page module-layout">
-        <nav class="m1-sb-tabs" aria-label="Halaman materi Modul 1">
-            <button class="m1-sb-tab" type="button" data-go="scene-03"><span class="m1-sb-tab-num">1</span><span>Pengertian</span></button>
-            <button class="m1-sb-tab" type="button" data-go="scene-03b" aria-current="page"><span class="m1-sb-tab-num">2</span><span>Tujuan K3</span></button>
-            <button class="m1-sb-tab" type="button" data-go="scene-04"><span class="m1-sb-tab-num">3</span><span>Landasan Hukum</span></button>
-            <button class="m1-sb-tab" type="button" data-go="scene-04b"><span class="m1-sb-tab-num">4</span><span>Regulasi Teknis</span></button>
+    <div class="page mod-shell">
+        <nav class="mod-tabs" aria-label="Halaman materi Modul 1">
+            <button class="mod-tab" type="button" data-go="scene-03"><span class="mod-tab-num">1</span><span>Pengertian</span></button>
+            <button class="mod-tab" type="button" data-go="scene-03b" aria-current="page"><span class="mod-tab-num">2</span><span>Tujuan K3</span></button>
+            <button class="mod-tab" type="button" data-go="scene-04"><span class="mod-tab-num">3</span><span>Landasan Hukum</span></button>
+            <button class="mod-tab" type="button" data-go="scene-04b"><span class="mod-tab-num">4</span><span>Regulasi Teknis</span></button>
         </nav>
-        <div class="module-layout-heading">
-            <div class="eyebrow">Modul 1 &middot; Bagian 2 dari 4</div>
-            <h1>Tujuan K3</h1>
+        <div class="mod-header">
+            <div>
+                <div class="eyebrow mod-eyebrow">Bagian 2 dari 4 &middot; Modul 1</div>
+                <h1>Tujuan K3</h1>
+                <p class="mod-lead">Klik setiap poin tujuan K3 di bawah untuk membaca penjelasan dan contoh penerapannya.</p>
+            </div>
         </div>
         <main class="m1-goal-accordion-list" aria-label="Materi tujuan K3">
             <div class="m1-goal-accordion-scroll">
@@ -239,27 +235,15 @@
                 <div id="m1-goal-dialog-content" class="m1-goal-dialog-content"></div>
             </div>
         </dialog>
-        <div class="actions split duo-action-bar">
-            <button class="btn btn-duo-back" type="button" data-go="scene-03">
-                <svg style="width:18px;height:18px;min-width:18px;display:block;flex-shrink:0;" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-                    <line x1="19" y1="12" x2="5" y2="12"></line>
-                    <polyline points="12 19 5 12 12 5"></polyline>
-                </svg>
-                <span>Kembali</span>
-            </button>
-            <button class="btn btn-primary btn-duo-next" type="button" data-go="scene-04" data-mark="1:tujuan">
-                <span>Lanjut</span>
-                <svg style="width:18px;height:18px;min-width:18px;display:block;flex-shrink:0;" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-                    <line x1="5" y1="12" x2="19" y2="12"></line>
-                    <polyline points="12 5 19 12 12 19"></polyline>
-                </svg>
-            </button>
+        <div class="mod-footer">
+            <button class="btn btn-secondary mod-btn-back" type="button" data-go="scene-03">Kembali</button>
+            <button class="btn btn-primary mod-btn-next" type="button" data-go="scene-04" data-mark="1:tujuan">Lanjut</button>
         </div>
     </div>
 </section>
 
 <!-- SCENE 4: LANDASAN HUKUM -->
-<section id="scene-04" class="scene">
+<section id="scene-04" class="scene mod-scene">
     <header class="app-bar">
         <div class="brand">K3 BONGKAR MUAT</div>
         <span class="crumb">Modul 1 &middot; Landasan Hukum</span>
@@ -281,22 +265,22 @@
             </button>
         </div>
     </header>
-    <div class="page module-layout">
-        <nav class="m1-sb-tabs" aria-label="Halaman materi Modul 1">
-            <button class="m1-sb-tab" type="button" data-go="scene-03"><span class="m1-sb-tab-num">1</span><span>Pengertian</span></button>
-            <button class="m1-sb-tab" type="button" data-go="scene-03b"><span class="m1-sb-tab-num">2</span><span>Tujuan K3</span></button>
-            <button class="m1-sb-tab" type="button" data-go="scene-04" aria-current="page"><span class="m1-sb-tab-num">3</span><span>Landasan Hukum</span></button>
-            <button class="m1-sb-tab" type="button" data-go="scene-04b"><span class="m1-sb-tab-num">4</span><span>Regulasi Teknis</span></button>
+    <div class="page mod-shell">
+        <nav class="mod-tabs" aria-label="Halaman materi Modul 1">
+            <button class="mod-tab" type="button" data-go="scene-03"><span class="mod-tab-num">1</span><span>Pengertian</span></button>
+            <button class="mod-tab" type="button" data-go="scene-03b"><span class="mod-tab-num">2</span><span>Tujuan K3</span></button>
+            <button class="mod-tab" type="button" data-go="scene-04" aria-current="page"><span class="mod-tab-num">3</span><span>Landasan Hukum</span></button>
+            <button class="mod-tab" type="button" data-go="scene-04b"><span class="mod-tab-num">4</span><span>Regulasi Teknis</span></button>
         </nav>
-        <div class="module-layout-heading m1-law-heading">
+        <div class="mod-header m1-law-heading">
             <div>
-                <div class="eyebrow">Modul 1 &middot; Bagian 3 dari 4</div>
+                <div class="eyebrow mod-eyebrow">Bagian 3 dari 4 &middot; Modul 1</div>
                 <h1>Landasan Hukum K3</h1>
-                <p class="m1-law-lead">Pilih salah satu dari lima landasan hukum untuk melihat makna dan penerapannya dalam K3.</p>
+                <p class="mod-lead m1-law-lead">Pilih semua lima landasan hukum di samping untuk membuka tombol Lanjut.</p>
             </div>
-            <div class="m1-law-progress" aria-live="polite">
+            <div class="mod-badge m1-law-progress" aria-live="polite">
                 <span id="m1-law-progress-text">1 / 5 Landasan</span>
-                <div id="m1-law-progress-dots" class="m1-law-progress-dots" aria-hidden="true">
+                <div id="m1-law-progress-dots" class="mod-dots m1-law-progress-dots" aria-hidden="true">
                     <span class="done"></span><span></span><span></span><span></span><span></span>
                 </div>
             </div>
@@ -322,27 +306,15 @@
             </article>
             <nav id="m1-law-steps" class="m1-law-steps" aria-label="Pilih landasan hukum"></nav>
         </main>
-        <div class="actions split duo-action-bar">
-            <button class="btn btn-duo-back" type="button" data-go="scene-03b">
-                <svg style="width:18px;height:18px;min-width:18px;display:block;flex-shrink:0;" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-                    <line x1="19" y1="12" x2="5" y2="12"></line>
-                    <polyline points="12 19 5 12 12 5"></polyline>
-                </svg>
-                <span>Kembali</span>
-            </button>
-            <button id="m1-law-next" class="btn btn-primary btn-duo-next" type="button" data-go="scene-04b" data-mark="1:landasan" disabled>
-                <span>Lanjut</span>
-                <svg style="width:18px;height:18px;min-width:18px;display:block;flex-shrink:0;" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-                    <line x1="5" y1="12" x2="19" y2="12"></line>
-                    <polyline points="12 5 19 12 12 19"></polyline>
-                </svg>
-            </button>
+        <div class="mod-footer">
+            <button class="btn btn-secondary mod-btn-back" type="button" data-go="scene-03b">Kembali</button>
+            <button id="m1-law-next" class="btn btn-primary mod-btn-next" type="button" data-go="scene-04b" data-mark="1:landasan" disabled>Lanjut</button>
         </div>
     </div>
 </section>
 
 <!-- SCENE 4B: REGULASI TEKNIS -->
-<section id="scene-04b" class="scene">
+<section id="scene-04b" class="scene mod-scene">
     <header class="app-bar">
         <div class="brand">K3 BONGKAR MUAT</div>
         <span class="crumb">Modul 1 &middot; Regulasi Teknis</span>
@@ -364,22 +336,22 @@
             </button>
         </div>
     </header>
-    <div class="page module-layout">
-        <nav class="m1-sb-tabs" aria-label="Halaman materi Modul 1">
-            <button class="m1-sb-tab" type="button" data-go="scene-03"><span class="m1-sb-tab-num">1</span><span>Pengertian</span></button>
-            <button class="m1-sb-tab" type="button" data-go="scene-03b"><span class="m1-sb-tab-num">2</span><span>Tujuan K3</span></button>
-            <button class="m1-sb-tab" type="button" data-go="scene-04"><span class="m1-sb-tab-num">3</span><span>Landasan Hukum</span></button>
-            <button class="m1-sb-tab" type="button" data-go="scene-04b" aria-current="page"><span class="m1-sb-tab-num">4</span><span>Regulasi Teknis</span></button>
+    <div class="page mod-shell">
+        <nav class="mod-tabs" aria-label="Halaman materi Modul 1">
+            <button class="mod-tab" type="button" data-go="scene-03"><span class="mod-tab-num">1</span><span>Pengertian</span></button>
+            <button class="mod-tab" type="button" data-go="scene-03b"><span class="mod-tab-num">2</span><span>Tujuan K3</span></button>
+            <button class="mod-tab" type="button" data-go="scene-04"><span class="mod-tab-num">3</span><span>Landasan Hukum</span></button>
+            <button class="mod-tab" type="button" data-go="scene-04b" aria-current="page"><span class="mod-tab-num">4</span><span>Regulasi Teknis</span></button>
         </nav>
-        <div class="module-layout-heading m1-law-heading">
+        <div class="mod-header m1-law-heading">
             <div>
-                <div class="eyebrow">Modul 1 &middot; Bagian 4 dari 4</div>
+                <div class="eyebrow mod-eyebrow">Bagian 4 dari 4 &middot; Modul 1</div>
                 <h1>Regulasi Teknis K3</h1>
-                <p class="m1-law-lead">Pilih salah satu dari empat regulasi untuk melihat pengaturan dan penerapannya dalam K3.</p>
+                <p class="mod-lead m1-law-lead">Pilih semua empat regulasi di samping untuk membuka tombol Lanjut ke Kuis.</p>
             </div>
-            <div class="m1-law-progress" aria-live="polite">
+            <div class="mod-badge m1-law-progress" aria-live="polite">
                 <span id="m1-reg-progress-text">1 / 4 Regulasi</span>
-                <div id="m1-reg-progress-dots" class="m1-law-progress-dots" aria-hidden="true">
+                <div id="m1-reg-progress-dots" class="mod-dots m1-law-progress-dots" aria-hidden="true">
                     <span class="done"></span><span></span><span></span><span></span>
                 </div>
             </div>
@@ -404,21 +376,9 @@
             </article>
             <nav id="m1-reg-steps" class="m1-law-steps" aria-label="Pilih regulasi teknis K3"></nav>
         </main>
-        <div class="actions split duo-action-bar">
-            <button class="btn btn-duo-back" type="button" data-go="scene-04">
-                <svg style="width:18px;height:18px;min-width:18px;display:block;flex-shrink:0;" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-                    <line x1="19" y1="12" x2="5" y2="12"></line>
-                    <polyline points="12 19 5 12 12 5"></polyline>
-                </svg>
-                <span>Kembali</span>
-            </button>
-            <button id="m1-reg-next" class="btn btn-primary btn-duo-next" type="button" data-go="scene-05" data-mark="1:regulasi" disabled>
-                <span>Lanjut ke Kuis</span>
-                <svg style="width:18px;height:18px;min-width:18px;display:block;flex-shrink:0;" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-                    <line x1="5" y1="12" x2="19" y2="12"></line>
-                    <polyline points="12 5 19 12 12 19"></polyline>
-                </svg>
-            </button>
+        <div class="mod-footer">
+            <button class="btn btn-secondary mod-btn-back" type="button" data-go="scene-04">Kembali</button>
+            <button id="m1-reg-next" class="btn btn-primary mod-btn-next" type="button" data-go="scene-05" data-mark="1:regulasi" disabled>Lanjut ke Kuis</button>
         </div>
     </div>
 </section>
@@ -730,10 +690,10 @@ document.addEventListener("keydown", (e) => {
     const activeScene = document.querySelector(".scene.active");
     if (!activeScene || !["scene-03", "scene-03b", "scene-04", "scene-04b"].includes(activeScene.id)) return;
     if (e.key === "ArrowRight" || e.key === "Enter") {
-        const nextBtn = activeScene.querySelector(".btn-duo-next, .m1-sb-btn-next");
+        const nextBtn = activeScene.querySelector(".mod-btn-next, .btn-duo-next, .m1-sb-btn-next");
         if (nextBtn) { e.preventDefault(); nextBtn.click(); }
     } else if (e.key === "ArrowLeft") {
-        const backBtn = activeScene.querySelector(".btn-duo-back, .m1-sb-btn-back");
+        const backBtn = activeScene.querySelector(".mod-btn-back, .btn-duo-back, .m1-sb-btn-back");
         if (backBtn) { e.preventDefault(); backBtn.click(); }
     }
 });
