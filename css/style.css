@@ -8804,11 +8804,12 @@ body.module-page .mod-footer .mod-btn-action:disabled {
     }
 }
 
-/* Halaman 5 Modul 2 (#scene-10): Gaya Tabel 2 Kolom Menyatu */
+/* Halaman 5 Modul 2 (#scene-10): Gaya Tabel 2 Kolom Menyatu & Adaptif untuk Pembaca Dewasa */
 body.module-page #scene-10 .control-layout {
+    grid-template-columns: minmax(0, 1.65fr) minmax(245px, 0.78fr);
     flex: 1 1 0;
     min-height: 0;
-    max-height: clamp(360px, 60vh, 490px);
+    max-height: clamp(360px, 64vh, 540px);
     margin: auto 0;
     align-items: stretch;
 }
@@ -8829,7 +8830,7 @@ body.module-page #scene-10 .control-guides {
     display: grid;
     grid-template-columns: repeat(2, minmax(0, 1fr));
     gap: 0;
-    height: 100%;
+    min-height: 100%;
     align-items: stretch;
 }
 
@@ -8849,9 +8850,9 @@ body.module-page #scene-10 .control-guide + .control-guide {
 
 body.module-page #scene-10 .control-guide summary {
     margin: 0;
-    padding: 11px 22px;
+    padding: clamp(10px, 1.4vh, 14px) clamp(16px, 1.8vw, 22px);
     border-radius: 0;
-    font-size: 14.5px;
+    font-size: clamp(15px, min(1.2vw, 2.2vh), 17px);
     letter-spacing: 0.01em;
 }
 
@@ -8859,20 +8860,20 @@ body.module-page #scene-10 .control-guide ul {
     flex: 1 1 auto;
     display: flex;
     flex-direction: column;
-    justify-content: space-evenly;
-    gap: 0;
+    justify-content: flex-start;
+    gap: clamp(2px, 0.6vh, 6px);
     margin: 0;
-    padding: 8px 22px 12px 40px;
+    padding: clamp(8px, 1.3vh, 14px) clamp(16px, 1.8vw, 22px) clamp(10px, 1.5vh, 16px) clamp(36px, 3vw, 44px);
     border: 0;
     border-radius: 0;
     background: #fff;
 }
 
 body.module-page #scene-10 .control-guide li {
-    padding: 7px 0;
+    padding: clamp(7px, 1.1vh, 11px) 0;
     border-bottom: 1px solid #edf2f7;
-    font-size: clamp(12.5px, 0.9vw, 13.5px);
-    line-height: 1.38;
+    font-size: clamp(14px, min(1.1vw, 2.1vh), 16px);
+    line-height: 1.48;
 }
 
 body.module-page #scene-10 .control-guide li:last-child {
@@ -8880,8 +8881,9 @@ body.module-page #scene-10 .control-guide li:last-child {
 }
 
 body.module-page #scene-10 .control-guide li::before {
-    top: 7px;
-    left: -20px;
+    top: clamp(7px, 1.1vh, 11px);
+    left: -22px;
+    font-size: 15px;
 }
 
 body.module-page #scene-10 .control-topics {
@@ -8896,7 +8898,7 @@ body.module-page #scene-10 .control-topic {
     justify-content: flex-start !important;
     gap: 12px;
     padding: 8px 46px 8px 12px;
-    font-size: 14px;
+    font-size: clamp(14px, 1.05vw, 15.5px);
     text-align: left;
 }
 
@@ -9076,18 +9078,22 @@ body.module-page #scene-11 .m2-report-step-number {
     }
 
     body.module-page #scene-10 .control-guide summary {
-        padding: 9px 18px;
-        font-size: 13.5px;
+        padding: 10px 18px;
+        font-size: 15px;
     }
 
     body.module-page #scene-10 .control-guide ul {
-        padding: 6px 18px 8px 36px;
+        padding: 8px 18px 10px 38px;
     }
 
     body.module-page #scene-10 .control-guide li {
-        padding: 5px 0;
-        font-size: 12.5px;
-        line-height: 1.32;
+        padding: 6px 0;
+        font-size: 14px;
+        line-height: 1.42;
+    }
+
+    body.module-page #scene-10 .control-guide li::before {
+        top: 6px;
     }
 }
 
