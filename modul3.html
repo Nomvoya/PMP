@@ -8,99 +8,9 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600;700&family=Nunito:wght@500;600;700;800;900&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="css/style.css">
-<style id="modul3-practice-style">
-:root{--navy:#203d70;--navy-d:#162b50;--blue:#3262ad;--orange:#f58b22;--orange-d:#d9730f;--green:#2f9a56;--green-d:#257f45;--red:#c0392b;--ink:#1c2a44;--muted:#5b6b82;--line:#c7d4e5;--bg:#f4f6fa;--soft:#eef3fb}
-*{box-sizing:border-box}
-html,body{height:100%;margin:0;overflow:hidden}
-body{font-family:"Nunito","Segoe UI",system-ui,sans-serif;color:var(--ink);line-height:1.4;font-size:15px}
-button{font:inherit;color:inherit;cursor:pointer}
-.practice-app{height:100%;display:flex;flex-direction:column}
-/* app bar */
-.practice-bar{flex:0 0 56px;display:flex;align-items:center;gap:14px;padding:0 24px;background:var(--navy);color:#fff}
-.practice-brand{font-family:"Fredoka","Nunito",sans-serif;font-weight:700;font-size:16px;letter-spacing:.04em;white-space:nowrap}
-.practice-crumb{font-size:13px;color:#c9d6ec;padding-left:14px;border-left:1px solid rgba(255,255,255,.35);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-.practice-home{margin-left:auto;display:inline-flex;align-items:center;gap:8px;min-height:36px;padding:0 14px;border:2px solid rgba(255,255,255,.6);border-radius:12px;background:transparent;color:#fff;font-weight:800;font-size:13px;text-decoration:none}
-.practice-home:hover{background:rgba(255,255,255,.12)}
-/* layout */
-.practice-wrap{flex:1;min-height:0;width:100%;max-width:1240px;margin:0 auto;padding:clamp(14px,2vh,20px) clamp(28px,4.5vw,56px) 20px;display:flex;flex-direction:column;gap:clamp(10px,1.4vh,14px)}
-/* skenario */
-.practice-brief{flex:0 0 auto;display:flex;align-items:center;gap:20px;padding:10px 22px 10px 14px;background:#fff;border:2px solid var(--line);border-bottom-width:5px;border-radius:16px}
-.practice-brief svg{flex:0 0 auto;width:clamp(150px,19vw,220px);height:auto}
-.practice-tag{font-family:"Fredoka",sans-serif;font-size:12px;font-weight:600;letter-spacing:.14em;color:var(--orange-d)}
-.practice-brief h1{margin:2px 0 0;font-family:"Fredoka","Nunito",sans-serif;font-weight:600;font-size:clamp(17px,2vw,22px);line-height:1.25;color:var(--navy);letter-spacing:-.01em}
-.practice-brief h1 b{color:var(--orange-d);font-weight:600}
-/* area latihan */
-.practice-play{flex:1;min-height:0;display:grid;grid-template-columns:clamp(210px,21vw,262px) minmax(0,1fr);gap:16px}
-.practice-avatar{display:flex;flex-direction:column;align-items:center;background:#fff;border:2px solid var(--line);border-bottom-width:5px;border-radius:16px;padding:12px 14px;min-height:0}
-.practice-avatar .practice-tag{align-self:flex-start;color:var(--blue)}
-.practice-avatar svg{flex:1;min-height:0;width:100%;max-height:260px}
-.practice-parts{width:100%;display:grid;gap:5px;margin-top:6px}
-.practice-part{display:flex;justify-content:space-between;gap:8px;padding:5px 10px;border-radius:10px;background:var(--soft);font-size:12.5px;font-weight:700}
-.practice-part span:first-child{color:var(--muted)}
-.practice-part span:last-child{color:var(--navy);text-align:right}
-.practice-part.empty span:last-child{color:#9aa8bd;font-weight:600}
-.practice-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));grid-template-rows:repeat(2,minmax(0,1fr));gap:14px;min-height:0}
-.practice-card{position:relative;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:6px;padding:10px 8px;background:#fff;border:2px solid var(--line);border-bottom-width:5px;border-radius:16px;text-align:center;transition:transform .12s,border-color .12s,background .12s}
-.practice-card:hover:not([disabled]){border-color:var(--orange);transform:translateY(-2px)}
-.practice-card:active:not([disabled]){transform:translateY(1px);border-bottom-width:3px}
-.practice-card:focus-visible,.practice-go:focus-visible,.practice-nav-btn:focus-visible{outline:3px solid var(--blue);outline-offset:2px}
-.practice-card svg{width:auto;height:clamp(44px,10vh,82px);max-width:80%}
-.practice-card .practice-nm{font-family:"Fredoka","Nunito",sans-serif;font-weight:600;font-size:clamp(14px,1.35vw,17px);color:var(--navy);line-height:1.15}
-.practice-card .practice-why{font-size:12px;line-height:1.3;color:var(--muted);font-weight:600;min-height:2.6em;visibility:hidden}
-.practice-card .practice-check{position:absolute;top:8px;right:8px;width:26px;height:26px;border-radius:50%;background:var(--blue);color:#fff;display:grid;place-items:center;font-size:14px;font-weight:900;transform:scale(0);transition:transform .18s cubic-bezier(.3,1.6,.5,1)}
-.practice-card[aria-pressed="true"]{border-color:var(--blue);background:var(--soft)}
-.practice-card[aria-pressed="true"] .practice-check{transform:scale(1)}
-.practice-card.ok{border-color:var(--green);background:#e7f6ec}.practice-card.ok .practice-check{background:var(--green);transform:scale(1)}
-.practice-card.bad{border-color:var(--red);background:#fdeceb;animation:shake .4s}.practice-card.bad .practice-check{background:var(--red);transform:scale(1);font-size:0}.practice-card.bad .practice-check::after{content:"✕";font-size:13px}
-.practice-card.show .practice-why{visibility:visible}
-.practice-card[disabled]{cursor:default}
-@keyframes shake{20%{transform:translateX(-6px)}40%{transform:translateX(6px)}60%{transform:translateX(-4px)}80%{transform:translateX(3px)}}
-/* dock bawah */
-.practice-dock{flex:0 0 auto;display:flex;align-items:center;gap:14px;padding:10px 16px 10px 20px;background:#fff;border:2px solid var(--line);border-bottom-width:5px;border-radius:16px}
-.practice-nav-btn{min-height:42px;padding:0 15px;border:2px solid #cbd6e5;border-bottom:5px solid #aebbd0;border-radius:12px;background:#fff;color:var(--navy);font-weight:900;font-size:12px;white-space:nowrap}
-.practice-nav-btn:hover:not([disabled]){border-color:var(--blue);background:var(--soft)}
-.practice-nav-btn:active:not([disabled]){transform:translateY(2px);border-bottom-width:3px}
-.practice-nav-btn:disabled{color:#9aa8bd;cursor:not-allowed}
-.practice-nav-next{border-color:var(--blue);border-bottom-color:var(--navy);background:var(--blue);color:#fff}
-.practice-nav-next:hover:not([disabled]){background:#4073c4}
-.practice-nav-next:disabled{border-color:#dde2ea;border-bottom-color:#c5ccd8;background:#dde2ea}
-.practice-count{font-family:"Fredoka",sans-serif;font-weight:600;font-size:19px;color:var(--navy);white-space:nowrap}
-.practice-count b{color:var(--orange-d)}
-.practice-msg{flex:1;min-width:0;font-weight:800;font-size:14px;color:var(--muted)}
-.practice-msg.bad{color:var(--red)}.practice-msg.ok{color:var(--green-d)}
-.practice-go{min-height:48px;padding:0 30px;border:2px solid var(--orange);border-bottom:5px solid var(--orange-d);border-radius:12px;background:var(--orange);color:#fff;font-weight:900;font-size:15px;letter-spacing:.04em;text-transform:uppercase;white-space:nowrap}
-.practice-go:hover:not([disabled]){background:#f79a3d}
-.practice-go:active:not([disabled]){transform:translateY(2px);border-bottom-width:3px}
-.practice-go[disabled]{background:#dde2ea;border-color:#dde2ea;border-bottom-color:#c5ccd8;color:#7b8799;cursor:not-allowed}
-.practice-go.fin{background:var(--green);border-color:var(--green);border-bottom-color:var(--green-d)}
-.practice-go.fin:hover{background:#38ab62}
-.practice-go.practice-pulse:not([disabled]){animation:pl 2s infinite ease-in-out}
-@keyframes pl{0%,100%{transform:scale(1)}50%{transform:scale(1.03)}}
-/* avatar animasi */
-.lyr{opacity:0;transform:scale(.7);transform-box:fill-box;transform-origin:center;transition:opacity .2s,transform .25s cubic-bezier(.3,1.6,.5,1)}
-.lyr.on{opacity:1;transform:none}
-#egg{animation:bob 2.6s ease-in-out infinite;transform-box:fill-box}
-@keyframes bob{50%{transform:translateY(-4px)}}
-.practice-happy #egg{animation:hop .6s 3}
-@keyframes hop{40%{transform:translateY(-16px)}}
-.eh{display:none}.practice-happy .eh{display:block}.practice-happy .en{display:none}
-@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
-/* layar kecil */
-@media (max-height:700px) and (min-width:701px){.practice-parts{display:none}.practice-brief svg{width:150px}.practice-card .practice-why{min-height:2.4em}}
-@media (max-width:700px){
- .practice-bar{flex-basis:50px;padding:0 12px}.practice-crumb{display:none}.practice-home span{display:none}
- .practice-wrap{padding:10px 12px;gap:8px}
- .practice-brief{padding:8px 12px}.practice-brief svg{display:none}.practice-brief h1{font-size:15px}
- .practice-play{grid-template-columns:1fr}.practice-avatar{display:none}
- .practice-grid{grid-template-columns:repeat(2,minmax(0,1fr));grid-template-rows:repeat(4,minmax(0,1fr));gap:8px}
- .practice-card{padding:6px;gap:2px}.practice-card svg{height:clamp(34px,7vh,56px)}.practice-card .practice-nm{font-size:13px}.practice-card .practice-why{font-size:10.5px;min-height:2.5em}.practice-card .practice-check{width:22px;height:22px;font-size:12px}
- .practice-dock{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:8px;padding:8px 10px}.practice-nav-btn,.practice-go{width:100%;min-height:42px;padding:0 10px;font-size:12px}.practice-count{font-size:15px;align-self:center}.practice-msg{grid-column:1 / -1;grid-row:3;order:initial;font-size:12.5px;min-height:1.3em}.practice-go{margin-left:0;align-self:center}.practice-nav-next{grid-column:2;grid-row:2}
-}
-
-#scene-13 .practice-host{flex:1;min-height:0;overflow:hidden}#scene-13 .practice-app{height:100%;display:flex;flex-direction:column;min-height:0}</style>
 </head>
 <body class="module-page">
-<section id="scene-12" class="scene active">
+<section id="scene-12" class="scene mod-scene active">
     <header class="app-bar">
         <div class="brand">K3 BONGKAR MUAT</div>
         <span class="crumb">Modul 3 &middot; Jenis APD</span>
@@ -123,22 +33,26 @@ button{font:inherit;color:inherit;cursor:pointer}
             </button>
         </div>
     </header>
-    <div class="page m3-apd-page">
-        <div class="m2i-top-header">
+    <div class="page mod-shell m3-apd-page">
+        <nav class="mod-tabs" aria-label="Navigasi materi Modul 3">
+            <button class="mod-tab" type="button" data-go="scene-12" aria-current="page"><span class="mod-tab-num">1</span><span>Jenis APD Wajib</span></button>
+            <button class="mod-tab" type="button" data-go="scene-13"><span class="mod-tab-num">2</span><span>Latihan Pilih APD</span></button>
+        </nav>
+        <div class="mod-header m2i-top-header">
             <div>
-                <div class="eyebrow">Langkah 1 dari 2 &middot; Modul 3</div>
+                <div class="eyebrow mod-eyebrow">Langkah 1 dari 2 &middot; Modul 3</div>
                 <h1>Jenis-Jenis APD Wajib</h1>
-                <p class="m2i-lead">Klik salah satu tombol APD di bawah untuk melihat fungsi dan aturan pemakaiannya.</p>
+                <p class="mod-lead m2i-lead">Klik salah satu kartu APD di bawah untuk melihat fungsi dan aturan pemakaiannya.</p>
             </div>
-            <div class="m2i-progress-badge" aria-live="polite">
+            <div class="mod-badge m2i-progress-badge" aria-live="polite">
                 <span id="apd-progress-text">0 / 5 APD</span>
-                <div class="m2i-progress-dots" id="apd-progress-dots" aria-hidden="true">
+                <div class="mod-dots m2i-progress-dots" id="apd-progress-dots" aria-hidden="true">
                     <span></span><span></span><span></span><span></span><span></span>
                 </div>
             </div>
         </div>
 
-        <section class="m3a-detail-card" id="apd-detail" aria-live="polite">
+        <section class="mod-card m3a-detail-card" id="apd-detail" aria-live="polite">
             <div class="m3a-detail-icon" id="apd-detail-icon" aria-hidden="true">
                 <svg viewBox="0 0 64 64" width="44" height="44" fill="none" stroke="#3262ad" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round">
                     <path d="M32 8L12 16v14c0 13.5 8.5 24 20 28 11.5-4 20-14.5 20-28V16L32 8z"/>
@@ -202,14 +116,14 @@ button{font:inherit;color:inherit;cursor:pointer}
             </div>
         </section>
 
-        <div class="actions split">
-            <button class="btn btn-secondary" type="button" data-go="scene-02">Kembali</button>
-            <button class="btn btn-primary" type="button" data-go="scene-13">Lanjut</button>
+        <div class="mod-footer">
+            <button class="btn btn-secondary mod-btn-back" type="button" data-go="scene-02">Kembali</button>
+            <button class="btn btn-primary mod-btn-next" type="button" data-go="scene-13">Lanjut</button>
         </div>
     </div>
 </section>
 
-<section id="scene-13" class="scene">
+<section id="scene-13" class="scene mod-scene">
 <header class="app-bar">
         <div class="brand">K3 BONGKAR MUAT</div>
         <span class="crumb">Modul 3 &middot; Latihan Pilih APD</span>
@@ -231,24 +145,29 @@ button{font:inherit;color:inherit;cursor:pointer}
             </button>
         </div>
     </header>
-    <div class="practice-host">
-        <div class="practice-app" id="m3-practice-app">
-            <div class="practice-wrap">
-  <section class="practice-brief">
-    <svg viewBox="0 0 250 96" aria-hidden="true">
-      <rect x="0" y="80" width="250" height="5" rx="2.5" fill="#c7d4e5"/>
-      <g stroke="#162b50" stroke-width="2.5" stroke-linejoin="round">
-        <rect x="6" y="14" width="124" height="54" rx="4" fill="#fff"/><rect x="6" y="46" width="124" height="8" fill="#f58b22"/>
-        <path d="M134 30h24l14 16v22h-38z" fill="#203d70"/><path d="M142 35h14l9 11h-23z" fill="#bfe1f5"/>
-        <rect x="6" y="64" width="166" height="8" rx="3" fill="#2d3748"/>
-        <path d="M200 66V30h6v36M206 62h20" fill="none" stroke-width="4"/><rect x="190" y="50" width="30" height="18" rx="4" fill="#f2b632"/><path d="M222 38v30" stroke-width="3.5"/>
-        <path d="M236 80l6-22 6 22z" fill="#f58b22"/>
-      </g>
-      <g fill="#1f2937" stroke="#162b50" stroke-width="2.5"><circle cx="34" cy="72" r="9"/><circle cx="62" cy="72" r="9"/><circle cx="152" cy="72" r="9"/><circle cx="198" cy="76" r="6"/><circle cx="216" cy="76" r="6"/></g>
-      <g fill="#9aa6b8"><circle cx="34" cy="72" r="3"/><circle cx="62" cy="72" r="3"/><circle cx="152" cy="72" r="3"/></g>
-    </svg>
-    <div><div class="practice-tag">SKENARIO</div><h1>Kamu akan membongkar muatan dari truk fuso di area gudang yang dilalui forklift. <b>Pilih semua APD wajib!</b></h1></div>
-  </section>
+    <div class="page mod-shell practice-app" id="m3-practice-app">
+        <nav class="mod-tabs" aria-label="Navigasi materi Modul 3">
+            <button class="mod-tab" type="button" data-go="scene-12"><span class="mod-tab-num">1</span><span>Jenis APD Wajib</span></button>
+            <button class="mod-tab" type="button" data-go="scene-13" aria-current="page"><span class="mod-tab-num">2</span><span>Latihan Pilih APD</span></button>
+        </nav>
+        <section class="practice-brief mod-card">
+            <svg viewBox="0 0 250 96" aria-hidden="true">
+                <rect x="0" y="80" width="250" height="5" rx="2.5" fill="#c7d4e5"/>
+                <g stroke="#162b50" stroke-width="2.5" stroke-linejoin="round">
+                    <rect x="6" y="14" width="124" height="54" rx="4" fill="#fff"/><rect x="6" y="46" width="124" height="8" fill="#f58b22"/>
+                    <path d="M134 30h24l14 16v22h-38z" fill="#203d70"/><path d="M142 35h14l9 11h-23z" fill="#bfe1f5"/>
+                    <rect x="6" y="64" width="166" height="8" rx="3" fill="#2d3748"/>
+                    <path d="M200 66V30h6v36M206 62h20" fill="none" stroke-width="4"/><rect x="190" y="50" width="30" height="18" rx="4" fill="#f2b632"/><path d="M222 38v30" stroke-width="3.5"/>
+                    <path d="M236 80l6-22 6 22z" fill="#f58b22"/>
+                </g>
+                <g fill="#1f2937" stroke="#162b50" stroke-width="2.5"><circle cx="34" cy="72" r="9"/><circle cx="62" cy="72" r="9"/><circle cx="152" cy="72" r="9"/><circle cx="198" cy="76" r="6"/><circle cx="216" cy="76" r="6"/></g>
+                <g fill="#9aa6b8"><circle cx="34" cy="72" r="3"/><circle cx="62" cy="72" r="3"/><circle cx="152" cy="72" r="3"/></g>
+            </svg>
+            <div>
+                <div class="practice-tag">LATIHAN &middot; LANGKAH 2 DARI 2</div>
+                <h1>Kamu akan membongkar muatan dari truk fuso di area gudang yang dilalui forklift. <b>Pilih semua APD wajib!</b></h1>
+            </div>
+        </section>
   <section class="practice-play">
     <aside class="practice-avatar" id="avatarBox">
       <div class="practice-tag">PERLENGKAPAN</div>
@@ -279,20 +198,17 @@ button{font:inherit;color:inherit;cursor:pointer}
     </aside>
     <div class="practice-grid" id="grid"></div>
   </section>
-  <footer class="practice-dock">
-    <button class="practice-nav-btn" type="button" data-go="scene-12">Kembali</button>
-    <div class="practice-count">Dipilih: <b id="n">0</b> APD</div>
-    <div class="practice-msg" id="msg">Tap kartu untuk memilih, tap lagi untuk membatalkan.</div>
-    <button class="practice-go" id="go" type="button" disabled>Periksa Jawaban</button>
-    <button class="practice-nav-btn practice-nav-next" id="practice-next" type="button" data-go="scene-13q">Lanjut</button>
-  </footer>
-
-            </div>
-        </div>
+        <footer class="practice-dock mod-footer">
+            <button class="practice-nav-btn mod-btn-back" type="button" data-go="scene-12">Kembali</button>
+            <div class="practice-count mod-footer-meta">Dipilih: <b id="n">0</b> APD</div>
+            <div class="practice-msg mod-footer-msg" id="msg">Tap kartu untuk memilih, tap lagi untuk membatalkan.</div>
+            <button class="practice-go mod-btn-action" id="go" type="button" disabled>Periksa Jawaban</button>
+            <button class="practice-nav-btn practice-nav-next btn-primary mod-btn-next" id="practice-next" type="button" data-go="scene-13q">Lanjut ke Kuis</button>
+        </footer>
     </div>
 </section>
 
-<section id="scene-13q" class="scene">
+<section id="scene-13q" class="scene mod-scene">
     <header class="app-bar">
         <div class="brand">K3 BONGKAR MUAT</div>
         <span class="crumb">Modul 3 &middot; Kuis Pilihan APD</span>
@@ -308,7 +224,7 @@ button{font:inherit;color:inherit;cursor:pointer}
             </button>
         </div>
     </header>
-    <div class="page narrow"><div id="quiz-m3"></div></div>
+    <div class="page mod-shell"><div id="quiz-m3" class="quiz-host"></div></div>
 </section>
 
 <script id="modul3-practice-script">(() => {
