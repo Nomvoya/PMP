@@ -819,168 +819,6 @@ details.acc {
     justify-content: space-between;
     align-items: center;
     margin-top: 24px;
-}/* Modul 3: seluruh materi dan latihan tampil dalam satu viewport. */
-#scene-12.active,
-#scene-13.active {
-    height: 100vh;
-    height: 100svh;
-    max-height: 100vh;
-    max-height: 100svh;
-    overflow: hidden;
-    display: flex;
-    flex-direction: column;
-}#scene-12 .app-bar,
-#scene-13 .app-bar {
-    flex-shrink: 0;
-}#scene-12 .page,
-#scene-13 .page {
-    flex: 1;
-    min-height: 0;
-    width: 100%;
-    display: flex;
-    flex-direction: column;
-    overflow: hidden;
-    padding: 16px 20px 14px;
-}#scene-12 .page > h1,
-#scene-13 .page > h1 {
-    flex-shrink: 0;
-    font-size: 24px;
-    margin-bottom: 4px;
-}#scene-12 .page > .lead {
-    flex-shrink: 0;
-    font-size: 14px;
-    margin-bottom: 12px;
-}#scene-12 .cols {
-    flex: 1;
-    min-height: 0;
-    grid-template-columns: minmax(200px, .8fr) minmax(280px, 1.2fr);
-    gap: 16px;
-    align-items: stretch;
-}#scene-12 .cols > div:first-child {
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    min-height: 0;
-}#scene-12 .apd-stage {
-    width: auto;
-    height: 100%;
-    max-width: 100%;
-    aspect-ratio: 220 / 400;
-}#scene-12 .apd-stage svg {
-    width: auto;
-    height: 100%;
-    max-width: 100%;
-}#scene-12 .cols > div:last-child {
-    display: flex;
-    flex-direction: column;
-    justify-content: center;
-    min-height: 0;
-}#scene-12 #apd-detail {
-    flex-shrink: 0;
-    padding: 14px 16px;
-}#scene-12 .apd-list {
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-    gap: 8px;
-    margin-top: 10px;
-}#scene-12 .apd-list button {
-    padding: 8px 12px;
-    font-size: 14px;
-}#scene-12 .actions,
-#scene-13 .actions {
-    flex-shrink: 0;
-    margin-top: 12px;
-}#scene-13 .page {
-    max-width: 800px;
-    margin: 0 auto;
-}#scene-13 .scenario-box {
-    flex-shrink: 0;
-    margin: 10px 0 !important;
-    padding: 12px 16px;
-}#scene-13 .apd-grid {
-    flex-shrink: 0;
-    grid-template-columns: repeat(4, minmax(0, 1fr));
-    gap: 10px;
-    margin-top: 10px;
-}#scene-13 .apd-card {
-    padding: 12px 8px;
-    font-size: 14px;
-}#scene-13 .page > p {
-    flex-shrink: 0;
-    margin: 10px 0 0 !important;
-}#scene-13 .msg {
-    flex: 1;
-    min-height: 24px;
-    margin-top: 6px;
-}
-
-/* =====================================================================
-   GAYA MOBILE 4 KUADRAN (GRID 2x2 FULL-COLOR CARDS)
-   ===================================================================== */
-@media (max-width: 700px) {#scene-12 .page,
-#scene-13 .page {
-        padding: 10px 12px 12px;
-    }#scene-12 .cols {
-        grid-template-columns: minmax(90px, .7fr) minmax(0, 1.3fr);
-        gap: 10px;
-    }#scene-12 .apd-stage {
-        width: 100%;
-        height: auto;
-        aspect-ratio: auto;
-    }#scene-12 .apd-stage svg {
-        width: 100%;
-        height: auto;
-        max-width: none;
-    }#scene-12 .apd-list {
-        grid-template-columns: 1fr;
-        gap: 6px;
-        margin-top: 6px;
-    }#scene-12 .apd-list button {
-        padding: 6px 8px;
-        font-size: 12px;
-    }#scene-12 #apd-detail {
-        padding: 10px;
-        font-size: 13px;
-    }#scene-13 .app-bar .crumb {
-        display: none;
-    }#scene-13 .app-bar .app-nav {
-        gap: 4px;
-    }#scene-13 .app-bar .btn-ghost {
-        padding: 0 8px;
-        font-size: 12px;
-    }#scene-13 .apd-grid {
-        grid-template-columns: repeat(2, minmax(0, 1fr));
-        gap: 8px;
-    }#scene-13 .apd-card {
-        padding: 8px 6px;
-        font-size: 13px;
-    }#scene-13 .scenario-box {
-        font-size: 14px;
-        line-height: 1.4;
-    }#scene-13 .actions > div {
-        gap: 6px !important;
-    }#scene-13 .actions .btn {
-        min-height: 36px;
-        padding: 0 10px;
-        font-size: 12px;
-    }
-}
-
-@media (max-height: 680px) {#scene-12 .page,
-#scene-13 .page {
-        padding-top: 8px;
-        padding-bottom: 8px;
-    }#scene-12 .page > h1,
-#scene-13 .page > h1 {
-        font-size: 21px;
-    }#scene-12 .page > .lead {
-        margin-bottom: 8px;
-    }#scene-13 .scenario-box {
-        padding: 8px 12px;
-    }#scene-13 .apd-grid {
-        gap: 6px;
-    }#scene-13 .apd-card {
-        padding: 8px 6px;
-    }
 }/* Refined K3 learning UI: Duolingo-inspired shapes with the original K3 palette. */
 .panel,
 .term:not(.method-card),
@@ -3538,86 +3376,6 @@ body .app-bar .score-trophy-icon {
 @keyframes hs-radar {
     0% { transform: scale(1); opacity: 0.75; }
     75%, 100% { transform: scale(1.75); opacity: 0; }
-}/* Shared lesson header, lead, and progress indicators across modules. */
-.module-page #scene-06 .m2i-top-header,
-.module-page #scene-08 .m2i-top-header,
-.module-page #scene-12 .m2i-top-header,
-.module-page #scene-14 .m2i-top-header,
-.module-page #scene-15 .m2i-top-header,
-.module-page #scene-16 .m2i-top-header {
-    display: flex;
-    align-items: flex-end;
-    justify-content: space-between;
-    gap: 16px;
-    flex: 0 0 auto;
-}.module-page #scene-06 .m2i-top-header .eyebrow,
-.module-page #scene-08 .m2i-top-header .eyebrow,
-.module-page #scene-12 .m2i-top-header .eyebrow,
-.module-page #scene-14 .m2i-top-header .eyebrow,
-.module-page #scene-15 .m2i-top-header .eyebrow,
-.module-page #scene-16 .m2i-top-header .eyebrow {
-    margin: 0 0 2px;
-    color: #3262ad;
-    font-size: 12.5px;
-    font-weight: 900;
-}.module-page #scene-06 .m2i-top-header h1,
-.module-page #scene-08 .m2i-top-header h1,
-.module-page #scene-12 .m2i-top-header h1,
-.module-page #scene-14 .m2i-top-header h1,
-.module-page #scene-15 .m2i-top-header h1,
-.module-page #scene-16 .m2i-top-header h1 {
-    margin: 0;
-    color: #203d70;
-    font-family: "Fredoka", "Nunito", sans-serif;
-    font-size: clamp(24px, 2.2vw, 30px);
-    line-height: 1.15;
-}.module-page #scene-06 .m2i-lead,
-.module-page #scene-08 .m2i-lead,
-.module-page #scene-12 .m2i-lead,
-.module-page #scene-14 .m2i-lead,
-.module-page #scene-15 .m2i-lead,
-.module-page #scene-16 .m2i-lead {
-    margin: 4px 0 0;
-    color: #5b6b82;
-    font-size: 14px;
-    font-weight: 700;
-}.module-page #scene-06 .m2i-progress-badge,
-.module-page #scene-08 .m2i-progress-badge,
-.module-page #scene-12 .m2i-progress-badge,
-.module-page #scene-14 .m2i-progress-badge,
-.module-page #scene-15 .m2i-progress-badge {
-    flex: 0 0 auto;
-    display: flex;
-    align-items: center;
-    gap: 10px;
-    padding: 7px 14px;
-    border: 2px solid #cbd6e1;
-    border-bottom-width: 4px;
-    border-radius: 14px;
-    background: #fff;
-    color: #203d70;
-    font-size: 13px;
-    font-weight: 800;
-}.module-page #scene-06 .m2i-progress-dots,
-.module-page #scene-08 .m2i-progress-dots,
-.module-page #scene-12 .m2i-progress-dots,
-.module-page #scene-14 .m2i-progress-dots {
-    display: flex;
-    gap: 5px;
-}.module-page #scene-06 .m2i-progress-dots span,
-.module-page #scene-08 .m2i-progress-dots span,
-.module-page #scene-12 .m2i-progress-dots span,
-.module-page #scene-14 .m2i-progress-dots span {
-    width: 9px;
-    height: 9px;
-    border-radius: 50%;
-    background: #d9e2ec;
-    transition: background-color .2s;
-}.module-page #scene-06 .m2i-progress-dots span.done,
-.module-page #scene-08 .m2i-progress-dots span.done,
-.module-page #scene-12 .m2i-progress-dots span.done,
-.module-page #scene-14 .m2i-progress-dots span.done {
-    background: #2f9a56;
 }
 
 @media (min-width: 701px) {/* Page 1 (#scene-06) styled like Page 2 */
@@ -3895,16 +3653,7 @@ body .app-bar .score-trophy-icon {
     }
 }
 
-@media (max-width: 700px) {.module-page #scene-06 .m2i-top-header,
-.module-page #scene-08 .m2i-top-header,
-.module-page #scene-12 .m2i-top-header,
-.module-page #scene-14 .m2i-top-header,
-.module-page #scene-15 .m2i-top-header,
-.module-page #scene-16 .m2i-top-header {
-        flex-direction: column;
-        align-items: flex-start;
-        gap: 8px;
-    }.module-page #scene-08 .m2h-grid {
+@media (max-width: 700px) {.module-page #scene-08 .m2h-grid {
         display: grid;
         grid-template-columns: 1fr;
         gap: 12px;
@@ -3943,240 +3692,7 @@ body .app-bar .score-trophy-icon {
     }
 }
 
-/* === MODUL 3 UNIFIED PAGE-2 STYLE === */
-@media (min-width: 701px) {.module-page #scene-12 .m3-apd-page {
-        width: 100% !important;
-        max-width: 1240px !important;
-        height: calc(100svh - 62px) !important;
-        min-height: 0 !important;
-        max-height: calc(100svh - 62px) !important;
-        margin: 0 auto !important;
-        padding: clamp(14px, 2vh, 20px) clamp(28px, 4.5vw, 56px) 20px !important;
-        display: flex !important;
-        flex-direction: column !important;
-        justify-content: flex-start !important;
-        gap: clamp(12px, 1.8vh, 18px) !important;
-        overflow: hidden !important;
-    }.module-page #scene-12 .m3a-detail-card {
-        flex: 0 0 auto;
-        display: flex;
-        align-items: center;
-        gap: 18px;
-        min-height: clamp(128px, 20vh, 162px);
-        padding: clamp(14px, 2vh, 20px) clamp(18px, 2.2vw, 26px);
-        border: 2px solid #cbd6e1;
-        border-bottom-width: 4px;
-        border-radius: 18px;
-        background: #fff;
-    }.module-page #scene-12 .m3a-detail-icon {
-        width: 72px;
-        height: 72px;
-        flex: 0 0 72px;
-        display: grid;
-        place-items: center;
-        border-radius: 16px;
-        border: 2px solid #dbe4f0;
-        background: #eef3fb;
-    }.module-page #scene-12 .m3a-detail-body {
-        min-width: 0;
-        flex: 1 1 auto;
-    }.module-page #scene-12 .m2i-stage-tag {
-        display: inline-block;
-        margin-bottom: 4px;
-        padding: 2px 9px;
-        border-radius: 999px;
-        background: #fff4e8;
-        color: #c5650c;
-        font-size: 11px;
-        font-weight: 900;
-        letter-spacing: .04em;
-        text-transform: uppercase;
-    }.module-page #scene-12 .m3a-detail-body h2 {
-        margin: 0 0 4px;
-        color: #203d70;
-        font-family: "Fredoka", "Nunito", sans-serif;
-        font-size: clamp(18px, 1.6vw, 22px);
-        line-height: 1.2;
-    }.module-page #scene-12 .m3a-detail-body p {
-        margin: 0;
-        color: #1c2a44;
-        font-size: clamp(13.5px, 1.05vw, 15px);
-        line-height: 1.45;
-    }.module-page #scene-12 .m3a-detail-tip {
-        margin-top: 8px;
-        padding: 7px 12px;
-        border-left: 4px solid #3262ad;
-        border-radius: 10px;
-        background: #f4f7fb;
-        color: #1c2a44;
-        font-size: 13px;
-        line-height: 1.4;
-    }.module-page #scene-12 .m3a-list-section {
-        flex: 1 1 0;
-        min-height: 0;
-        display: flex;
-        flex-direction: column;
-        justify-content: center;
-        gap: 8px;
-    }.module-page #scene-12 .m2i-section-head {
-        display: flex;
-        align-items: center;
-        justify-content: space-between;
-        gap: 12px;
-        flex: 0 0 auto;
-    }.module-page #scene-12 .m2i-section-head h2 {
-        margin: 0;
-        color: #203d70;
-        font-family: "Fredoka", "Nunito", sans-serif;
-        font-size: 17px;
-    }.module-page #scene-12 .m2i-signifier {
-        padding: 4px 12px;
-        border-radius: 999px;
-        border: 1.5px solid #cbd6e1;
-        background: #fff;
-        color: #3262ad;
-        font-size: 12px;
-        font-weight: 800;
-    }.module-page #scene-12 .apd-list.m3a-grid {
-        display: grid !important;
-        grid-template-columns: repeat(5, minmax(0, 1fr)) !important;
-        gap: 14px !important;
-        margin: 0 !important;
-    }.module-page #scene-12 .m3a-card {
-        display: flex;
-        flex-direction: column;
-        align-items: stretch;
-        justify-content: space-between;
-        gap: 8px;
-        min-height: clamp(165px, 25vh, 210px);
-        padding: 12px 12px 11px !important;
-        border: 2px solid #cbd6e1 !important;
-        border-bottom-width: 4px !important;
-        border-radius: 16px !important;
-        background: #fff !important;
-        text-align: center;
-        transition: transform .14s, border-color .16s, background-color .16s;
-    }.module-page #scene-12 .m3a-card:hover {
-        border-color: #f58b22 !important;
-        transform: translateY(-2px);
-    }.module-page #scene-12 .m3a-card.active {
-        border-color: #f58b22 !important;
-        background: #fff8f0 !important;
-    }.module-page #scene-12 .m3a-card.seen:not(.active) {
-        border-color: #2f9a56 !important;
-        background: #f6fcf8 !important;
-    }.module-page #scene-12 .apd-list button.seen::after {
-        display: none !important;
-    }.module-page #scene-12 .m3a-card-top {
-        display: flex;
-        align-items: center;
-        justify-content: space-between;
-        gap: 6px;
-    }.module-page #scene-12 .m3a-card-num {
-        width: 24px;
-        height: 24px;
-        border-radius: 50%;
-        background: #eef3fb;
-        color: #203d70;
-        font-size: 12px;
-        font-weight: 900;
-        display: grid;
-        place-items: center;
-    }.module-page #scene-12 .m3a-card.active .m3a-card-num {
-        background: #f58b22;
-        color: #fff;
-    }.module-page #scene-12 .m3a-card.seen:not(.active) .m3a-card-num {
-        background: #2f9a56;
-        color: #fff;
-    }.module-page #scene-12 .m3a-card-status {
-        padding: 2px 8px;
-        border-radius: 999px;
-        background: #f1f5f9;
-        color: #5b6b82;
-        font-size: 11px;
-        font-weight: 800;
-    }.module-page #scene-12 .m3a-card.seen .m3a-card-status {
-        background: #e7f6ec;
-        color: #217340;
-    }.module-page #scene-12 .m3a-card-svg {
-        display: grid;
-        place-items: center;
-        padding: 4px 0;
-    }.module-page #scene-12 .m3a-card-svg svg {
-        width: auto;
-        height: clamp(50px, 8vh, 68px);
-    }.module-page #scene-12 .m3a-card-name {
-        color: #203d70;
-        font-family: "Fredoka", "Nunito", sans-serif;
-        font-size: clamp(14px, 1.15vw, 16px);
-        font-weight: 600;
-        line-height: 1.2;
-    }.module-page #scene-12 .m3a-card-cta {
-        padding-top: 6px;
-        border-top: 1px solid #e6ecf3;
-        color: #3262ad;
-        font-size: 12px;
-        font-weight: 800;
-    }.module-page #scene-12 .m3-apd-page > .actions.split {
-        flex: 0 0 44px !important;
-        height: 44px !important;
-        min-height: 44px !important;
-        width: 100% !important;
-        margin: auto 0 0 !important;
-        padding: 0 !important;
-        display: flex !important;
-        justify-content: space-between !important;
-        align-items: center !important;
-    }.module-page #scene-12 .m3-apd-page > .actions.split .btn {
-        min-height: 44px !important;
-        padding: 0 26px !important;
-        font-size: 15px !important;
-    }/* Modul 3 Page 2 (#scene-13): keep main_bg.png visible behind white cards */
-    .module-page #scene-13 .practice-app {
-        background: transparent !important;
-    }
-}
-
-@media (max-width: 700px) {.module-page #scene-12 .m3a-detail-card {
-        display: flex;
-        align-items: flex-start;
-        gap: 12px;
-        padding: 12px;
-        border: 2px solid #cbd6e1;
-        border-radius: 14px;
-        background: #fff;
-        margin-bottom: 12px;
-    }.module-page #scene-12 .m3a-detail-icon {
-        width: 52px;
-        height: 52px;
-        flex: 0 0 52px;
-        display: grid;
-        place-items: center;
-        border-radius: 12px;
-        background: #eef3fb;
-    }.module-page #scene-12 .apd-list.m3a-grid {
-        display: grid;
-        grid-template-columns: repeat(2, minmax(0, 1fr));
-        gap: 10px;
-    }.module-page #scene-12 .m3a-card {
-        display: flex;
-        flex-direction: column;
-        align-items: center;
-        gap: 6px;
-        padding: 10px;
-        border: 2px solid #cbd6e1;
-        border-radius: 14px;
-        background: #fff;
-        text-align: center;
-    }.module-page #scene-12 .m3a-card-top {
-        width: 100%;
-        display: flex;
-        justify-content: space-between;
-        font-size: 11px;
-    }.module-page #scene-12 .m3a-card-svg svg {
-        height: 42px;
-    }
-}/* === MODUL 4 UNIFIED PAGE-2 STYLE === */
+/* === MODUL 4 UNIFIED PAGE-2 STYLE === */
 .module-page #scene-14 .m2i-stage-tag,
 .module-page #scene-15 .m2i-stage-tag {
     display: inline-block;
@@ -4288,558 +3804,26 @@ body .app-bar .score-trophy-icon {
     justify-content: flex-end;
     margin-top: 18px;
 }
-.module-page #scene-14 .m4-video-panel {
-    display: flex;
-    flex-direction: column;
-    justify-content: center;
-    gap: 8px;
-    min-width: 0;
-    min-height: 0;
-    padding: clamp(12px, 1.4vw, 16px);
-    border: 2px solid #cbd6e1;
-    border-bottom-width: 4px;
-    border-radius: 18px;
-    background: #fff;
-}.module-page #scene-14 .m4-video-head {
-    display: flex;
-    align-items: flex-start;
-    justify-content: space-between;
-    gap: 10px;
-}.module-page #scene-14 .m4-video-head h2 {
-    margin-top: 3px;
-    color: #203d70;
-    font-family: "Fredoka", "Nunito", sans-serif;
-    font-size: clamp(17px, 1.5vw, 21px);
-    line-height: 1.2;
-}.module-page #scene-14 .m4-video-badge {
-    flex: 0 0 auto;
-    padding: 4px 9px;
-    border-radius: 999px;
-    background: #eef3fb;
-    color: #3262ad;
-    font-size: 11px;
-    font-weight: 900;
-}.module-page #scene-14 .m4-video-frame {
-    display: grid;
-    width: 100%;
-    aspect-ratio: 16 / 9;
-    min-height: 0;
-    place-items: center;
-    overflow: hidden;
-    border: 1px solid #31425e;
-    border-radius: 14px;
-    background: linear-gradient(145deg, #1d2e49, #101a2b);
-    color: #fff;
-}.module-page #scene-14 .m4-video-placeholder {
-    display: flex;
-    flex-direction: column;
-    align-items: center;
-    gap: 9px;
-    padding: 14px;
-    text-align: center;
-}.module-page #scene-14 .m4-video-play {
-    display: grid;
-    width: 48px;
-    height: 48px;
-    flex: 0 0 48px;
-    place-items: center;
-    border: 1px solid rgba(255,255,255,.55);
-    border-radius: 50%;
-    background: rgba(255,255,255,.12);
-    color: #fff;
-}.module-page #scene-14 .m4-video-play svg {
-    width: 21px;
-    height: 21px;
-    margin-left: 2px;
-}.module-page #scene-14 .m4-video-placeholder strong {
-    font-family: "Fredoka", "Nunito", sans-serif;
-    font-size: 17px;
-}.module-page #scene-14 .m4-video-placeholder > span:last-child {
-    max-width: 290px;
-    color: #d3deef;
-    font-size: 12px;
-    line-height: 1.4;
-}.module-page #scene-14 .m4-video-caption {
-    margin: 0;
-    color: #5b6b82;
-    font-size: 12.5px;
-    font-weight: 700;
-    line-height: 1.4;
+@media (max-width: 700px) {
+    .module-page .m4-sta-dialog-inner { padding: 18px; }
+    .module-page .m4-sta-steps { grid-template-columns: 1fr; gap: 8px; }
+    .module-page .m4-sta-steps li { grid-template-columns: 68px minmax(0, 1fr); align-items: start; gap: 10px; padding: 11px 12px; }
+    .module-page .m4-sta-steps li strong { font-size: 16px; }
+    .module-page .m4-sta-example { padding: 12px; }
+    .module-page .m4-sta-dialog-actions .btn { width: 100%; }
 }
 
-@media (min-width: 701px) {.module-page #scene-14 .m4-page,
-.module-page #scene-15 .m4-page,
-.module-page #scene-16 .m4-page {
-        width: 100% !important;
-        max-width: 1240px !important;
-        height: calc(100svh - 62px) !important;
-        min-height: 0 !important;
-        max-height: calc(100svh - 62px) !important;
-        margin: 0 auto !important;
-        padding: clamp(14px, 2vh, 20px) clamp(28px, 4.5vw, 56px) 20px !important;
-        display: flex !important;
-        flex-direction: column !important;
-        justify-content: flex-start !important;
-        gap: clamp(12px, 1.8vh, 18px) !important;
-        overflow: hidden !important;
-    }.module-page #scene-14 .m4-page > .actions.split,
-.module-page #scene-15 .m4-page > .actions.split,
-.module-page #scene-16 .m4-page > .actions.split {
-        flex: 0 0 44px !important;
-        height: 44px !important;
-        min-height: 44px !important;
-        width: 100% !important;
-        margin: auto 0 0 !important;
-        padding: 0 !important;
-        display: flex !important;
-        justify-content: space-between !important;
-        align-items: center !important;
-    }.module-page #scene-14 .m4-page > .actions.split .btn,
-.module-page #scene-15 .m4-page > .actions.split .btn,
-.module-page #scene-16 .m4-page > .actions.split .btn {
-        min-height: 44px !important;
-        padding: 0 26px !important;
-        font-size: 15px !important;
-    }/* Page 1 (#scene-14): 5 Langkah Prosedur Kerja Aman */
-    .module-page #scene-14 .m4p-grid {
-        display: grid;
-        grid-template-columns: minmax(0, 1fr);
-        grid-template-rows: auto minmax(0, 1fr);
-        gap: clamp(10px, 1.4vh, 14px);
-        flex: 1 1 0;
-        min-height: 0;
-        margin: 0;
-        align-items: stretch;
-    }.module-page #scene-14 .m4p-view {
-        display: flex;
-        flex-direction: column;
-        justify-content: center;
-        gap: 8px;
-        min-width: 0;
-        min-height: 0;
-        padding: clamp(16px, 1.8vh, 22px);
-        border: 2px solid #cbd6e1;
-        border-bottom-width: 4px;
-        border-radius: 18px;
-        background: #fff;
-        color: #1c2a44;
-    }.module-page #scene-14 .m4p-view-head {
-        display: flex;
-        align-items: center;
-        gap: 14px;
-    }.module-page #scene-14 .m4p-step-badge {
-        width: 48px;
-        height: 48px;
-        flex: 0 0 48px;
-        border-radius: 14px;
-        background: #f58b22;
-        color: #fff;
-        font-family: "Fredoka", "Nunito", sans-serif;
-        font-size: 24px;
-        font-weight: 700;
-        display: grid;
-        place-items: center;
-    }.module-page #scene-14 .m4p-view h2 {
-        margin: 0;
-        color: #203d70;
-        font-family: "Fredoka", "Nunito", sans-serif;
-        font-size: clamp(22px, 1.9vw, 26px);
-    }.module-page #scene-14 .m4p-view p {
-        margin: 0;
-        color: #1c2a44;
-        font-size: 17px;
-        line-height: 1.5;
-    }.module-page #scene-14 .m4p-checklist-box {
-        padding: 12px 16px;
-        border-left: 4px solid #3262ad;
-        border-radius: 12px;
-        background: #f4f7fb;
-    }.module-page #scene-14 .m4p-checklist-box strong {
-        display: block;
-        margin-bottom: 6px;
-        color: #203d70;
-        font-size: 16px;
-    }.module-page #scene-14 .m4p-checklist-box ul {
-        margin: 0;
-        padding-left: 18px;
-        color: #1c2a44;
-        font-size: 16px;
-        line-height: 1.5;
-    }.module-page #scene-14 .m4p-checklist-box li + li {
-        margin-top: 4px;
-    }.module-page #scene-14 .m4p-steps {
-        display: grid;
-        grid-template-columns: repeat(5, minmax(0, 1fr));
-        gap: 8px;
-        min-width: 0;
-    }.module-page #scene-14 .m4p-steps button {
-        position: relative;
-        display: grid;
-        grid-template-columns: 30px minmax(0, 1fr);
-        align-items: center;
-        gap: 9px;
-        min-width: 0;
-        min-height: 56px;
-        padding: 8px 10px;
-        border: 2px solid #cbd6e1;
-        border-bottom-width: 4px;
-        border-radius: 14px;
-        background: #fff;
-        color: #203d70;
-        font-size: 13px;
-        font-weight: 800;
-        text-align: left;
-        transition: border-color .16s, background-color .16s, transform .12s;
-    }.module-page #scene-14 .m4p-steps button:hover {
-        border-color: #f58b22;
-        transform: translateY(-1px);
-    }.module-page #scene-14 .m4p-steps button.active {
-        border-color: #203d70;
-        background: #203d70;
-        color: #fff;
-    }.module-page #scene-14 .m4p-steps button.seen:not(.active) {
-        border-color: #2f9a56;
-        background: #f6fcf8;
-    }.module-page #scene-14 .m4p-steps button.seen:not(.active)::after {
-        position: absolute;
-        top: 3px;
-        right: 7px;
-        color: #2f9a56;
-        content: "✓";
-        font-size: 12px;
-    }.module-page #scene-14 .m4p-step-index {
-        display: grid;
-        width: 30px;
-        height: 30px;
-        place-items: center;
-        border-radius: 10px;
-        background: #eef3fb;
-        color: #3262ad;
-        font-family: "Fredoka", "Nunito", sans-serif;
-        font-size: 16px;
-        font-weight: 700;
-    }.module-page #scene-14 .m4p-steps button.active .m4p-step-index {
-        background: #f58b22;
-        color: #fff;
-    }.module-page #scene-14 .m4p-steps button.seen:not(.active) .m4p-step-index {
-        background: #2f9a56;
-        color: #fff;
-    }.module-page #scene-14 .m4p-step-label {
-        line-height: 1.2;
-    }.module-page #scene-14 .m4p-step-mobile-label {
-        display: none;
-    }.module-page #scene-14 .m4p-main-grid {
-        display: grid;
-        grid-template-columns: minmax(0, 1.08fr) minmax(0, .92fr);
-        grid-template-rows: minmax(0, 1fr);
-        gap: clamp(14px, 2vw, 22px);
-        min-width: 0;
-        min-height: 0;
-    }/* Page 2 (#scene-15): Skenario Bercabang */
-    .module-page #scene-15 .m4s-card {
-        flex: 0 1 auto;
-        width: 100%;
-        max-width: 860px;
-        margin: auto;
-        padding: clamp(18px, 2.5vh, 26px);
-        border: 2px solid #cbd6e1;
-        border-bottom-width: 4px;
-        border-radius: 18px;
-        background: #fff;
-    }.module-page #scene-15 .m4s-prompt {
-        display: flex;
-        align-items: center;
-        gap: 14px;
-        padding: 14px 16px;
-        border: 2px solid #f5d8b8;
-        border-radius: 14px;
-        background: #fff9f2;
-        margin-bottom: 16px;
-    }.module-page #scene-15 .m4s-prompt-icon {
-        width: 48px;
-        height: 48px;
-        flex: 0 0 48px;
-        border-radius: 14px;
-        background: #fff;
-        border: 2px solid #f58b22;
-        color: #d9730f;
-        display: grid;
-        place-items: center;
-    }.module-page #scene-15 .m4s-quote {
-        margin: 2px 0 0;
-        color: #1c2a44;
-        font-size: clamp(16px, 1.35vw, 18.5px);
-        font-weight: 800;
-        line-height: 1.35;
-    }.module-page #scene-15 .m4s-question {
-        margin: 0 0 12px;
-        color: #203d70;
-        font-family: "Fredoka", "Nunito", sans-serif;
-        font-size: 18px;
-    }.module-page #scene-15 .m4s-choices {
-        display: grid;
-        gap: 10px;
-    }.module-page #scene-15 .m4s-choice {
-        display: flex;
-        align-items: center;
-        gap: 12px;
-        width: 100%;
-        margin: 0;
-        padding: 12px 16px;
-        border: 2px solid #cbd6e1;
-        border-bottom-width: 4px;
-        border-radius: 14px;
-        background: #fff;
-        color: #1c2a44;
-        font-size: 15px;
-        font-weight: 700;
-        text-align: left;
-    }.module-page #scene-15 .m4s-choice:hover {
-        border-color: #f58b22;
-        background: #fff9f2;
-    }.module-page #scene-15 .m4s-letter {
-        width: 30px;
-        height: 30px;
-        flex: 0 0 30px;
-        border-radius: 50%;
-        background: #eef3fb;
-        color: #203d70;
-        font-weight: 900;
-        display: grid;
-        place-items: center;
-    }/* Page 3 (#scene-16): Hasil Skenario */
-    .module-page #scene-16 .m4r-card {
-        flex: 0 1 auto;
-        width: 100%;
-        max-width: 720px;
-        margin: auto;
-        padding: clamp(22px, 3vh, 32px);
-        border: 2px solid #cbd6e1;
-        border-bottom-width: 4px;
-        border-radius: 18px;
-        background: #fff;
-        text-align: center;
-    }.module-page #scene-16 .m4r-card.good { border-color: #2f9a56; }.module-page #scene-16 .m4r-card.mid { border-color: #f58b22; }.module-page #scene-16 .m4r-card.bad { border-color: #c0392b; }.module-page #scene-16 .m4r-card h1 {
-        margin: 0 0 8px;
-        font-family: "Fredoka", "Nunito", sans-serif;
-        font-size: 26px;
-        color: #203d70;
-    }.module-page #scene-16 .m4r-card p {
-        margin: 0 0 14px;
-        font-size: 15.5px;
-        line-height: 1.5;
-        color: #1c2a44;
-    }.module-page #scene-16 .m4r-card h3 {
-        display: inline-block;
-        margin: 0 0 18px;
-        padding: 5px 14px;
-        border-radius: 999px;
-        background: #eef3fb;
-        color: #203d70;
-        font-size: 14px;
-    }
+/* === UNIFIED QUIZ UI (REUSING .mod-* SYSTEM FOR MODUL 1–4 & FINAL) === */
+.quiz-host,
+#quiz-m1,
+#quiz-m2,
+#quiz-m3,
+#quiz-m4,
+#quiz-final {
+    display: contents;
 }
 
-@media (max-width: 700px) {.module-page #scene-14 .m4p-view {
-        height: auto;
-        gap: 10px;
-        padding: 14px;
-        border: 2px solid #cbd6e1;
-        border-radius: 14px;
-        background: #fff;
-        color: #1c2a44;
-    }.module-page #scene-14 .m4p-view h2 { color: #203d70; }.module-page #scene-14 .m4p-view p,
-.module-page #scene-14 .m4p-checklist-box ul { color: #1c2a44; }.module-page #scene-14 .m4p-step-badge {
-        display: inline-grid;
-        place-items: center;
-        width: 34px;
-        height: 34px;
-        border-radius: 10px;
-        background: #f58b22;
-        color: #fff;
-        font-weight: 800;
-    }.module-page #scene-14 .m4-page {
-        height: calc(100svh - 56px) !important;
-        min-height: 0 !important;
-        max-height: calc(100svh - 56px) !important;
-        overflow-x: hidden !important;
-        overflow-y: auto !important;
-        padding: 12px 14px 12px !important;
-    }.module-page #scene-14 .m2i-top-header .m2i-lead {
-        display: none;
-    }.module-page #scene-14 .m4p-grid {
-        display: grid;
-        grid-template-columns: minmax(0, 1fr);
-        grid-template-rows: auto auto;
-        flex: 0 0 auto;
-        gap: 9px;
-        min-height: 0;
-        margin: 0;
-    }.module-page #scene-14 .m4p-steps {
-        grid-template-columns: repeat(5, minmax(0, 1fr));
-        gap: 6px;
-    }.module-page #scene-14 .m4p-steps button {
-        display: flex;
-        flex-direction: column;
-        justify-content: center;
-        min-height: 58px;
-        gap: 3px;
-        padding: 4px;
-        border-radius: 12px;
-        font-size: 12px;
-    }.module-page #scene-14 .m4p-step-label {
-        display: none;
-    }.module-page #scene-14 .m4p-step-mobile-label {
-        display: block;
-        font-size: 10px;
-        font-weight: 800;
-        line-height: 1;
-        white-space: nowrap;
-    }.module-page #scene-14 .m4p-step-index {
-        display: grid;
-        width: 24px;
-        height: 24px;
-        place-items: center;
-        border-radius: 9px;
-        background: #eef3fb;
-        color: #3262ad;
-        font-size: 14px;
-    }.module-page #scene-14 .m4p-steps button.active .m4p-step-index {
-        background: #f58b22;
-        color: #fff;
-    }.module-page #scene-14 .m4p-steps button.seen:not(.active) .m4p-step-index {
-        background: #2f9a56;
-        color: #fff;
-    }.module-page #scene-14 .m4p-main-grid {
-        grid-template-columns: minmax(0, 1fr);
-        gap: 10px;
-    }.module-page #scene-14 .m4-video-panel {
-        gap: 8px;
-        padding: 10px;
-        border-radius: 14px;
-    }.module-page #scene-14 .m4-video-head .m2i-stage-tag { display: none; }.module-page #scene-14 .m4-video-head h2 { margin: 0; font-size: 18px; }.module-page #scene-14 .m4-video-play { width: 42px; height: 42px; flex-basis: 42px; }.module-page #scene-14 .m4-video-play svg { width: 19px; height: 19px; margin-left: 2px; }.module-page #scene-14 .m4-video-placeholder { gap: 7px; padding: 10px; }.module-page #scene-14 .m4-video-placeholder strong { font-size: 16px; }.module-page #scene-14 .m4-video-placeholder > span:last-child { font-size: 13px; }.module-page #scene-14 .m4-video-caption { font-size: 13px; }.module-page #scene-14 .m4p-view { gap: 7px; padding: 10px; }.module-page #scene-14 .m4p-view-head { gap: 8px; }.module-page #scene-14 .m4p-step-badge { width: 32px; height: 32px; flex-basis: 32px; border-radius: 10px; font-size: 18px; }.module-page #scene-14 .m4p-view h2 { font-size: 20px; }.module-page #scene-14 .m4p-view p { font-size: 16px; line-height: 1.5; }.module-page #scene-14 .m4p-checklist-box { padding: 8px 10px; }.module-page #scene-14 .m4p-checklist-box strong { font-size: 16px; }.module-page #scene-14 .m4p-checklist-box ul { font-size: 16px; line-height: 1.5; }
-    @media (max-height: 820px) {
-        .module-page #scene-14 .m4p-view {
-            gap: 6px;
-            padding: 8px;
-        }
-        .module-page #scene-14 .m4p-checklist-box {
-            padding: 6px 8px;
-        }
-        .module-page #scene-14 .m4p-checklist-box ul {
-            line-height: 1.45;
-        }
-        .module-page #scene-14 .m4-video-panel {
-            gap: 6px;
-            padding: 8px;
-        }
-        .module-page #scene-14 .m4p-grid {
-            gap: 7px;
-        }
-    }
-    }.module-page #scene-14 .m4p-checklist-box {
-        padding: 10px 12px;
-    }.module-page #scene-14 .m4p-checklist-box li + li {
-        margin-top: 3px;
-    }.module-page #scene-14 .m4-video-caption {
-        display: none;
-    }.module-page #scene-14 .m4-page > .actions.split {
-        position: sticky;
-        bottom: 0;
-        z-index: 5;
-        flex: 0 0 44px !important;
-        height: 44px !important;
-        min-height: 44px !important;
-        width: 100% !important;
-        margin: 8px 0 0 !important;
-        padding: 0 !important;
-        display: flex !important;
-        justify-content: space-between !important;
-        align-items: center !important;
-        background: #f4f6fa;
-        box-shadow: 0 -8px 18px rgba(28,42,68,.1);
-    }
-.module-page .m4-sta-dialog-inner { padding: 18px; }.module-page .m4-sta-steps { grid-template-columns: 1fr; gap: 8px; }.module-page .m4-sta-steps li { grid-template-columns: 68px minmax(0, 1fr); align-items: start; gap: 10px; padding: 11px 12px; }.module-page .m4-sta-steps li strong { font-size: 16px; }.module-page .m4-sta-example { padding: 12px; }.module-page .m4-sta-dialog-actions .btn { width: 100%; }
-
-/* === UNIFIED MODUL-4 QUIZ UI (MODUL 1, 2, 3 & FINAL) === */
-#scene-05 .quiz-top-header,
-#scene-11b .quiz-top-header,
-#scene-13q .quiz-top-header,
-#scene-16q .quiz-top-header {
-    display: flex;
-    align-items: flex-end;
-    justify-content: space-between;
-    gap: 16px;
-    margin-bottom: 12px;
-}#scene-05 .quiz-top-header .eyebrow,
-#scene-11b .quiz-top-header .eyebrow,
-#scene-13q .quiz-top-header,
-#scene-16q .quiz-top-header .eyebrow {
-    margin: 0 0 2px;
-    color: #3262ad;
-    font-size: 12.5px;
-    font-weight: 900;
-}#scene-05 .quiz-top-header h1,
-#scene-11b .quiz-top-header h1,
-#scene-13q .quiz-top-header,
-#scene-16q .quiz-top-header h1 {
-    margin: 0;
-    color: #203d70;
-    font-family: "Fredoka", "Nunito", sans-serif;
-    font-size: clamp(22px, 2.1vw, 28px);
-    line-height: 1.15;
-}#scene-05 .quiz-top-header .m2i-lead,
-#scene-11b .quiz-top-header .m2i-lead,
-#scene-13q .quiz-top-header,
-#scene-16q .quiz-top-header .m2i-lead {
-    margin: 4px 0 0;
-    color: #5b6b82;
-    font-size: 14px;
-    font-weight: 700;
-}#scene-05 .m2i-progress-badge,
-#scene-11b .m2i-progress-badge,
-#scene-13q .m2i-progress-badge,
-#scene-16q .m2i-progress-badge {
-    flex: 0 0 auto;
-    display: flex;
-    align-items: center;
-    gap: 10px;
-    padding: 7px 14px;
-    border: 2px solid #cbd6e1;
-    border-bottom-width: 4px;
-    border-radius: 14px;
-    background: #fff;
-    color: #203d70;
-    font-size: 13px;
-    font-weight: 800;
-}#scene-05 .m2i-progress-dots,
-#scene-11b .m2i-progress-dots,
-#scene-13q .m2i-progress-dots,
-#scene-16q .m2i-progress-dots {
-    display: flex;
-    gap: 5px;
-}#scene-05 .m2i-progress-dots span,
-#scene-11b .m2i-progress-dots span,
-#scene-13q .m2i-progress-dots,
-#scene-16q .m2i-progress-dots span {
-    width: 9px;
-    height: 9px;
-    border-radius: 50%;
-    background: #d9e2ec;
-}#scene-05 .m2i-progress-dots span.done,
-#scene-11b .m2i-progress-dots span.done,
-#scene-13q .m2i-progress-dots,
-#scene-16q .m2i-progress-dots span.done {
-    background: #2f9a56;
-}#scene-05 .m2i-progress-dots span.active,
-#scene-11b .m2i-progress-dots span.active,
-#scene-13q .m2i-progress-dots,
-#scene-16q .m2i-progress-dots span.active {
-    background: #f58b22;
-}#scene-05 .m2i-stage-tag,
-#scene-11b .m2i-stage-tag,
-#scene-13q .m2i-stage-tag,
-#scene-16q .m2i-stage-tag {
+.mod-scene .m2i-stage-tag {
     display: inline-block;
     margin-bottom: 4px;
     padding: 2px 9px;
@@ -4848,25 +3832,41 @@ body .app-bar .score-trophy-icon {
     color: #c5650c;
     font-size: 11px;
     font-weight: 900;
-    letter-spacing: .04em;
+    letter-spacing: 0.04em;
     text-transform: uppercase;
-}.quiz-m4-card {
+}
+
+.quiz-m4-card {
+    flex: 0 1 auto;
     width: 100%;
-    padding: clamp(16px, 2.2vh, 24px);
+    max-width: 960px;
+    margin: auto;
+    padding: clamp(16px, 2.2vh, 26px) clamp(18px, 2.4vw, 30px);
     border: 2px solid #cbd6e1;
     border-bottom-width: 4px;
     border-radius: 18px;
     background: #fff;
-}.quiz-m4-prompt {
+}
+
+.quiz-m4-card.is-case,
+.quiz-m4-card.is-media {
+    max-width: none;
+    margin: auto 0;
+    padding: clamp(14px, 1.9vh, 22px) clamp(16px, 2vw, 24px);
+}
+
+.quiz-m4-prompt {
     display: flex;
     align-items: center;
     gap: 14px;
-    padding: 12px 16px;
+    padding: clamp(12px, 1.6vh, 16px) clamp(14px, 1.8vw, 20px);
     border: 2px solid #f5d8b8;
     border-radius: 14px;
     background: #fff9f2;
-    margin-bottom: 14px;
-}.quiz-m4-prompt .m4s-prompt-icon {
+    margin-bottom: clamp(12px, 1.6vh, 16px);
+}
+
+.quiz-m4-prompt .m4s-prompt-icon {
     width: 44px;
     height: 44px;
     flex: 0 0 44px;
@@ -4876,90 +3876,102 @@ body .app-bar .score-trophy-icon {
     color: #d9730f;
     display: grid;
     place-items: center;
-}.quiz-m4-prompt .quiz-q {
+}
+
+.quiz-m4-prompt .quiz-q {
     margin: 0 !important;
     color: #1c2a44;
-    font-size: clamp(15.5px, 1.3vw, 18px);
+    font-size: clamp(16px, min(1.45vw, 2.4vh), 21px);
     font-weight: 800;
-    line-height: 1.35;
-}.quiz-m4-card .m4s-choices {
+    line-height: 1.38;
+}
+
+.quiz-m4-card .m4s-choices {
     display: grid;
-    gap: 9px;
-}.quiz-m4-card .quiz-opt.m4s-choice {
+    gap: clamp(8px, 1.2vh, 12px);
+}
+
+.quiz-m4-card .quiz-opt.m4s-choice {
     display: flex;
     align-items: center;
     gap: 12px;
     width: 100%;
     margin: 0;
-    padding: 10px 14px;
+    padding: clamp(10px, 1.4vh, 15px) clamp(14px, 1.8vw, 18px);
     border: 2px solid #cbd6e1;
     border-bottom-width: 4px;
     border-radius: 14px;
     background: #fff;
     color: #1c2a44;
-    font-size: 14.5px;
+    font-size: clamp(14.5px, min(1.12vw, 2.1vh), 16.8px);
     font-weight: 700;
+    line-height: 1.38;
     text-align: left;
-    transition: border-color .15s, background-color .15s;
-}.quiz-m4-card .quiz-opt.m4s-choice:hover:not([disabled]) {
+    cursor: pointer;
+    transition: border-color 0.15s ease, background-color 0.15s ease;
+}
+
+.quiz-m4-card .quiz-opt.m4s-choice:hover:not([disabled]) {
     border-color: #f58b22;
     background: #fff9f2;
-}.quiz-m4-card .m4s-letter {
-    width: 28px;
-    height: 28px;
-    flex: 0 0 28px;
+}
+
+.quiz-m4-card .m4s-letter {
+    width: 32px;
+    height: 32px;
+    flex: 0 0 32px;
     border-radius: 50%;
     background: #eef3fb;
     color: #203d70;
     font-weight: 900;
-    font-size: 13px;
+    font-size: 14px;
     display: grid;
     place-items: center;
-}.quiz-m4-card .quiz-opt.is-correct {
+}
+
+.quiz-m4-card .quiz-opt.is-correct {
     background: #eefaf2 !important;
     border-color: #2f9a56 !important;
-}.quiz-m4-card .quiz-opt.is-correct .m4s-letter {
+}
+
+.quiz-m4-card .quiz-opt.is-correct .m4s-letter {
     background: #2f9a56;
     color: #fff;
-}.quiz-m4-card .quiz-opt.is-wrong {
+}
+
+.quiz-m4-card .quiz-opt.is-wrong {
     background: #fdeceb !important;
     border-color: #c0392b !important;
-}.quiz-m4-card .quiz-opt.is-wrong .m4s-letter {
+}
+
+.quiz-m4-card .quiz-opt.is-wrong .m4s-letter {
     background: #c0392b;
     color: #fff;
-}.quiz-m4-fb {
-    margin-top: 12px;
-    padding: 10px 14px;
-    border-radius: 12px;
-    font-size: 13.5px;
-    line-height: 1.4;
-    color: #1c2a44;
-}.quiz-m4-fb.is-ok {
-    background: #eefaf2;
-    border-left: 4px solid #2f9a56;
-}.quiz-m4-fb.is-ok strong { color: #1f7a42; }.quiz-m4-fb.is-bad {
-    background: #fdeceb;
-    border-left: 4px solid #c0392b;
-}.quiz-m4-fb.is-bad strong { color: #b91c1c; }.quiz-m4-next-wrap {
-    display: flex;
-    justify-content: flex-end;
-    margin-top: 10px;
-}.quiz-m4-result {
+}
+
+.quiz-m4-result {
     width: 100%;
     max-width: 680px;
-    margin: 0 auto;
+    margin: auto;
     padding: clamp(22px, 3vh, 32px);
     border: 2px solid #cbd6e1;
     border-bottom-width: 4px;
     border-radius: 18px;
     background: #fff;
     text-align: center;
-}.quiz-m4-result.good { border-color: #2f9a56; }.quiz-m4-result.bad { border-color: #c0392b; }.quiz-m4-result .score-big {
+}
+
+.quiz-m4-result.good { border-color: #2f9a56; }
+.quiz-m4-result.bad { border-color: #c0392b; }
+
+.quiz-m4-result .score-big {
     font-family: "Fredoka", "Nunito", sans-serif;
     font-size: 42px;
     color: #203d70;
     margin-bottom: 6px;
-}.quiz-m4-result h3 {
+}
+
+.quiz-m4-result h3 {
     display: inline-block;
     margin: 0 0 12px;
     padding: 4px 14px;
@@ -7763,481 +6775,185 @@ body .app-bar .score-trophy-icon {
     }
 }
 
-/* Use the same unboxed bottom navigation on Modul 1 and Modul 3 lesson pages. */
-.module-page #scene-03 .module-layout > .actions.split,
-.module-page #scene-03b .module-layout > .actions.split,
-.module-page #scene-04 .module-layout > .actions.split,
-.module-page #scene-04b .module-layout > .actions.split,
-.module-page #scene-12 .m3-apd-page > .actions.split {
-    box-sizing: border-box !important;
-    flex: 0 0 44px !important;
-    height: 44px !important;
-    min-height: 44px !important;
-    width: 100% !important;
-    margin: auto 0 0 !important;
-    padding: 0 !important;
-    border: 0 !important;
-    border-radius: 0 !important;
-    background: transparent !important;
-    box-shadow: none !important;
-    display: flex !important;
-    justify-content: space-between !important;
-    align-items: center !important;
-    gap: 0 !important;
+/* === TATA LETAK 2 KOLOM KUIS BERGAMBAR & STUDI KASUS KUIS AKHIR === */
+.quiz-case-grid {
+    display: grid;
+    grid-template-columns: minmax(290px, 0.92fr) minmax(0, 1.28fr);
+    gap: clamp(14px, 1.8vw, 22px);
+    align-items: stretch;
 }
 
-.module-page #scene-03 .module-layout > .actions.split .btn,
-.module-page #scene-03b .module-layout > .actions.split .btn,
-.module-page #scene-04 .module-layout > .actions.split .btn,
-.module-page #scene-04b .module-layout > .actions.split .btn,
-.module-page #scene-12 .m3-apd-page > .actions.split .btn {
-    box-sizing: border-box !important;
-    min-width: 118px !important;
-    height: 42px !important;
-    min-height: 42px !important;
-    padding: 0 24px !important;
-    border: 2px solid #cbd6e1 !important;
-    border-bottom: 4px solid #b5c3d3 !important;
-    border-radius: 12px !important;
-    background: #fff !important;
-    color: var(--navy) !important;
-    font-size: 14.5px !important;
-    font-weight: 800 !important;
-    white-space: nowrap !important;
-    cursor: pointer !important;
+.quiz-case-col {
+    display: flex;
+    flex-direction: column;
+    gap: clamp(10px, 1.3vh, 14px);
+    min-width: 0;
 }
 
-.module-page #scene-03 .module-layout > .actions.split .btn-primary,
-.module-page #scene-03b .module-layout > .actions.split .btn-primary,
-.module-page #scene-04 .module-layout > .actions.split .btn-primary,
-.module-page #scene-04b .module-layout > .actions.split .btn-primary,
-.module-page #scene-12 .m3-apd-page > .actions.split .btn-primary {
-    border-color: #2f63b8 !important;
-    border-bottom-color: var(--navy) !important;
-    background: #2f63b8 !important;
-    color: #fff !important;
+.quiz-case-img-box {
+    flex: 0 0 auto;
+    width: 100%;
+    border: 2px solid #cbd6e1;
+    border-radius: 14px;
+    background: #eef3fb;
+    overflow: hidden;
 }
 
-.module-page #scene-03 .module-layout > .actions.split .btn:disabled,
-.module-page #scene-03b .module-layout > .actions.split .btn:disabled,
-.module-page #scene-04 .module-layout > .actions.split .btn:disabled,
-.module-page #scene-04b .module-layout > .actions.split .btn:disabled,
-.module-page #scene-12 .m3-apd-page > .actions.split .btn:disabled {
-    border-color: #dde2ea !important;
-    border-bottom-color: #c5ccd8 !important;
-    background: #dde2ea !important;
-    color: #7b8799 !important;
-    cursor: not-allowed !important;
+.quiz-case-img-box svg {
+    display: block;
+    width: 100%;
+    height: auto;
+    max-height: clamp(125px, 21vh, 190px);
 }
 
-@media (max-width: 760px) {
-    .module-page #scene-03 .module-layout > .actions.split,
-    .module-page #scene-03b .module-layout > .actions.split,
-    .module-page #scene-04 .module-layout > .actions.split,
-    .module-page #scene-04b .module-layout > .actions.split,
-    .module-page #scene-12 .m3-apd-page > .actions.split {
-        flex-basis: 44px !important;
-        height: 44px !important;
-        min-height: 44px !important;
-    }
-
-    .module-page #scene-03 .module-layout > .actions.split .btn,
-    .module-page #scene-03b .module-layout > .actions.split .btn,
-    .module-page #scene-04 .module-layout > .actions.split .btn,
-    .module-page #scene-04b .module-layout > .actions.split .btn,
-    .module-page #scene-12 .m3-apd-page > .actions.split .btn {
-        min-height: 36px !important;
-        padding: 0 12px !important;
-    }
+.quiz-case-narration {
+    flex: 1 0 auto;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    padding: clamp(10px, 1.4vh, 15px) 15px;
+    border: 2px solid #f5d8b8;
+    border-radius: 14px;
+    background: #fff9f2;
 }
 
-/* === CASE STUDY QUIZ & MODUL 4 NON-FULLSCREEN FIX === */
-@media (min-width: 701px) {
-    /* Widen #scene-18 when showing 2-col Case Study */
-    #scene-18 .page {
-        max-width: 1180px !important;
-        padding: clamp(10px, 1.5vh, 18px) clamp(24px, 4vw, 48px) 18px !important;
-    }
+.quiz-case-narration p {
+    margin: 4px 0 0;
+    color: #1c2a44;
+    font-size: clamp(13px, min(1.02vw, 1.9vh), 14.8px);
+    line-height: 1.46;
+}
 
-    #scene-18 .quiz-top-header {
-        margin-bottom: 10px !important;
+.quiz-qa-col {
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    gap: clamp(8px, 1.2vh, 12px);
+    min-width: 0;
+}
+
+.quiz-m4-card.is-case .quiz-m4-prompt,
+.quiz-m4-card.is-media .quiz-m4-prompt {
+    padding: clamp(10px, 1.4vh, 14px) 16px;
+    margin: 0;
+}
+
+.quiz-m4-card.is-case .quiz-m4-prompt .quiz-q {
+    font-size: clamp(14.5px, min(1.22vw, 2.15vh), 17.8px);
+    line-height: 1.36;
+}
+
+.quiz-m4-card.is-case .m4s-choices {
+    gap: clamp(7px, 1vh, 10px);
+}
+
+.quiz-m4-card.is-case .quiz-opt.m4s-choice {
+    padding: clamp(8px, 1.15vh, 12px) 14px;
+    font-size: clamp(13px, min(1.02vw, 1.88vh), 15px);
+    line-height: 1.36;
+}
+
+/* Frame Khusus Soal Bergambar (.quiz-media-grid & .quiz-media-frame) */
+.quiz-media-grid {
+    display: grid;
+    grid-template-columns: minmax(260px, 0.88fr) minmax(0, 1.25fr);
+    gap: clamp(16px, 2vw, 26px);
+    align-items: center;
+}
+
+.quiz-media-frame {
+    margin: 0;
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    min-width: 0;
+}
+
+.quiz-media-stage {
+    position: relative;
+    width: 100%;
+    aspect-ratio: 4 / 3;
+    max-height: clamp(190px, 34vh, 300px);
+    display: grid;
+    place-items: center;
+    padding: 12px;
+    border: 2px solid #cbd6e1;
+    border-bottom-width: 4px;
+    border-radius: 16px;
+    background: #eef3fb;
+    overflow: hidden;
+}
+
+.quiz-media-stage img,
+.quiz-media-stage svg {
+    max-width: 100%;
+    max-height: 100%;
+    width: auto;
+    height: auto;
+    object-fit: contain;
+    display: block;
+    border-radius: 10px;
+}
+
+.quiz-media-caption {
+    text-align: center;
+    color: #5b6b82;
+    font-size: 13px;
+    font-weight: 700;
+    line-height: 1.35;
+}
+
+@media (min-width: 901px) and (max-height: 700px) {
+    .quiz-m4-card {
+        padding: 12px 18px;
     }
 
     .quiz-m4-card.is-case {
-        padding: clamp(14px, 1.8vh, 20px) !important;
-    }
-
-    .quiz-case-grid {
-        display: grid;
-        grid-template-columns: minmax(280px, 0.92fr) minmax(0, 1.25fr);
-        gap: clamp(14px, 2vw, 22px);
-        align-items: start;
-    }
-
-    .quiz-case-col {
-        display: flex;
-        flex-direction: column;
-        gap: 10px;
-        min-width: 0;
-    }
-
-    .quiz-case-img-box {
-        width: 100%;
-        border: 2px solid #cbd6e1;
-        border-radius: 14px;
-        background: #eef3fb;
-        overflow: hidden;
+        padding: 10px 16px;
     }
 
     .quiz-case-img-box svg {
-        display: block;
-        width: 100%;
-        height: auto;
-        max-height: clamp(135px, 23vh, 190px);
+        max-height: clamp(105px, 19vh, 145px);
     }
 
     .quiz-case-narration {
-        padding: 10px 13px;
-        border: 2px solid #f5d8b8;
-        border-radius: 14px;
-        background: #fff9f2;
+        padding: 8px 12px;
     }
 
     .quiz-case-narration p {
-        margin: 4px 0 0;
-        color: #1c2a44;
-        font-size: clamp(12.5px, 0.95vw, 13.5px);
-        line-height: 1.45;
-    }
-
-    .quiz-qa-col {
-        display: flex;
-        flex-direction: column;
-        min-width: 0;
-    }
-
-    .quiz-m4-card.is-case .quiz-m4-prompt {
-        padding: 10px 14px;
-        margin-bottom: 10px;
+        font-size: 12.5px;
+        line-height: 1.38;
     }
 
     .quiz-m4-card.is-case .quiz-m4-prompt .quiz-q {
-        font-size: clamp(14px, 1.1vw, 16px);
-        line-height: 1.35;
-    }
-
-    .quiz-m4-card.is-case .m4s-choices {
-        gap: 7px;
+        font-size: 14px;
     }
 
     .quiz-m4-card.is-case .quiz-opt.m4s-choice {
-        padding: 8px 12px;
-        font-size: clamp(12.5px, 0.95vw, 13.5px);
-        line-height: 1.35;
-    }
-
-    .quiz-m4-card.is-case .quiz-m4-fb {
-        margin-top: 8px;
-        padding: 8px 12px;
-        font-size: 12.5px;
-    }
-
-    /* Fix Modul 4 (#scene-14, #scene-15, #scene-16) overlap when window is NOT fullscreen on PC */
-    .module-page #scene-14 .m4-page,
-    .module-page #scene-15 .m4-page,
-    .module-page #scene-16 .m4-page {
-        padding: clamp(10px, 1.5vh, 18px) clamp(24px, 4vw, 52px) 16px !important;
-        gap: clamp(8px, 1.2vh, 14px) !important;
-    }
-
-    .module-page #scene-14 .m2i-top-header h1,
-    .module-page #scene-15 .m2i-top-header h1,
-    .module-page #scene-16 .m2i-top-header h1 {
-        font-size: clamp(20px, 2vw, 28px) !important;
-    }
-
-    .module-page #scene-14 .m4p-grid {
-        gap: clamp(8px, 1.1vh, 12px) !important;
-        min-height: 0 !important;
-    }
-
-    .module-page #scene-14 .m4p-steps button {
-        min-height: 44px !important;
-        padding: 6px 10px !important;
-        font-size: clamp(12px, 0.95vw, 13px) !important;
-    }
-
-    .module-page #scene-14 .m4p-main-grid {
-        min-height: 0 !important;
-        gap: clamp(12px, 1.6vw, 20px) !important;
-        align-items: stretch !important;
-    }
-
-    .module-page #scene-14 .m4p-view {
-        justify-content: flex-start !important;
-        overflow-y: auto !important;
-        padding: clamp(12px, 1.6vh, 20px) clamp(14px, 1.8vw, 22px) !important;
-        gap: 6px !important;
-    }
-
-    .module-page #scene-14 .m4p-step-badge {
-        width: 38px !important;
-        height: 38px !important;
-        flex-basis: 38px !important;
-        font-size: 19px !important;
-    }
-
-    .module-page #scene-14 .m4p-view h2 {
-        font-size: clamp(18px, 1.6vw, 23px) !important;
-    }
-
-    .module-page #scene-14 .m4p-view p {
-        font-size: clamp(13.5px, 1.05vw, 15.5px) !important;
-        line-height: 1.4 !important;
-    }
-
-    .module-page #scene-14 .m4p-checklist-box {
-        padding: 9px 13px !important;
-    }
-
-    .module-page #scene-14 .m4p-checklist-box strong {
-        font-size: clamp(13px, 1vw, 14.5px) !important;
-        margin-bottom: 4px !important;
-    }
-
-    .module-page #scene-14 .m4p-checklist-box ul {
-        font-size: clamp(12.5px, 0.98vw, 14.5px) !important;
-        line-height: 1.4 !important;
-    }
-
-    .module-page #scene-14 .m4-video-panel {
-        padding: clamp(10px, 1.2vh, 14px) !important;
-        justify-content: center !important;
-        overflow: hidden !important;
-    }
-
-    .module-page #scene-14 .m4-video-frame {
-        max-height: clamp(150px, 31vh, 240px) !important;
-        width: 100% !important;
-    }
-
-    .module-page #scene-14 .m4-video-head h2 {
-        font-size: clamp(15px, 1.3vw, 19px) !important;
+        padding: 7px 12px;
+        font-size: 12.8px;
     }
 }
 
-@media (max-width: 700px) {
-    .quiz-case-grid {
-        display: grid;
+@media (max-width: 900px) {
+    .quiz-case-grid,
+    .quiz-media-grid {
         grid-template-columns: 1fr;
-        gap: 12px;
-    }
-
-    .quiz-case-img-box {
-        border: 2px solid #cbd6e1;
-        border-radius: 12px;
-        background: #eef3fb;
-        overflow: hidden;
+        gap: 14px;
     }
 
     .quiz-case-img-box svg {
-        display: block;
-        width: 100%;
-        height: auto;
+        max-height: 220px;
     }
 
-    .quiz-case-narration {
-        padding: 10px 12px;
-        border: 2px solid #f5d8b8;
-        border-radius: 12px;
-        background: #fff9f2;
-        font-size: 13.5px;
+    .quiz-media-stage {
+        aspect-ratio: 16 / 10;
+        max-height: 220px;
     }
 }
 
-/* === MODUL 4 UNBOXED BOTTOM NAV (MATCH MODUL 1-3) === */
-.module-page #scene-14 .m4-page > .actions.split,
-.module-page #scene-15 .m4-page > .actions.split,
-.module-page #scene-16 .m4-page > .actions.split {
-    position: static !important;
-    box-sizing: border-box !important;
-    flex: 0 0 44px !important;
-    height: 44px !important;
-    min-height: 44px !important;
-    width: 100% !important;
-    margin: auto 0 0 !important;
-    padding: 0 !important;
-    border: 0 !important;
-    border-radius: 0 !important;
-    background: transparent !important;
-    box-shadow: none !important;
-    display: flex !important;
-    justify-content: space-between !important;
-    align-items: center !important;
-    gap: 0 !important;
-}
-
-.module-page #scene-14 .m4-page > .actions.split .btn,
-.module-page #scene-15 .m4-page > .actions.split .btn,
-.module-page #scene-16 .m4-page > .actions.split .btn {
-    box-sizing: border-box !important;
-    min-width: 118px !important;
-    height: 42px !important;
-    min-height: 42px !important;
-    padding: 0 24px !important;
-    border: 2px solid #cbd6e1 !important;
-    border-bottom: 4px solid #b5c3d3 !important;
-    border-radius: 12px !important;
-    background: #fff !important;
-    color: var(--navy) !important;
-    font-size: 14.5px !important;
-    font-weight: 800 !important;
-    white-space: nowrap !important;
-    cursor: pointer !important;
-}
-
-.module-page #scene-14 .m4-page > .actions.split .btn-primary,
-.module-page #scene-15 .m4-page > .actions.split .btn-primary,
-.module-page #scene-16 .m4-page > .actions.split .btn-primary {
-    border-color: #2f63b8 !important;
-    border-bottom-color: var(--navy) !important;
-    background: #2f63b8 !important;
-    color: #fff !important;
-}
-
-.module-page #scene-14 .m4-page > .actions.split .btn-secondary:hover:not(:disabled),
-.module-page #scene-15 .m4-page > .actions.split .btn-secondary:hover:not(:disabled),
-.module-page #scene-16 .m4-page > .actions.split .btn-secondary:hover:not(:disabled) {
-    border-color: var(--blue) !important;
-    background: #eef3fb !important;
-}
-
-.module-page #scene-14 .m4-page > .actions.split .btn:disabled,
-.module-page #scene-15 .m4-page > .actions.split .btn:disabled,
-.module-page #scene-16 .m4-page > .actions.split .btn:disabled {
-    border-color: #dde2ea !important;
-    border-bottom-color: #c5ccd8 !important;
-    background: #dde2ea !important;
-    color: #7b8799 !important;
-    cursor: not-allowed !important;
-}
-
-@media (max-width: 760px) {
-    .module-page #scene-14 .m4-page > .actions.split,
-    .module-page #scene-15 .m4-page > .actions.split,
-    .module-page #scene-16 .m4-page > .actions.split {
-        flex-basis: 44px !important;
-        height: 44px !important;
-        min-height: 44px !important;
-    }
-
-    .module-page #scene-14 .m4-page > .actions.split .btn,
-    .module-page #scene-15 .m4-page > .actions.split .btn,
-    .module-page #scene-16 .m4-page > .actions.split .btn {
-        min-height: 36px !important;
-        padding: 0 12px !important;
-    }
-}
-
-/* === NON-FULLSCREEN PROPORTIONAL FIX (QUIZ, STATS, CERT) === */
+/* === NON-FULLSCREEN PROPORTIONAL FIX (STATS & CERT) === */
 @media (min-width: 701px) {
-    /* 1. Kuis (#scene-05, #scene-11b, #scene-13q, #scene-18): proportional & zero overlap when feedback appears */
-    #scene-05 .page,
-    #scene-11b .page,
-    #scene-13q .page,
-    #scene-16q .page,
-    #scene-18 .page {
-        justify-content: flex-start !important;
-        padding: clamp(10px, 1.5vh, 18px) clamp(20px, 3.5vw, 44px) 14px !important;
-        gap: clamp(6px, 1vh, 10px) !important;
-    }
-
-    #scene-05 .quiz-top-header,
-    #scene-11b .quiz-top-header,
-    #scene-13q .quiz-top-header,
-#scene-16q .quiz-top-header,
-    #scene-18 .quiz-top-header {
-        flex: 0 0 auto;
-        margin-bottom: 4px !important;
-    }
-
-    #scene-05 .quiz-top-header h1,
-    #scene-11b .quiz-top-header h1,
-    #scene-13q .quiz-top-header,
-#scene-16q .quiz-top-header h1,
-    #scene-18 .quiz-top-header h1 {
-        font-size: clamp(20px, 1.9vw, 26px) !important;
-    }
-
-    #scene-05 .quiz-top-header .m2i-lead,
-    #scene-11b .quiz-top-header .m2i-lead,
-    #scene-13q .quiz-top-header,
-#scene-16q .quiz-top-header .m2i-lead,
-    #scene-18 .quiz-top-header .m2i-lead {
-        font-size: 13px !important;
-        margin-top: 2px !important;
-    }
-
-    .quiz-m4-card {
-        flex: 0 1 auto !important;
-        min-height: 0 !important;
-        max-height: calc(100svh - 142px) !important;
-        overflow-y: auto !important;
-        margin: auto 0 !important;
-        padding: clamp(12px, 1.6vh, 20px) clamp(14px, 1.8vw, 22px) !important;
-    }
-
-    .quiz-m4-prompt {
-        padding: clamp(8px, 1.2vh, 12px) 14px !important;
-        margin-bottom: clamp(8px, 1.2vh, 12px) !important;
-    }
-
-    .quiz-m4-prompt .quiz-q {
-        font-size: clamp(14px, 1.15vw, 16.5px) !important;
-        line-height: 1.32 !important;
-    }
-
-    .quiz-m4-card .m4s-choices {
-        gap: clamp(6px, 0.9vh, 8px) !important;
-    }
-
-    .quiz-m4-card .quiz-opt.m4s-choice {
-        padding: clamp(7px, 1vh, 10px) 12px !important;
-        font-size: clamp(12.5px, 0.98vw, 14px) !important;
-        line-height: 1.32 !important;
-    }
-
-    .quiz-m4-fb {
-        margin-top: 8px !important;
-        padding: 8px 12px !important;
-        font-size: 12.5px !important;
-        line-height: 1.35 !important;
-    }
-
-    .quiz-m4-next-wrap {
-        margin-top: 8px !important;
-    }
-
-    .quiz-m4-next-wrap .btn {
-        min-height: 38px !important;
-        padding: 0 18px !important;
-        font-size: 13.5px !important;
-    }
-
-    /* Case study 2-col compact tuning */
-    .quiz-case-img-box svg {
-        max-height: clamp(105px, 18vh, 165px) !important;
-    }
-
-    .quiz-case-narration {
-        padding: 8px 12px !important;
-    }
-
-    .quiz-case-narration p {
-        font-size: clamp(12px, 0.9vw, 13px) !important;
-        line-height: 1.38 !important;
-    }
-
     /* 2. Rekapitulasi (#scene-17): unified 5-row table + radar, zero overlap */
     #scene-17 .s17-page {
         padding: clamp(10px, 1.4vh, 16px) clamp(24px, 4vw, 52px) 16px !important;
@@ -8451,22 +7167,22 @@ body .app-bar .score-trophy-icon {
    tanpa perlu membuat CSS per-#scene baru.
    ===================================================================== */
 
-/* 1. Scene & Kontainer Halaman Materi (.mod-scene & .mod-shell) */
+/* 1. Scene & Kontainer Halaman Materi & Kuis (.mod-scene & .mod-shell) */
 @media (min-width: 901px) {
-    body.module-page .mod-scene.scene.active {
+    body .mod-scene.scene.active {
         height: 100svh !important;
         min-height: 100svh !important;
         max-height: 100svh !important;
         overflow: hidden !important;
     }
 
-    body.module-page .mod-scene > .app-bar {
+    body .mod-scene > .app-bar {
         height: 62px !important;
         min-height: 62px !important;
         padding-inline: 24px !important;
     }
 
-    body.module-page .mod-scene > .mod-shell {
+    body .mod-scene > .mod-shell {
         box-sizing: border-box !important;
         max-width: 1140px !important;
         width: 100% !important;
@@ -8484,7 +7200,7 @@ body .app-bar .score-trophy-icon {
 }
 
 /* 2. Navigasi Sub-Materi Atas (.mod-tabs, .mod-tab, .mod-tab-num) */
-body.module-page .mod-tabs {
+body .mod-tabs {
     box-sizing: border-box !important;
     display: flex !important;
     align-items: center !important;
@@ -8498,7 +7214,7 @@ body.module-page .mod-tabs {
     overflow: visible !important;
 }
 
-body.module-page .mod-tab {
+body .mod-tab {
     box-sizing: border-box !important;
     display: inline-flex !important;
     flex: 1 1 0 !important;
@@ -8520,31 +7236,31 @@ body.module-page .mod-tab {
     transition: transform 0.1s ease, border-color 0.15s ease, background-color 0.15s ease, color 0.15s ease !important;
 }
 
-body.module-page .mod-tab > span:last-child {
+body .mod-tab > span:last-child {
     overflow: hidden;
     text-overflow: ellipsis;
 }
 
-body.module-page .mod-tab:hover {
+body .mod-tab:hover {
     border-color: var(--orange) !important;
     background: #fffaf4 !important;
     color: var(--navy) !important;
 }
 
-body.module-page .mod-tab:active {
+body .mod-tab:active {
     transform: translateY(2px);
     border-bottom-width: 2px !important;
 }
 
-body.module-page .mod-tab[aria-current="page"],
-body.module-page .mod-tab.is-active {
+body .mod-tab[aria-current="page"],
+body .mod-tab.is-active {
     border-color: var(--orange) !important;
     border-bottom-color: var(--orange-d) !important;
     background: var(--orange) !important;
     color: #fff !important;
 }
 
-body.module-page .mod-tab-num {
+body .mod-tab-num {
     display: grid !important;
     flex: 0 0 21px !important;
     width: 21px !important;
@@ -8557,14 +7273,14 @@ body.module-page .mod-tab-num {
     font-weight: 900 !important;
 }
 
-body.module-page .mod-tab[aria-current="page"] .mod-tab-num,
-body.module-page .mod-tab.is-active .mod-tab-num {
+body .mod-tab[aria-current="page"] .mod-tab-num,
+body .mod-tab.is-active .mod-tab-num {
     background: #fff !important;
     color: var(--orange-d) !important;
 }
 
 /* 3. Header Judul & Lencana Progres (.mod-header, .mod-badge, .mod-dots) */
-body.module-page .mod-header {
+body .mod-header {
     flex: 0 0 auto !important;
     display: flex !important;
     align-items: flex-end !important;
@@ -8573,8 +7289,8 @@ body.module-page .mod-header {
     margin: 0 !important;
 }
 
-body.module-page .mod-header .eyebrow,
-body.module-page .mod-eyebrow {
+body .mod-header .eyebrow,
+body .mod-eyebrow {
     margin: 0 0 2px !important;
     color: #3262ad !important;
     font-size: 12px !important;
@@ -8584,7 +7300,7 @@ body.module-page .mod-eyebrow {
     line-height: 1.2 !important;
 }
 
-body.module-page .mod-header h1 {
+body .mod-header h1 {
     margin: 0 !important;
     color: #203d70 !important;
     font-family: "Fredoka", "Nunito", sans-serif !important;
@@ -8593,7 +7309,7 @@ body.module-page .mod-header h1 {
     line-height: 1.15 !important;
 }
 
-body.module-page .mod-lead {
+body .mod-lead {
     margin: 4px 0 0 !important;
     color: var(--muted) !important;
     font-size: 14px !important;
@@ -8602,7 +7318,7 @@ body.module-page .mod-lead {
     max-width: none !important;
 }
 
-body.module-page .mod-badge {
+body .mod-badge {
     flex: 0 0 auto !important;
     display: flex !important;
     align-items: center !important;
@@ -8617,12 +7333,12 @@ body.module-page .mod-badge {
     font-weight: 800 !important;
 }
 
-body.module-page .mod-dots {
+body .mod-dots {
     display: flex !important;
     gap: 5px !important;
 }
 
-body.module-page .mod-dots span {
+body .mod-dots span {
     width: 9px !important;
     height: 9px !important;
     border-radius: 50% !important;
@@ -8630,12 +7346,16 @@ body.module-page .mod-dots span {
     transition: background-color 0.2s ease !important;
 }
 
-body.module-page .mod-dots span.done {
+body .mod-dots span.done {
     background: #2f9a56 !important;
 }
 
+body .mod-dots span.active {
+    background: #f58b22 !important;
+}
+
 /* 4. Kartu Konten Standar (.mod-card) */
-body.module-page .mod-card {
+body .mod-card {
     border: 2px solid #cbd6e1;
     border-bottom-width: 4px;
     border-radius: 18px;
@@ -8643,7 +7363,7 @@ body.module-page .mod-card {
 }
 
 /* 5. Navigasi Bawah Terkunci (.mod-footer, .mod-btn-back, .mod-btn-next) */
-body.module-page .mod-footer {
+body .mod-footer {
     box-sizing: border-box !important;
     flex: 0 0 44px !important;
     height: 44px !important;
@@ -8661,13 +7381,13 @@ body.module-page .mod-footer {
     gap: 12px !important;
 }
 
-body.module-page .mod-footer [hidden] {
+body .mod-footer [hidden] {
     display: none !important;
 }
 
-body.module-page .mod-footer .mod-btn-back:not([hidden]),
-body.module-page .mod-footer .mod-btn-next:not([hidden]),
-body.module-page .mod-footer .mod-btn-action:not([hidden]) {
+body .mod-footer .mod-btn-back:not([hidden]),
+body .mod-footer .mod-btn-next:not([hidden]),
+body .mod-footer .mod-btn-action:not([hidden]) {
     box-sizing: border-box !important;
     min-width: 118px !important;
     height: 42px !important;
@@ -8687,27 +7407,27 @@ body.module-page .mod-footer .mod-btn-action:not([hidden]) {
     transition: transform 0.15s ease, filter 0.15s ease, background-color 0.15s ease, border-color 0.15s ease !important;
 }
 
-body.module-page .mod-footer .mod-btn-back {
+body .mod-footer .mod-btn-back {
     background: #fff !important;
     border: 2px solid #cbd6e1 !important;
     border-bottom: 4px solid #b5c3d3 !important;
     color: #203d70 !important;
 }
 
-body.module-page .mod-footer .mod-btn-back:hover:not(:disabled) {
+body .mod-footer .mod-btn-back:hover:not(:disabled) {
     border-color: #3262ad !important;
     border-bottom-color: #203d70 !important;
     background: #f2f6fc !important;
 }
 
-body.module-page .mod-footer .mod-btn-next {
+body .mod-footer .mod-btn-next {
     background: #2f63b8 !important;
     border: 2px solid #2f63b8 !important;
     border-bottom: 4px solid #203d70 !important;
     color: #fff !important;
 }
 
-body.module-page .mod-footer .mod-btn-action {
+body .mod-footer .mod-btn-action {
     background: #f58b22 !important;
     border: 2px solid #f58b22 !important;
     border-bottom: 4px solid #cf6e12 !important;
@@ -8716,15 +7436,30 @@ body.module-page .mod-footer .mod-btn-action {
     font-size: 14px !important;
 }
 
-body.module-page .mod-footer .mod-btn-next:hover:not(:disabled),
-body.module-page .mod-footer .mod-btn-action:hover:not(:disabled) {
+body .mod-footer .mod-btn-action.fin {
+    background: #2f9a56 !important;
+    border-color: #2f9a56 !important;
+    border-bottom-color: #217340 !important;
+}
+
+@keyframes mod-btn-pulse {
+    0%, 100% { transform: scale(1); }
+    50% { transform: scale(1.03); }
+}
+
+body .mod-footer .mod-btn-action.practice-pulse:not(:disabled) {
+    animation: mod-btn-pulse 2s infinite ease-in-out;
+}
+
+body .mod-footer .mod-btn-next:hover:not(:disabled),
+body .mod-footer .mod-btn-action:hover:not(:disabled) {
     filter: brightness(1.06) !important;
     transform: translateY(-1px) !important;
 }
 
-body.module-page .mod-footer .mod-btn-back:disabled,
-body.module-page .mod-footer .mod-btn-next:disabled,
-body.module-page .mod-footer .mod-btn-action:disabled {
+body .mod-footer .mod-btn-back:disabled,
+body .mod-footer .mod-btn-next:disabled,
+body .mod-footer .mod-btn-action:disabled {
     background: #dde2ea !important;
     border-color: #dde2ea !important;
     border-bottom-color: #c5ccd8 !important;
@@ -8734,10 +7469,11 @@ body.module-page .mod-footer .mod-btn-action:disabled {
     filter: none !important;
 }
 
-/* Slot informasi opsional di tengah .mod-footer (mis. skor/status latihan) */
+/* Slot informasi opsional di tengah .mod-footer (mis. skor/status latihan & penjelasan kuis) */
 @media (min-width: 761px) {
-    body.module-page .mod-footer .mod-footer-meta,
-    body.module-page .mod-footer .risk-count {
+    body .mod-footer .mod-footer-meta,
+    body .mod-footer .risk-count,
+    body .mod-footer .practice-count {
         padding: 6px 12px !important;
         border: 1.5px solid #cbd6e1 !important;
         border-radius: 999px !important;
@@ -8749,20 +7485,85 @@ body.module-page .mod-footer .mod-btn-action:disabled {
         white-space: nowrap !important;
     }
 
-    body.module-page .mod-footer .mod-footer-msg,
-    body.module-page .mod-footer .risk-message {
+    body .mod-footer .mod-footer-meta b,
+    body .mod-footer .practice-count b {
+        color: #c5650c !important;
+    }
+
+    body .mod-footer .mod-footer-msg,
+    body .mod-footer .risk-message,
+    body .mod-footer .practice-msg {
         flex: 1 1 auto !important;
         min-width: 0 !important;
         padding: 7px 14px !important;
         border: 1.5px solid #dbe4f0 !important;
         border-radius: 12px !important;
-        background: rgba(255, 255, 255, 0.92) !important;
+        background: rgba(255, 255, 255, 0.94) !important;
+        color: #4a5b73 !important;
         font-size: 13px !important;
         font-weight: 800 !important;
         white-space: nowrap !important;
         overflow: hidden !important;
         text-overflow: ellipsis !important;
     }
+
+    body .mod-footer .practice-msg.ok {
+        border-color: #9fd8b5 !important;
+        background: #eefaf2 !important;
+        color: #217340 !important;
+    }
+
+    body .mod-footer .practice-msg.bad {
+        border-color: #efb5b0 !important;
+        background: #fef2f1 !important;
+        color: #c0392b !important;
+    }
+}
+
+/* Varian .mod-footer--quiz: mendaur ulang .mod-footer dengan dukungan penjelasan multi-baris utuh */
+body .mod-footer.mod-footer--quiz {
+    flex: 0 0 auto !important;
+    height: auto !important;
+    min-height: 46px !important;
+    align-items: center !important;
+}
+
+body .mod-footer.mod-footer--quiz .mod-footer-msg {
+    flex: 1 1 auto !important;
+    min-width: 0 !important;
+    padding: 9px 16px !important;
+    border: 1.5px solid #cbd6e1 !important;
+    border-radius: 12px !important;
+    background: rgba(255, 255, 255, 0.96) !important;
+    color: #4a5b73 !important;
+    font-size: clamp(13px, min(1.02vw, 1.9vh), 14.8px) !important;
+    font-weight: 700 !important;
+    line-height: 1.42 !important;
+    white-space: normal !important;
+    overflow: visible !important;
+    text-overflow: clip !important;
+}
+
+body .mod-footer.mod-footer--quiz .mod-footer-msg.is-ok {
+    border-color: #9fd8b5 !important;
+    border-left: 4px solid #2f9a56 !important;
+    background: #eefaf2 !important;
+    color: #1c2a44 !important;
+}
+
+body .mod-footer.mod-footer--quiz .mod-footer-msg.is-ok strong {
+    color: #1f7a42 !important;
+}
+
+body .mod-footer.mod-footer--quiz .mod-footer-msg.is-bad {
+    border-color: #efb5b0 !important;
+    border-left: 4px solid #c0392b !important;
+    background: #fdeceb !important;
+    color: #1c2a44 !important;
+}
+
+body .mod-footer.mod-footer--quiz .mod-footer-msg.is-bad strong {
+    color: #b91c1c !important;
 }
 
 /* =====================================================================
@@ -8923,20 +7724,22 @@ body.module-page #scene-10 .control-topic.seen::after {
     display: none !important;
 }
 
-/* Halaman 6 Modul 2 (#scene-11): Proporsi Kartu Detail & Langkah */
+/* Halaman 6 Modul 2 (#scene-11): Proporsi Kartu Detail & Langkah (Tanpa Scroll & Tanpa Jidat Lebar) */
 body.module-page #scene-11 .m2-report-grid {
+    flex: 1 1 0;
+    min-height: 0;
     grid-template-columns: minmax(0, 1.6fr) minmax(260px, 0.85fr);
     gap: clamp(16px, 2vw, 24px);
-    max-height: clamp(350px, 58vh, 460px);
-    margin: auto 0;
+    max-height: none;
+    margin: 4px 0 6px;
     align-items: stretch;
 }
 
 body.module-page #scene-11 .m2-report-detail {
-    justify-content: flex-start;
-    gap: 14px;
-    padding: clamp(20px, 2.5vh, 28px);
-    overflow-y: auto;
+    justify-content: center;
+    gap: clamp(10px, 1.6vh, 16px);
+    padding: clamp(16px, 2.4vh, 28px) clamp(18px, 2.4vw, 30px);
+    overflow: hidden;
 }
 
 body.module-page #scene-11 .m2-report-detail-head {
@@ -8948,15 +7751,15 @@ body.module-page #scene-11 .m2-report-detail-head {
 
 body.module-page #scene-11 .m2-report-badge {
     display: grid;
-    width: 44px;
-    height: 44px;
-    flex: 0 0 44px;
+    width: clamp(38px, 5.2vh, 46px);
+    height: clamp(38px, 5.2vh, 46px);
+    flex: 0 0 clamp(38px, 5.2vh, 46px);
     place-items: center;
     border-radius: 13px;
     background: var(--orange);
     color: #fff;
     font-family: "Fredoka", "Nunito", sans-serif;
-    font-size: 22px;
+    font-size: clamp(19px, 2.6vh, 23px);
     font-weight: 700;
 }
 
@@ -8977,46 +7780,46 @@ body.module-page #scene-11 .m2-report-detail-head h2 {
     margin: 0;
     color: var(--navy);
     font-family: "Fredoka", "Nunito", sans-serif;
-    font-size: clamp(19px, 1.6vw, 23px);
+    font-size: clamp(18px, min(1.7vw, 2.8vh), 25px);
     line-height: 1.2;
 }
 
 body.module-page #scene-11 .m2-report-detail > p {
-    font-size: clamp(15px, 1.1vw, 16.5px);
-    line-height: 1.52;
+    font-size: clamp(14px, min(1.1vw, 2.05vh), 16.5px);
+    line-height: 1.5;
     color: var(--ink);
 }
 
 body.module-page #scene-11 .m2-report-checklist {
-    padding: 14px 18px;
+    padding: clamp(10px, 1.6vh, 16px) clamp(14px, 1.8vw, 20px);
     border-left: 4px solid var(--blue);
     border-radius: 14px;
     background: #f4f7fb;
 }
 
 body.module-page #scene-11 .m2-report-checklist > strong {
-    margin-bottom: 8px;
+    margin-bottom: clamp(5px, 0.8vh, 8px);
     color: var(--navy);
-    font-size: 15px;
+    font-size: clamp(13.5px, min(1.05vw, 2vh), 15.5px);
 }
 
 body.module-page #scene-11 .m2-report-checklist ul {
-    font-size: clamp(14px, 1vw, 15px);
-    line-height: 1.48;
+    font-size: clamp(13.5px, min(1vw, 1.9vh), 15.5px);
+    line-height: 1.45;
     color: var(--ink);
 }
 
 body.module-page #scene-11 .m2-report-checklist li + li {
-    margin-top: 5px;
+    margin-top: clamp(3px, 0.6vh, 6px);
 }
 
 body.module-page #scene-11 .m2-report-example {
-    margin-top: 12px;
-    padding-top: 10px;
+    margin-top: clamp(8px, 1.3vh, 14px);
+    padding-top: clamp(7px, 1.1vh, 11px);
     border-top: 1px solid #d5deea;
     color: var(--ink);
-    font-size: clamp(13.5px, 0.95vw, 14.5px);
-    line-height: 1.45;
+    font-size: clamp(13px, min(0.96vw, 1.85vh), 14.5px);
+    line-height: 1.44;
 }
 
 body.module-page #scene-11 .m2-report-example strong {
@@ -9131,45 +7934,42 @@ body.module-page #scene-11 .m2-report-step-number {
         gap: 4px !important;
     }
 
-    body.module-page #scene-11 .m2-report-grid {
-        max-height: calc(100svh - 235px);
-    }
-
     body.module-page #scene-11 .m2-report-detail {
-        gap: 10px;
-        padding: 14px 18px;
+        gap: 8px;
+        padding: 12px 16px;
     }
 
     body.module-page #scene-11 .m2-report-badge {
-        width: 38px;
-        height: 38px;
-        flex-basis: 38px;
-        font-size: 18px;
+        width: 36px;
+        height: 36px;
+        flex-basis: 36px;
+        font-size: 17px;
     }
 
     body.module-page #scene-11 .m2-report-detail > p {
-        font-size: 14px;
-        line-height: 1.42;
+        font-size: 13.5px;
+        line-height: 1.38;
     }
 
     body.module-page #scene-11 .m2-report-checklist {
-        padding: 10px 14px;
+        padding: 9px 13px;
     }
 
     body.module-page #scene-11 .m2-report-checklist > strong {
-        font-size: 13.5px;
+        font-size: 13px;
         margin-bottom: 4px;
     }
 
     body.module-page #scene-11 .m2-report-checklist ul {
-        font-size: 13px;
-        line-height: 1.38;
+        font-size: 12.5px;
+        line-height: 1.34;
     }
 
     body.module-page #scene-11 .m2-report-example {
-        margin-top: 8px;
-        padding-top: 7px;
-        font-size: 12.5px;
+        margin-top: 7px;
+        padding-top: 6px;
+        font-size: 12px;
+        line-height: 1.32;
     }
 
     body.module-page #scene-11 .m2-report-steps {
@@ -9191,19 +7991,19 @@ body.module-page #scene-11 .m2-report-step-number {
 
 /* Responsif Tablet & Mobile untuk Komponen .mod-* & Modul 2 (<= 900px) */
 @media (max-width: 900px) {
-    body.module-page:has(.mod-scene.active) {
+    body:has(.mod-scene.active) {
         overflow-x: hidden !important;
         overflow-y: auto !important;
     }
 
-    body.module-page .mod-scene.scene.active {
+    body .mod-scene.scene.active {
         height: auto !important;
         min-height: 100svh !important;
         max-height: none !important;
         overflow: visible !important;
     }
 
-    body.module-page .mod-scene.scene.active > .mod-shell {
+    body .mod-scene.scene.active > .mod-shell {
         box-sizing: border-box !important;
         max-width: 1140px !important;
         width: 100% !important;
@@ -9218,13 +8018,13 @@ body.module-page #scene-11 .m2-report-step-number {
         gap: 14px !important;
     }
 
-    body.module-page .mod-tabs {
+    body .mod-tabs {
         padding: 4px 0 8px !important;
         overflow-x: auto !important;
         -webkit-overflow-scrolling: touch;
     }
 
-    body.module-page .mod-tab {
+    body .mod-tab {
         flex: 0 0 auto !important;
         min-width: max-content !important;
         height: 36px !important;
@@ -9369,6 +8169,16 @@ body.module-page #scene-11 .m2-report-step-number {
 }
 
 @media (max-width: 760px) {
+    body .mod-footer.mod-footer--quiz {
+        flex-direction: column !important;
+        align-items: stretch !important;
+        gap: 8px !important;
+    }
+
+    body .mod-footer.mod-footer--quiz .mod-btn-next {
+        width: 100% !important;
+    }
+
     /* Khusus scene dengan carousel kartu sentuh 1 layar penuh di mobile */
     body.module-page .mod-scene--carousel-mobile.scene.active {
         height: 100svh !important;
@@ -9413,18 +8223,18 @@ body.module-page #scene-11 .m2-report-step-number {
 }
 
 @media (max-width: 700px) {
-    body.module-page .mod-scene:not(.mod-scene--carousel-mobile).scene.active > .mod-shell {
+    body .mod-scene:not(.mod-scene--carousel-mobile).scene.active > .mod-shell {
         min-height: calc(100svh - 48px) !important;
         padding: 12px 14px 24px !important;
         gap: 12px !important;
     }
 
-    body.module-page .mod-scene--carousel-mobile.scene.active > .mod-shell {
+    body .mod-scene--carousel-mobile.scene.active > .mod-shell {
         height: calc(100svh - 48px) !important;
         max-height: calc(100svh - 48px) !important;
     }
 
-    body.module-page .mod-header {
+    body .mod-header {
         flex-direction: column !important;
         align-items: flex-start !important;
         gap: 8px !important;
@@ -9476,14 +8286,86 @@ body.module-page #scene-04 .m1-law-layout,
 body.module-page #scene-04b .m1-law-layout {
     flex: 1 1 0;
     min-height: 0;
-    max-height: clamp(360px, 60vh, 490px);
-    margin: auto 0;
+    max-height: none;
+    margin: 4px 0 6px;
+    grid-template-columns: minmax(0, 1.55fr) minmax(260px, 0.85fr);
 }
 
 body.module-page #scene-04 .m1-law-detail,
 body.module-page #scene-04b .m1-law-detail {
-    overflow-y: auto;
-    justify-content: flex-start;
+    overflow: hidden;
+    justify-content: center;
+    gap: clamp(10px, 1.8vh, 18px);
+    padding: clamp(16px, 2.6vh, 30px) clamp(18px, 2.4vw, 32px);
+}
+
+body.module-page #scene-04 .m1-law-detail h2,
+body.module-page #scene-04b .m1-law-detail h2 {
+    font-size: clamp(18px, min(1.8vw, 2.9vh), 26px);
+}
+
+body.module-page #scene-04 .m1-law-overview,
+body.module-page #scene-04b .m1-law-overview {
+    font-size: clamp(14px, min(1.1vw, 2.1vh), 16.5px);
+    line-height: 1.52;
+}
+
+body.module-page #scene-04 .m1-law-key-points,
+body.module-page #scene-04b .m1-law-key-points {
+    padding: clamp(10px, 1.6vh, 16px) clamp(14px, 1.8vw, 20px);
+}
+
+body.module-page #scene-04 .m1-law-key-points strong,
+body.module-page #scene-04b .m1-law-key-points strong {
+    font-size: clamp(13.5px, min(1.05vw, 2vh), 15.5px);
+    margin-bottom: clamp(5px, 0.8vh, 8px);
+}
+
+body.module-page #scene-04 .m1-law-key-points ul,
+body.module-page #scene-04b .m1-law-key-points ul {
+    gap: clamp(4px, 0.8vh, 8px);
+    font-size: clamp(13.5px, min(1.02vw, 1.95vh), 15.5px);
+    line-height: 1.46;
+}
+
+body.module-page #scene-04 .m1-law-step,
+body.module-page #scene-04b .m1-law-step {
+    font-size: clamp(13.5px, min(1.05vw, 2vh), 15.5px);
+    padding: clamp(8px, 1.2vh, 14px) 16px;
+}
+
+@media (min-width: 901px) and (max-height: 700px) {
+    body.module-page #scene-04 .m1-law-detail,
+    body.module-page #scene-04b .m1-law-detail {
+        gap: 8px;
+        padding: 12px 18px;
+    }
+
+    body.module-page #scene-04 .m1-law-number,
+    body.module-page #scene-04b .m1-law-number {
+        width: 40px;
+        height: 40px;
+        flex-basis: 40px;
+        font-size: 20px;
+    }
+
+    body.module-page #scene-04 .m1-law-overview,
+    body.module-page #scene-04b .m1-law-overview {
+        font-size: 13.5px;
+        line-height: 1.42;
+    }
+
+    body.module-page #scene-04 .m1-law-key-points,
+    body.module-page #scene-04b .m1-law-key-points {
+        padding: 9px 14px;
+    }
+
+    body.module-page #scene-04 .m1-law-key-points ul,
+    body.module-page #scene-04b .m1-law-key-points ul {
+        gap: 4px;
+        font-size: 13px;
+        line-height: 1.38;
+    }
 }
 
 @media (max-width: 900px) {
@@ -9496,5 +8378,1263 @@ body.module-page #scene-04b .m1-law-detail {
     body.module-page #scene-04b .m1-law-layout {
         max-height: none;
         margin: 0;
+    }
+}
+
+/* =====================================================================
+   PENYESUAIAN KONTEN SPESIFIK MODUL 3 (#scene-12 & #scene-13 DI ATAS .mod-*)
+   ===================================================================== */
+
+/* 1. Halaman 1 Modul 3 (#scene-12: Jenis-Jenis APD Wajib) */
+body.module-page #scene-12 .m3a-detail-card {
+    flex: 0.72 1 0;
+    min-height: clamp(120px, 19vh, 180px);
+    max-height: 220px;
+    display: flex;
+    align-items: center;
+    gap: clamp(14px, 1.8vw, 22px);
+    padding: clamp(14px, 2.2vh, 24px) clamp(18px, 2.4vw, 28px);
+    overflow: hidden;
+}
+
+body.module-page #scene-12 .m3a-detail-icon {
+    width: clamp(60px, 8.5vh, 78px);
+    height: clamp(60px, 8.5vh, 78px);
+    flex: 0 0 clamp(60px, 8.5vh, 78px);
+    display: grid;
+    place-items: center;
+    border-radius: 16px;
+    border: 2px solid #dbe4f0;
+    background: #eef3fb;
+}
+
+body.module-page #scene-12 .m3a-detail-icon svg {
+    width: 66%;
+    height: 66%;
+}
+
+body.module-page #scene-12 .m3a-detail-body {
+    min-width: 0;
+    flex: 1 1 auto;
+}
+
+body.module-page #scene-12 .m2i-stage-tag {
+    display: inline-block;
+    margin-bottom: 4px;
+    padding: 3px 10px;
+    border-radius: 999px;
+    background: #fff4e8;
+    color: #c5650c;
+    font-size: 11.5px;
+    font-weight: 900;
+    letter-spacing: 0.04em;
+    text-transform: uppercase;
+}
+
+body.module-page #scene-12 .m3a-detail-body h2 {
+    margin: 0 0 5px;
+    color: #203d70;
+    font-family: "Fredoka", "Nunito", sans-serif;
+    font-size: clamp(18px, min(1.7vw, 2.75vh), 24px);
+    line-height: 1.22;
+}
+
+body.module-page #scene-12 .m3a-detail-body p {
+    margin: 0;
+    color: #1c2a44;
+    font-size: clamp(14px, min(1.08vw, 2.05vh), 16.5px);
+    line-height: 1.48;
+}
+
+body.module-page #scene-12 .m3a-detail-tip {
+    margin-top: clamp(6px, 1vh, 10px);
+    padding: clamp(6px, 0.9vh, 9px) 13px;
+    border-left: 4px solid #3262ad;
+    border-radius: 10px;
+    background: #f4f7fb;
+    color: #1c2a44;
+    font-size: clamp(13px, min(1vw, 1.9vh), 15px);
+    line-height: 1.42;
+}
+
+body.module-page #scene-12 .m3a-detail-tip[hidden] {
+    display: none !important;
+}
+
+body.module-page #scene-12 .m3a-list-section {
+    flex: 1.28 1 0;
+    min-height: 0;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    gap: clamp(8px, 1.2vh, 12px);
+}
+
+body.module-page #scene-12 .m2i-section-head {
+    flex: 0 0 auto;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+}
+
+body.module-page #scene-12 .m2i-section-head h2 {
+    margin: 0;
+    color: #203d70;
+    font-family: "Fredoka", "Nunito", sans-serif;
+    font-size: clamp(16px, min(1.35vw, 2.3vh), 19px);
+}
+
+body.module-page #scene-12 .m2i-signifier {
+    padding: 4px 12px;
+    border-radius: 999px;
+    border: 1.5px solid #cbd6e1;
+    background: #fff;
+    color: #3262ad;
+    font-size: 12.5px;
+    font-weight: 800;
+}
+
+body.module-page #scene-12 .apd-list.m3a-grid {
+    flex: 1 1 0;
+    min-height: 0;
+    max-height: 310px;
+    display: grid !important;
+    grid-template-columns: repeat(5, minmax(0, 1fr)) !important;
+    gap: 14px !important;
+    margin: 0 !important;
+    align-items: stretch;
+}
+
+body.module-page #scene-12 .m3a-card {
+    display: flex;
+    flex-direction: column;
+    align-items: stretch;
+    justify-content: space-between;
+    gap: clamp(6px, 1vh, 10px);
+    min-height: 0;
+    padding: clamp(10px, 1.6vh, 16px) 12px !important;
+    border: 2px solid #cbd6e1 !important;
+    border-bottom-width: 4px !important;
+    border-radius: 16px !important;
+    background: #fff !important;
+    text-align: center;
+    cursor: pointer;
+    transition: transform 0.14s ease, border-color 0.16s ease, background-color 0.16s ease;
+}
+
+body.module-page #scene-12 .m3a-card:hover {
+    border-color: #f58b22 !important;
+    transform: translateY(-2px);
+}
+
+body.module-page #scene-12 .m3a-card.active {
+    border-color: #f58b22 !important;
+    background: #fff8f0 !important;
+}
+
+body.module-page #scene-12 .m3a-card.seen:not(.active) {
+    border-color: #2f9a56 !important;
+    background: #f6fcf8 !important;
+}
+
+body.module-page #scene-12 .apd-list button.seen::after {
+    display: none !important;
+}
+
+body.module-page #scene-12 .m3a-card-top {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 6px;
+}
+
+body.module-page #scene-12 .m3a-card-num {
+    width: 24px;
+    height: 24px;
+    border-radius: 50%;
+    background: #eef3fb;
+    color: #203d70;
+    font-size: 12px;
+    font-weight: 900;
+    display: grid;
+    place-items: center;
+}
+
+body.module-page #scene-12 .m3a-card.active .m3a-card-num {
+    background: #f58b22;
+    color: #fff;
+}
+
+body.module-page #scene-12 .m3a-card.seen:not(.active) .m3a-card-num {
+    background: #2f9a56;
+    color: #fff;
+}
+
+body.module-page #scene-12 .m3a-card-status {
+    padding: 2px 8px;
+    border-radius: 999px;
+    background: #f1f5f9;
+    color: #5b6b82;
+    font-size: 11px;
+    font-weight: 800;
+}
+
+body.module-page #scene-12 .m3a-card.seen .m3a-card-status {
+    background: #e7f6ec;
+    color: #217340;
+}
+
+body.module-page #scene-12 .m3a-card-svg {
+    flex: 1 1 0;
+    min-height: 0;
+    display: grid;
+    place-items: center;
+    padding: 2px 0;
+}
+
+body.module-page #scene-12 .m3a-card-svg svg {
+    width: auto;
+    height: clamp(44px, 8.5vh, 78px);
+    max-width: 100%;
+}
+
+body.module-page #scene-12 .m3a-card-name {
+    color: #203d70;
+    font-family: "Fredoka", "Nunito", sans-serif;
+    font-size: clamp(14.5px, min(1.2vw, 2.15vh), 17px);
+    font-weight: 600;
+    line-height: 1.2;
+}
+
+body.module-page #scene-12 .m3a-card-cta {
+    padding-top: 6px;
+    border-top: 1px solid #e6ecf3;
+    color: #3262ad;
+    font-size: 12.5px;
+    font-weight: 800;
+}
+
+/* 2. Halaman 2 Modul 3 (#scene-13: Latihan Pilih APD) */
+body.module-page #scene-13 .practice-app {
+    background: transparent !important;
+}
+
+body.module-page #scene-13 .practice-brief {
+    flex: 0 0 auto;
+    display: flex;
+    align-items: center;
+    gap: clamp(14px, 1.8vw, 22px);
+    padding: clamp(10px, 1.5vh, 16px) clamp(16px, 2vw, 24px);
+}
+
+body.module-page #scene-13 .practice-brief svg {
+    flex: 0 0 auto;
+    width: clamp(135px, min(17vw, 23vh), 205px);
+    height: auto;
+}
+
+body.module-page #scene-13 .practice-tag {
+    font-family: "Nunito", "Segoe UI", sans-serif;
+    font-size: 12px;
+    font-weight: 900;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: #3262ad;
+}
+
+body.module-page #scene-13 .practice-brief h1 {
+    margin: 3px 0 0;
+    font-family: "Fredoka", "Nunito", sans-serif;
+    font-weight: 600;
+    font-size: clamp(16px, min(1.5vw, 2.5vh), 21px);
+    line-height: 1.28;
+    color: #203d70;
+}
+
+body.module-page #scene-13 .practice-brief h1 b {
+    color: #d9730f;
+    font-weight: 700;
+}
+
+body.module-page #scene-13 .practice-play {
+    flex: 1 1 0;
+    min-height: 0;
+    max-height: 620px;
+    width: 100%;
+    margin: auto 0;
+    display: grid;
+    grid-template-columns: clamp(210px, 21vw, 258px) minmax(0, 1fr);
+    gap: 16px;
+}
+
+body.module-page #scene-13 .practice-avatar {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    min-height: 0;
+    padding: clamp(10px, 1.5vh, 16px) 14px;
+    background: #fff;
+    border: 2px solid #cbd6e1;
+    border-bottom-width: 4px;
+    border-radius: 18px;
+}
+
+body.module-page #scene-13 .practice-avatar .practice-tag {
+    align-self: flex-start;
+}
+
+body.module-page #scene-13 #eggSvg {
+    flex: 1 1 0;
+    min-height: 0;
+    width: 100%;
+    max-height: 265px;
+}
+
+body.module-page #scene-13 .practice-parts {
+    width: 100%;
+    display: grid;
+    gap: 5px;
+    margin-top: 6px;
+}
+
+body.module-page #scene-13 .practice-part {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 8px;
+    padding: 5px 10px;
+    border-radius: 10px;
+    background: #eef3fb;
+    font-size: clamp(12px, 0.95vw, 13.5px);
+    font-weight: 700;
+}
+
+body.module-page #scene-13 .practice-part span:first-child {
+    color: #5b6b82;
+}
+
+body.module-page #scene-13 .practice-part span:last-child {
+    color: #203d70;
+    text-align: right;
+}
+
+body.module-page #scene-13 .practice-part.empty span:last-child {
+    color: #8f9eb3;
+    font-weight: 600;
+}
+
+body.module-page #scene-13 .practice-grid {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    grid-template-rows: repeat(2, minmax(0, 1fr));
+    gap: clamp(10px, 1.4vh, 14px);
+    min-height: 0;
+}
+
+body.module-page #scene-13 .practice-card {
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: clamp(4px, 0.8vh, 8px);
+    min-height: 0;
+    padding: clamp(8px, 1.4vh, 14px) 10px;
+    background: #fff;
+    border: 2px solid #cbd6e1;
+    border-bottom-width: 4px;
+    border-radius: 16px;
+    text-align: center;
+    cursor: pointer;
+    overflow: hidden;
+    transition: transform 0.12s ease, border-color 0.14s ease, background-color 0.14s ease;
+}
+
+body.module-page #scene-13 .practice-card:hover:not([disabled]) {
+    border-color: #f58b22;
+    transform: translateY(-2px);
+}
+
+body.module-page #scene-13 .practice-card:active:not([disabled]) {
+    transform: translateY(1px);
+    border-bottom-width: 2px;
+}
+
+body.module-page #scene-13 .practice-card:focus-visible {
+    outline: 3px solid #3262ad;
+    outline-offset: 2px;
+}
+
+body.module-page #scene-13 .practice-card svg {
+    width: auto;
+    height: clamp(40px, 8.2vh, 78px);
+    max-width: 80%;
+    flex-shrink: 0;
+}
+
+body.module-page #scene-13 .practice-card .practice-nm {
+    font-family: "Fredoka", "Nunito", sans-serif;
+    font-weight: 600;
+    font-size: clamp(14px, min(1.25vw, 2.2vh), 17.5px);
+    color: #203d70;
+    line-height: 1.18;
+}
+
+body.module-page #scene-13 .practice-card .practice-why {
+    font-size: clamp(12px, min(0.95vw, 1.8vh), 13.5px);
+    line-height: 1.32;
+    color: #4f5f76;
+    font-weight: 600;
+    min-height: 2.6em;
+    visibility: hidden;
+}
+
+body.module-page #scene-13 .practice-card.show .practice-why {
+    visibility: visible;
+}
+
+body.module-page #scene-13 .practice-card .practice-check {
+    position: absolute;
+    top: 8px;
+    right: 8px;
+    width: 26px;
+    height: 26px;
+    border-radius: 50%;
+    background: #3262ad;
+    color: #fff;
+    display: grid;
+    place-items: center;
+    font-size: 14px;
+    font-weight: 900;
+    transform: scale(0);
+    transition: transform 0.18s cubic-bezier(0.3, 1.6, 0.5, 1);
+}
+
+body.module-page #scene-13 .practice-card[aria-pressed="true"] {
+    border-color: #3262ad;
+    background: #eef3fb;
+}
+
+body.module-page #scene-13 .practice-card[aria-pressed="true"] .practice-check {
+    transform: scale(1);
+}
+
+body.module-page #scene-13 .practice-card.ok {
+    border-color: #2f9a56;
+    background: #e7f6ec;
+}
+
+body.module-page #scene-13 .practice-card.ok .practice-check {
+    background: #2f9a56;
+    transform: scale(1);
+}
+
+@keyframes m3-card-shake {
+    20% { transform: translateX(-6px); }
+    40% { transform: translateX(6px); }
+    60% { transform: translateX(-4px); }
+    80% { transform: translateX(3px); }
+}
+
+body.module-page #scene-13 .practice-card.bad {
+    border-color: #c0392b;
+    background: #fdeceb;
+    animation: m3-card-shake 0.4s;
+}
+
+body.module-page #scene-13 .practice-card.bad .practice-check {
+    background: #c0392b;
+    transform: scale(1);
+    font-size: 0;
+}
+
+body.module-page #scene-13 .practice-card.bad .practice-check::after {
+    content: "✕";
+    font-size: 13px;
+}
+
+body.module-page #scene-13 .practice-card[disabled] {
+    cursor: default;
+}
+
+/* Animasi Avatar Si Telur (#eggSvg) */
+body.module-page #scene-13 .lyr {
+    opacity: 0;
+    transform: scale(0.7);
+    transform-box: fill-box;
+    transform-origin: center;
+    transition: opacity 0.2s ease, transform 0.25s cubic-bezier(0.3, 1.6, 0.5, 1);
+}
+
+body.module-page #scene-13 .lyr.on {
+    opacity: 1;
+    transform: none;
+}
+
+@keyframes m3-egg-bob {
+    50% { transform: translateY(-4px); }
+}
+
+@keyframes m3-egg-hop {
+    40% { transform: translateY(-16px); }
+}
+
+body.module-page #scene-13 #egg {
+    animation: m3-egg-bob 2.6s ease-in-out infinite;
+    transform-box: fill-box;
+}
+
+body.module-page #scene-13 .practice-happy #egg {
+    animation: m3-egg-hop 0.6s 3;
+}
+
+body.module-page #scene-13 .eh {
+    display: none;
+}
+
+body.module-page #scene-13 .practice-happy .eh {
+    display: block;
+}
+
+body.module-page #scene-13 .practice-happy .en {
+    display: none;
+}
+
+/* Adaptasi Jendela Laptop Pendek / Non-Fullscreen untuk Modul 3 */
+@media (min-width: 901px) and (max-height: 730px) {
+    body.module-page #scene-12 .m3a-detail-card {
+        flex: 0 0 auto;
+        min-height: 108px;
+        padding: 11px 18px;
+        gap: 14px;
+    }
+
+    body.module-page #scene-12 .m3a-detail-icon {
+        width: 56px;
+        height: 56px;
+        flex-basis: 56px;
+    }
+
+    body.module-page #scene-12 .m3a-detail-body h2 {
+        font-size: 18px;
+        margin-bottom: 3px;
+    }
+
+    body.module-page #scene-12 .m3a-detail-body p {
+        font-size: 13.5px;
+        line-height: 1.4;
+    }
+
+    body.module-page #scene-12 .m3a-detail-tip {
+        margin-top: 5px;
+        padding: 5px 10px;
+        font-size: 12.5px;
+        line-height: 1.35;
+    }
+
+    body.module-page #scene-12 .m3a-card {
+        padding: 9px 10px !important;
+        gap: 5px;
+    }
+
+    body.module-page #scene-12 .m3a-card-svg svg {
+        height: clamp(36px, 6.8vh, 52px);
+    }
+
+    body.module-page #scene-13 .practice-brief {
+        padding: 8px 16px;
+        gap: 14px;
+    }
+
+    body.module-page #scene-13 .practice-brief svg {
+        width: 140px;
+    }
+
+    body.module-page #scene-13 .practice-brief h1 {
+        font-size: 15.5px;
+    }
+
+    body.module-page #scene-13 .practice-parts {
+        display: none;
+    }
+
+    body.module-page #scene-13 .practice-card {
+        padding: 7px 8px;
+        gap: 4px;
+    }
+
+    body.module-page #scene-13 .practice-card svg {
+        height: clamp(34px, 6.6vh, 52px);
+    }
+
+    body.module-page #scene-13 .practice-card .practice-why {
+        font-size: 11.5px;
+        min-height: 2.4em;
+    }
+}
+
+/* Responsif Tablet & Mobile untuk Modul 3 (<= 900px) */
+@media (max-width: 900px) {
+    body.module-page #scene-12 .m3a-detail-card {
+        flex: 0 0 auto;
+        min-height: 0;
+        max-height: none;
+        overflow: visible;
+    }
+
+    body.module-page #scene-12 .m3a-list-section {
+        flex: 0 0 auto;
+    }
+
+    body.module-page #scene-12 .apd-list.m3a-grid {
+        flex: 0 0 auto;
+        max-height: none;
+        grid-template-columns: repeat(3, minmax(0, 1fr)) !important;
+    }
+
+    body.module-page #scene-13 .practice-play {
+        flex: 0 0 auto;
+        max-height: none;
+        margin: 0;
+        grid-template-columns: 200px minmax(0, 1fr);
+    }
+
+    body.module-page #scene-13 .practice-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        grid-template-rows: auto;
+    }
+}
+
+@media (max-width: 760px) {
+    body.module-page #scene-13 .practice-dock.mod-footer {
+        flex: 0 0 auto !important;
+        height: auto !important;
+        min-height: 0 !important;
+        display: grid !important;
+        grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
+        gap: 8px !important;
+        padding: 10px !important;
+        border: 2px solid #cbd6e1 !important;
+        border-bottom-width: 4px !important;
+        border-radius: 16px !important;
+        background: #fff !important;
+    }
+
+    body.module-page #scene-13 .practice-dock.mod-footer .practice-count {
+        grid-column: 1;
+        grid-row: 1;
+        align-self: center;
+        font-size: 14px;
+        font-weight: 800;
+        color: #203d70;
+    }
+
+    body.module-page #scene-13 .practice-dock.mod-footer .practice-count b {
+        color: #c5650c;
+    }
+
+    body.module-page #scene-13 .practice-dock.mod-footer .mod-btn-action {
+        grid-column: 2;
+        grid-row: 1;
+        width: 100% !important;
+        min-width: 0 !important;
+        height: 40px !important;
+        min-height: 40px !important;
+        padding: 0 12px !important;
+        font-size: 13px !important;
+    }
+
+    body.module-page #scene-13 .practice-dock.mod-footer .practice-msg {
+        grid-column: 1 / -1;
+        grid-row: 2;
+        padding: 6px 10px;
+        border-radius: 10px;
+        background: #f4f7fb;
+        color: #4a5b73;
+        font-size: 12.5px;
+        font-weight: 800;
+        line-height: 1.35;
+    }
+
+    body.module-page #scene-13 .practice-dock.mod-footer .practice-msg.ok {
+        background: #eefaf2;
+        color: #217340;
+    }
+
+    body.module-page #scene-13 .practice-dock.mod-footer .practice-msg.bad {
+        background: #fef2f1;
+        color: #c0392b;
+    }
+
+    body.module-page #scene-13 .practice-dock.mod-footer .mod-btn-back,
+    body.module-page #scene-13 .practice-dock.mod-footer .mod-btn-next {
+        grid-row: 3;
+        width: 100% !important;
+        min-width: 0 !important;
+        height: 40px !important;
+        min-height: 40px !important;
+        padding: 0 12px !important;
+        font-size: 13.5px !important;
+    }
+}
+
+@media (max-width: 700px) {
+    body.module-page #scene-12 .m3a-detail-card {
+        align-items: flex-start;
+        padding: 14px;
+        gap: 12px;
+    }
+
+    body.module-page #scene-12 .m3a-detail-icon {
+        width: 52px;
+        height: 52px;
+        flex-basis: 52px;
+    }
+
+    body.module-page #scene-12 .m2i-section-head {
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 6px;
+    }
+
+    body.module-page #scene-12 .apd-list.m3a-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
+        gap: 10px !important;
+    }
+
+    body.module-page #scene-13 .practice-brief {
+        padding: 12px 14px;
+    }
+
+    body.module-page #scene-13 .practice-brief svg {
+        display: none;
+    }
+
+    body.module-page #scene-13 .practice-play {
+        grid-template-columns: 1fr;
+        gap: 12px;
+    }
+
+    body.module-page #scene-13 .practice-avatar {
+        flex-direction: row;
+        justify-content: center;
+        gap: 14px;
+        padding: 10px 14px;
+    }
+
+    body.module-page #scene-13 #eggSvg {
+        flex: 0 0 92px;
+        width: 92px;
+        height: 98px;
+    }
+
+    body.module-page #scene-13 .practice-avatar .practice-tag {
+        display: none;
+    }
+
+    body.module-page #scene-13 .practice-parts {
+        margin-top: 0;
+        gap: 4px;
+    }
+
+    body.module-page #scene-13 .practice-part {
+        padding: 3px 8px;
+        font-size: 11.5px;
+    }
+}
+
+/* =====================================================================
+   PENYESUAIAN KONTEN SPESIFIK MODUL 4 (#scene-14, #scene-15, #scene-16)
+   ===================================================================== */
+
+/* 1. Halaman 1 Modul 4 (#scene-14: 5 Langkah Prosedur Kerja Aman + Video 16:9) */
+body.module-page #scene-14 .m4p-grid {
+    flex: 1 1 0;
+    min-height: 0;
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    grid-template-rows: auto minmax(0, 1fr);
+    gap: clamp(10px, 1.4vh, 16px);
+    margin: 4px 0 6px;
+    align-items: stretch;
+}
+
+body.module-page #scene-14 .m4p-steps {
+    display: grid;
+    grid-template-columns: repeat(5, minmax(0, 1fr));
+    gap: 8px;
+    min-width: 0;
+}
+
+body.module-page #scene-14 .m4p-steps button {
+    position: relative;
+    display: grid;
+    grid-template-columns: 30px minmax(0, 1fr);
+    align-items: center;
+    gap: 9px;
+    min-width: 0;
+    min-height: 52px;
+    padding: 8px 10px;
+    border: 2px solid #cbd6e1;
+    border-bottom-width: 4px;
+    border-radius: 14px;
+    background: #fff;
+    color: #203d70;
+    font-size: clamp(12.5px, 0.98vw, 13.5px);
+    font-weight: 800;
+    text-align: left;
+    cursor: pointer;
+    transition: border-color 0.16s ease, background-color 0.16s ease, transform 0.12s ease;
+}
+
+body.module-page #scene-14 .m4p-steps button:hover {
+    border-color: #f58b22;
+    transform: translateY(-1px);
+}
+
+body.module-page #scene-14 .m4p-steps button.active {
+    border-color: #203d70;
+    background: #203d70;
+    color: #fff;
+}
+
+body.module-page #scene-14 .m4p-steps button.seen:not(.active) {
+    border-color: #2f9a56;
+    background: #f6fcf8;
+}
+
+body.module-page #scene-14 .m4p-steps button.seen:not(.active)::after {
+    position: absolute;
+    top: 3px;
+    right: 7px;
+    color: #2f9a56;
+    content: "✓";
+    font-size: 12px;
+}
+
+body.module-page #scene-14 .m4p-step-index {
+    display: grid;
+    width: 30px;
+    height: 30px;
+    place-items: center;
+    border-radius: 10px;
+    background: #eef3fb;
+    color: #3262ad;
+    font-family: "Fredoka", "Nunito", sans-serif;
+    font-size: 16px;
+    font-weight: 700;
+}
+
+body.module-page #scene-14 .m4p-steps button.active .m4p-step-index {
+    background: #f58b22;
+    color: #fff;
+}
+
+body.module-page #scene-14 .m4p-steps button.seen:not(.active) .m4p-step-index {
+    background: #2f9a56;
+    color: #fff;
+}
+
+body.module-page #scene-14 .m4p-step-label {
+    line-height: 1.22;
+}
+
+body.module-page #scene-14 .m4p-step-mobile-label {
+    display: none;
+}
+
+body.module-page #scene-14 .m4p-main-grid {
+    display: grid;
+    grid-template-columns: minmax(0, 1.05fr) minmax(0, 0.95fr);
+    grid-template-rows: minmax(0, 1fr);
+    gap: clamp(14px, 1.8vw, 22px);
+    min-width: 0;
+    min-height: 0;
+    align-items: stretch;
+}
+
+body.module-page #scene-14 .m4p-view {
+    display: flex;
+    flex-direction: column;
+    justify-content: safe center;
+    gap: clamp(8px, 1.3vh, 13px);
+    min-width: 0;
+    min-height: 0;
+    padding: clamp(14px, 2vh, 24px) clamp(16px, 2vw, 26px);
+    color: #1c2a44;
+    overflow: hidden;
+}
+
+body.module-page #scene-14 .m4-sta-open {
+    min-height: 36px;
+    padding: 6px 14px;
+    font-size: 13.5px;
+    flex-shrink: 0;
+}
+
+body.module-page #scene-14 .m4p-view-head {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+}
+
+body.module-page #scene-14 .m4p-step-badge {
+    width: clamp(38px, 5.2vh, 48px);
+    height: clamp(38px, 5.2vh, 48px);
+    flex: 0 0 clamp(38px, 5.2vh, 48px);
+    border-radius: 13px;
+    background: #f58b22;
+    color: #fff;
+    font-family: "Fredoka", "Nunito", sans-serif;
+    font-size: clamp(19px, 2.4vh, 24px);
+    font-weight: 700;
+    display: grid;
+    place-items: center;
+}
+
+body.module-page #scene-14 .m4p-view h2 {
+    margin: 0;
+    color: #203d70;
+    font-family: "Fredoka", "Nunito", sans-serif;
+    font-size: clamp(18px, min(1.75vw, 2.8vh), 25px);
+    line-height: 1.2;
+}
+
+body.module-page #scene-14 .m4p-view p {
+    margin: 0;
+    color: #1c2a44;
+    font-size: clamp(14px, min(1.08vw, 2.05vh), 16.5px);
+    line-height: 1.5;
+}
+
+body.module-page #scene-14 .m4p-checklist-box {
+    padding: clamp(10px, 1.5vh, 16px) clamp(13px, 1.6vw, 18px);
+    border-left: 4px solid #3262ad;
+    border-radius: 12px;
+    background: #f4f7fb;
+}
+
+body.module-page #scene-14 .m4p-checklist-box strong {
+    display: block;
+    margin-bottom: clamp(4px, 0.7vh, 7px);
+    color: #203d70;
+    font-size: clamp(13.5px, min(1.04vw, 1.95vh), 15.5px);
+}
+
+body.module-page #scene-14 .m4p-checklist-box ul {
+    margin: 0;
+    padding-left: 18px;
+    color: #1c2a44;
+    font-size: clamp(13.5px, min(1vw, 1.92vh), 15.5px);
+    line-height: 1.46;
+}
+
+body.module-page #scene-14 .m4p-checklist-box li + li {
+    margin-top: clamp(3px, 0.55vh, 6px);
+}
+
+/* Panel & Frame Video 16:9 Adaptif (Anti-Terpotong & Anti-Gepeng) */
+body.module-page #scene-14 .m4-video-panel {
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    gap: clamp(8px, 1.2vh, 12px);
+    min-width: 0;
+    min-height: 0;
+    padding: clamp(12px, 1.8vh, 20px) clamp(14px, 1.6vw, 20px);
+    overflow: hidden;
+}
+
+body.module-page #scene-14 .m4-video-head {
+    flex: 0 0 auto;
+    display: flex;
+    align-items: flex-start;
+    justify-content: space-between;
+    gap: 10px;
+}
+
+body.module-page #scene-14 .m4-video-head h2 {
+    margin: 2px 0 0;
+    color: #203d70;
+    font-family: "Fredoka", "Nunito", sans-serif;
+    font-size: clamp(16px, min(1.4vw, 2.3vh), 21px);
+    line-height: 1.2;
+}
+
+body.module-page #scene-14 .m4-video-badge {
+    flex: 0 0 auto;
+    padding: 4px 10px;
+    border-radius: 999px;
+    background: #eef3fb;
+    color: #3262ad;
+    font-size: 11.5px;
+    font-weight: 900;
+}
+
+body.module-page #scene-14 .m4-video-frame {
+    position: relative;
+    width: 100%;
+    max-width: calc(clamp(165px, 34vh, 320px) * 16 / 9);
+    aspect-ratio: 16 / 9;
+    margin: 0 auto;
+    flex: 0 0 auto;
+    overflow: hidden;
+    border: 2px solid #cbd6e1;
+    border-radius: 14px;
+    background: #0f1826;
+}
+
+body.module-page #scene-14 .m4-video-frame .video-player {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    object-fit: contain;
+    display: block;
+    border-radius: 0;
+    background: #0f1826;
+}
+
+body.module-page #scene-14 .m4-video-caption {
+    flex: 0 0 auto;
+    margin: 0;
+    color: #5b6b82;
+    font-size: clamp(12.5px, min(0.95vw, 1.8vh), 14px);
+    font-weight: 700;
+    line-height: 1.4;
+}
+
+/* 2. Halaman 2 Modul 4 (#scene-15: Skenario Bercabang) */
+body.module-page #scene-15 .m4s-card {
+    flex: 0 1 auto;
+    width: 100%;
+    max-width: 900px;
+    margin: auto;
+    padding: clamp(18px, 2.8vh, 30px);
+}
+
+body.module-page #scene-15 .m4s-prompt {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    padding: clamp(12px, 1.8vh, 18px) 18px;
+    border: 2px solid #f5d8b8;
+    border-radius: 14px;
+    background: #fff9f2;
+    margin-bottom: clamp(14px, 2vh, 20px);
+}
+
+body.module-page #scene-15 .m4s-prompt-icon {
+    width: 48px;
+    height: 48px;
+    flex: 0 0 48px;
+    border-radius: 14px;
+    background: #fff;
+    border: 2px solid #f58b22;
+    color: #d9730f;
+    display: grid;
+    place-items: center;
+}
+
+body.module-page #scene-15 .m4s-quote {
+    margin: 3px 0 0;
+    color: #1c2a44;
+    font-size: clamp(16px, min(1.4vw, 2.4vh), 20px);
+    font-weight: 800;
+    line-height: 1.38;
+}
+
+body.module-page #scene-15 .m4s-question {
+    margin: 0 0 12px;
+    color: #203d70;
+    font-family: "Fredoka", "Nunito", sans-serif;
+    font-size: clamp(17px, min(1.5vw, 2.5vh), 21px);
+}
+
+body.module-page #scene-15 .m4s-choices {
+    display: grid;
+    gap: 10px;
+}
+
+body.module-page #scene-15 .m4s-choice {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    width: 100%;
+    margin: 0;
+    padding: clamp(11px, 1.6vh, 15px) 16px;
+    border: 2px solid #cbd6e1;
+    border-bottom-width: 4px;
+    border-radius: 14px;
+    background: #fff;
+    color: #1c2a44;
+    font-size: clamp(14.5px, min(1.12vw, 2.1vh), 16.5px);
+    font-weight: 700;
+    text-align: left;
+    cursor: pointer;
+    transition: border-color 0.15s ease, background-color 0.15s ease, transform 0.12s ease;
+}
+
+body.module-page #scene-15 .m4s-choice:hover {
+    border-color: #f58b22;
+    background: #fff9f2;
+    transform: translateY(-1px);
+}
+
+body.module-page #scene-15 .m4s-letter {
+    width: 32px;
+    height: 32px;
+    flex: 0 0 32px;
+    border-radius: 50%;
+    background: #eef3fb;
+    color: #203d70;
+    font-weight: 900;
+    display: grid;
+    place-items: center;
+}
+
+/* 3. Halaman 3 Modul 4 (#scene-16: Hasil Skenario) */
+body.module-page #scene-16 .m4r-card {
+    flex: 0 1 auto;
+    width: 100%;
+    max-width: 760px;
+    margin: auto;
+    padding: clamp(22px, 3.2vh, 36px);
+    text-align: center;
+}
+
+body.module-page #scene-16 .m4r-card.good { border-color: #2f9a56; }
+body.module-page #scene-16 .m4r-card.mid { border-color: #f58b22; }
+body.module-page #scene-16 .m4r-card.bad { border-color: #c0392b; }
+
+body.module-page #scene-16 .m4r-card h1 {
+    margin: 0 0 10px;
+    font-family: "Fredoka", "Nunito", sans-serif;
+    font-size: clamp(24px, 2.2vw, 30px);
+    color: #203d70;
+}
+
+body.module-page #scene-16 .m4r-card p {
+    margin: 0 0 16px;
+    font-size: clamp(14.5px, 1.15vw, 16.5px);
+    line-height: 1.55;
+    color: #1c2a44;
+}
+
+body.module-page #scene-16 .m4r-card h3 {
+    display: inline-block;
+    margin: 0 0 20px;
+    padding: 6px 16px;
+    border-radius: 999px;
+    background: #eef3fb;
+    color: #203d70;
+    font-size: 14.5px;
+}
+
+/* Adaptasi Jendela Laptop Pendek / Non-Fullscreen untuk Modul 4 */
+@media (min-width: 901px) and (max-height: 700px) {
+    body.module-page #scene-14 .m4p-steps button {
+        min-height: 44px;
+        padding: 6px 8px;
+        font-size: 12px;
+    }
+
+    body.module-page #scene-14 .m4p-view {
+        gap: 6px;
+        padding: 11px 16px;
+    }
+
+    body.module-page #scene-14 .m4p-view p {
+        font-size: 13.5px;
+        line-height: 1.4;
+    }
+
+    body.module-page #scene-14 .m4p-checklist-box {
+        padding: 8px 12px;
+    }
+
+    body.module-page #scene-14 .m4p-checklist-box ul {
+        font-size: 13px;
+        line-height: 1.38;
+    }
+
+    body.module-page #scene-14 .m4-video-panel {
+        padding: 10px 14px;
+        gap: 6px;
+    }
+
+    body.module-page #scene-14 .m4-video-frame {
+        max-width: calc(clamp(145px, 31vh, 210px) * 16 / 9);
+    }
+
+    body.module-page #scene-14 .m4-video-caption {
+        font-size: 12px;
+    }
+}
+
+/* Responsif Tablet & Mobile untuk Modul 4 (<= 900px) */
+@media (max-width: 900px) {
+    body.module-page #scene-14 .m4p-grid {
+        flex: 0 0 auto;
+        grid-template-rows: auto auto;
+        margin: 0;
+    }
+
+    body.module-page #scene-14 .m4p-main-grid {
+        grid-template-columns: 1fr;
+        grid-template-rows: auto auto;
+        gap: 14px;
+    }
+
+    body.module-page #scene-14 .m4p-view {
+        overflow: visible;
+        padding: 16px;
+    }
+
+    body.module-page #scene-14 .m4-video-frame {
+        max-width: none;
+        width: 100%;
+    }
+}
+
+@media (max-width: 700px) {
+    body.module-page #scene-14 .m4p-steps {
+        gap: 6px;
+    }
+
+    body.module-page #scene-14 .m4p-steps button {
+        display: flex;
+        flex-direction: column;
+        justify-content: center;
+        align-items: center;
+        min-height: 54px;
+        gap: 4px;
+        padding: 6px 4px;
+        text-align: center;
+    }
+
+    body.module-page #scene-14 .m4p-step-label {
+        display: none;
+    }
+
+    body.module-page #scene-14 .m4p-step-mobile-label {
+        display: block;
+        font-size: 10.5px;
+        font-weight: 800;
+        line-height: 1;
+        white-space: nowrap;
+    }
+
+    body.module-page #scene-14 .m4p-step-index {
+        width: 24px;
+        height: 24px;
+        font-size: 13px;
+    }
+
+    body.module-page #scene-15 .m4s-prompt {
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 10px;
     }
 }
