@@ -1539,8 +1539,7 @@
 #scene-17 .bar { background: #dbe4f0 !important; }
 #scene-17 .bar > span { background: #2f9a56 !important; }
 
-@media (min-width: 701px) {#scene-17b.active,
-#scene-18.active {
+@media (min-width: 701px) {#scene-17b.active {
         height: 100svh !important;
         min-height: 100svh !important;
         max-height: 100svh !important;
@@ -1622,112 +1621,5 @@
         margin: auto 0 0 !important;
         padding: 0 !important;
         align-items: center !important;
-    }
-#scene-18 .page {
-        width: 100% !important;
-        max-width: 860px !important;
-        height: calc(100svh - 62px) !important;
-        max-height: calc(100svh - 62px) !important;
-        margin: 0 auto !important;
-        padding: clamp(14px, 2vh, 22px) 24px 20px !important;
-        display: flex !important;
-        flex-direction: column !important;
-        justify-content: center !important;
-        overflow: hidden !important;
-    }
-}
-#scene-18 .quiz-top-header {
-    display: flex;
-    align-items: flex-end;
-    justify-content: space-between;
-    gap: 16px;
-    margin-bottom: 12px;
-}
-#scene-18 .quiz-top-header .eyebrow {
-    margin: 0 0 2px;
-    color: #3262ad;
-    font-size: 12.5px;
-    font-weight: 900;
-}
-#scene-18 .quiz-top-header h1 {
-    margin: 0;
-    color: #203d70;
-    font-family: "Fredoka", "Nunito", sans-serif;
-    font-size: clamp(22px, 2.1vw, 28px);
-    line-height: 1.15;
-}
-#scene-18 .quiz-top-header .m2i-lead {
-    margin: 4px 0 0;
-    color: #5b6b82;
-    font-size: 14px;
-    font-weight: 700;
-}
-#scene-18 .m2i-progress-badge {
-    flex: 0 0 auto;
-    display: flex;
-    align-items: center;
-    gap: 10px;
-    padding: 7px 14px;
-    border: 2px solid #cbd6e1;
-    border-bottom-width: 4px;
-    border-radius: 14px;
-    background: #fff;
-    color: #203d70;
-    font-size: 13px;
-    font-weight: 800;
-}
-#scene-18 .m2i-progress-dots {
-    display: flex;
-    gap: 5px;
-}
-#scene-18 .m2i-progress-dots span {
-    width: 9px;
-    height: 9px;
-    border-radius: 50%;
-    background: #d9e2ec;
-}
-#scene-18 .m2i-progress-dots span.done {
-    background: #2f9a56;
-}
-#scene-18 .m2i-progress-dots span.active {
-    background: #f58b22;
-}
-#scene-18 .m2i-stage-tag {
-    display: inline-block;
-    margin-bottom: 4px;
-    padding: 2px 9px;
-    border-radius: 999px;
-    background: #fff4e8;
-    color: #c5650c;
-    font-size: 11px;
-    font-weight: 900;
-    letter-spacing: .04em;
-    text-transform: uppercase;
-}
-
-@media (min-width: 701px) {#scene-18.active {
-        height: 100svh !important;
-        min-height: 100svh !important;
-        max-height: 100svh !important;
-        overflow: hidden !important;
-    }
-#scene-18 .page {
-        width: 100% !important;
-        max-width: 920px !important;
-        height: calc(100svh - 62px) !important;
-        max-height: calc(100svh - 62px) !important;
-        margin: 0 auto !important;
-        padding: clamp(12px, 1.8vh, 20px) 24px 20px !important;
-        display: flex !important;
-        flex-direction: column !important;
-        justify-content: center !important;
-        overflow: hidden !important;
-    }
-}
-
-@media (max-width: 700px) {#scene-18 .quiz-top-header {
-        flex-direction: column;
-        align-items: flex-start;
-        gap: 8px;
     }
 }
