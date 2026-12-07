@@ -10,7 +10,7 @@
 <link rel="stylesheet" href="css/style.css">
 </head>
 <body class="module-page">
-<section id="scene-14" class="scene active">
+<section id="scene-14" class="scene mod-scene active">
     <header class="app-bar">
         <div class="brand">K3 BONGKAR MUAT</div>
         <span class="crumb">Modul 4 &middot; Prosedur Kerja Aman</span>
@@ -33,16 +33,16 @@
             </button>
         </div>
     </header>
-    <div class="page m4-page">
-        <div class="m2i-top-header">
+    <div class="page mod-shell m4-page">
+        <div class="mod-header m2i-top-header">
             <div>
-                <div class="eyebrow">Langkah 1 dari 2 &middot; Modul 4</div>
+                <div class="eyebrow mod-eyebrow">Langkah 1 dari 2 &middot; Modul 4</div>
                 <h1>5 Langkah Prosedur Kerja Aman</h1>
-                <p class="m2i-lead">Buka kelima langkah prosedur kerja di bawah untuk melanjutkan ke skenario bercabang.</p>
+                <p class="mod-lead m2i-lead">Buka kelima langkah prosedur kerja di bawah untuk melanjutkan ke skenario bercabang.</p>
             </div>
-            <div class="m2i-progress-badge" aria-live="polite">
+            <div class="mod-badge m2i-progress-badge" aria-live="polite">
                 <span id="proc-progress-text">1 / 5 Langkah</span>
-                <div class="m2i-progress-dots" id="proc-progress-dots" aria-hidden="true">
+                <div class="mod-dots m2i-progress-dots" id="proc-progress-dots" aria-hidden="true">
                     <span class="done"></span><span></span><span></span><span></span><span></span>
                 </div>
             </div>
@@ -51,7 +51,7 @@
         <div class="proc m4p-grid">
             <div class="proc-steps m4p-steps" id="proc-steps" role="group" aria-label="Pilih langkah prosedur kerja"></div>
             <div class="m4p-main-grid">
-                <div class="proc-view m4p-view" aria-live="polite">
+                <div class="proc-view mod-card m4p-view" aria-live="polite">
                     <div class="m4p-view-head">
                         <span class="m4p-step-badge" id="proc-num">1</span>
                         <div>
@@ -67,7 +67,7 @@
                         Pelajari Stop–Think–Act
                     </button>
                 </div>
-                <aside class="m4-video-panel" aria-labelledby="m4-video-title">
+                <aside class="mod-card m4-video-panel" aria-labelledby="m4-video-title">
                     <div class="m4-video-head">
                         <div>
                             <span class="m2i-stage-tag">Media Pembelajaran</span>
@@ -77,7 +77,7 @@
                     </div>
                     <div class="m4-video-frame" role="group" aria-label="Ruang pemutar video Modul 4">
                         <video id="video-m4" class="video-player" controls preload="metadata" playsinline>
-                           <source src="assets/prosedur-kerja-aman.mp4" type="video/mp4">
+                            <source src="assets/prosedur-kerja-aman.mp4" type="video/mp4">
                             Browser Anda tidak mendukung pemutaran video HTML5.
                         </video>
                     </div>
@@ -86,9 +86,9 @@
             </div>
         </div>
 
-        <div class="actions split">
-            <button class="btn btn-secondary" type="button" data-go="scene-02">Kembali</button>
-            <button class="btn btn-primary" type="button" data-go="scene-15" id="btn-to-scenario" disabled>Lanjut</button>
+        <div class="mod-footer">
+            <button class="btn btn-secondary mod-btn-back" type="button" data-go="scene-02">Kembali</button>
+            <button class="btn btn-primary mod-btn-next" type="button" data-go="scene-15" id="btn-to-scenario" disabled>Lanjut</button>
         </div>
     </div>
 </section>
@@ -118,7 +118,7 @@
     </div>
 </dialog>
 
-<section id="scene-15" class="scene">
+<section id="scene-15" class="scene mod-scene">
     <header class="app-bar">
         <div class="brand">K3 BONGKAR MUAT</div>
         <span class="crumb">Modul 4 &middot; Skenario Bercabang</span>
@@ -130,7 +130,7 @@
 
         <div class="app-nav">
             <button class="btn btn-ghost btn-sound" id="btn-sound" type="button" title="Suara On/Off" aria-label="Suara On/Off">🔊</button>
-            <button class="btn btn-ghost" type="button" data-go="scene-14">Kembali</button>
+            <button class="btn btn-primary" type="button" data-go="scene-16q">Kuis</button>
             <button class="btn btn-menu" type="button" data-go="scene-02" title="Menu Utama" aria-label="Menu Utama">
                 <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
                     <line x1="3" y1="6" x2="21" y2="6"></line>
@@ -140,19 +140,19 @@
             </button>
         </div>
     </header>
-    <div class="page m4-page">
-        <div class="m2i-top-header">
+    <div class="page mod-shell m4-page">
+        <div class="mod-header m2i-top-header">
             <div>
-                <div class="eyebrow">Langkah 2 dari 2 &middot; Modul 4</div>
+                <div class="eyebrow mod-eyebrow">Langkah 2 dari 2 &middot; Modul 4</div>
                 <h1>Skenario Bercabang</h1>
-                <p class="m2i-lead">Pilih tindakan yang paling aman saat menghadapi situasi kerja di bawah ini.</p>
+                <p class="mod-lead m2i-lead">Pilih tindakan yang paling aman saat menghadapi situasi kerja di bawah ini.</p>
             </div>
-            <div class="m2i-progress-badge">
+            <div class="mod-badge m2i-progress-badge">
                 <span>Studi Kasus</span>
             </div>
         </div>
 
-        <div class="m4s-card">
+        <div class="mod-card m4s-card">
             <div class="m4s-prompt">
                 <div class="m4s-prompt-icon" aria-hidden="true">
                     <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M10.29 3.86 1.82 18a2 2 0 0 0 1.71 3h16.94a2 2 0 0 0 1.71-3L13.71 3.86a2 2 0 0 0-3.42 0z"/><line x1="12" y1="9" x2="12" y2="13"/><line x1="12" y1="17" x2="12.01" y2="17"/></svg>
@@ -179,14 +179,14 @@
             </div>
         </div>
 
-        <div class="actions split">
-            <button class="btn btn-secondary" type="button" data-go="scene-14">Kembali</button>
+        <div class="mod-footer">
+            <button class="btn btn-secondary mod-btn-back" type="button" data-go="scene-14">Kembali</button>
             <span></span>
         </div>
     </div>
 </section>
 
-<section id="scene-16" class="scene">
+<section id="scene-16" class="scene mod-scene">
     <header class="app-bar">
         <div class="brand">K3 BONGKAR MUAT</div>
         <span class="crumb">Modul 4 &middot; Hasil Skenario</span>
@@ -208,30 +208,30 @@
             </button>
         </div>
     </header>
-    <div class="page m4-page">
-        <div class="m2i-top-header">
+    <div class="page mod-shell m4-page">
+        <div class="mod-header m2i-top-header">
             <div>
-                <div class="eyebrow">Evaluasi Skenario &middot; Modul 4</div>
+                <div class="eyebrow mod-eyebrow">Evaluasi Skenario &middot; Modul 4</div>
                 <h1>Hasil Keputusan Anda</h1>
-                <p class="m2i-lead">Tinjau hasil pilihan skenario sebelum melanjutkan ke Simulasi K3 Walk.</p>
+                <p class="mod-lead m2i-lead">Tinjau hasil pilihan skenario sebelum melanjutkan ke Kuis Formatif.</p>
             </div>
         </div>
 
-        <div class="result-card m4r-card" id="scenario-card">
+        <div class="result-card mod-card m4r-card" id="scenario-card">
             <h1 id="scenario-title"></h1>
             <p id="scenario-desc"></p>
             <h3 id="scenario-score"></h3>
             <div class="actions center" id="scenario-actions"></div>
         </div>
 
-        <div class="actions split">
-            <button class="btn btn-secondary" type="button" data-go="scene-15">Kembali</button>
+        <div class="mod-footer">
+            <button class="btn btn-secondary mod-btn-back" type="button" data-go="scene-15">Kembali</button>
             <span></span>
         </div>
     </div>
 </section>
 
-<section id="scene-16q" class="scene">
+<section id="scene-16q" class="scene mod-scene">
     <header class="app-bar">
         <div class="brand">K3 BONGKAR MUAT</div>
         <span class="crumb">Modul 4 &middot; Kuis Formatif</span>
@@ -253,7 +253,7 @@
             </button>
         </div>
     </header>
-    <div class="page narrow"><div id="quiz-m4"></div></div>
+    <div class="page mod-shell"><div id="quiz-m4" class="quiz-host"></div></div>
 </section>
 
 <audio id="bgm-player" loop preload="auto">
