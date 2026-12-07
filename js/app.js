@@ -1054,57 +1054,94 @@ if (methodDialogClose && methodDialog) methodDialogClose.addEventListener('click
 if (methodDialog) methodDialog.addEventListener('click', e => { if (e.target === methodDialog) methodDialog.close(); });
 
 /* ---------- Mesin Kuis Dengan Penguatan Jawaban Salah ---------- */
-function runQuiz(host, qs, opt) {
+function runQuiz(host, bank, opt) {
+    const pickQuestions = (source, count) => {
+        const list = source.slice();
+        if (!count || count >= list.length) return list;
+        for (let idx = list.length - 1; idx > 0; idx--) {
+            const swap = Math.floor(Math.random() * (idx + 1));
+            [list[idx], list[swap]] = [list[swap], list[idx]];
+        }
+        return list.slice(0, count);
+    };
+
+    let qs = pickQuestions(bank, opt.pickCount);
     let i = 0, score = 0;
     const L = ['A', 'B', 'C', 'D'];
 
     function question() {
         const q = qs[i];
+        const last = i === qs.length - 1;
         const dots = qs.map((_, idx) => `<span class="${idx < i ? 'done' : (idx === i ? 'active' : '')}"></span>`).join('');
         const hasCase = !!q.case;
-        const qaHtml = `
+        const hasMedia = !hasCase && !!(q.img || q.svg);
+        const qaCoreHtml = `
             <div class="m4s-prompt quiz-m4-prompt">
                 <div class="m4s-prompt-icon" aria-hidden="true">
-                    <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><path d="M9.09 9a3 3 0 0 1 5.83 1c0 2-3 3-3 3"/><line x1="12" y1="17" x2="12.01" y2="17"/></svg>
+                    <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><path d="M9.09 9a3 3 0 0 1 5.83 1c0 2-3 3-3 3"/><line x1="12" y1="17" x2="12.01" y2="17"/></svg>
                 </div>
                 <div>
                     <span class="m2i-stage-tag">${hasCase ? q.case.tag : `Pertanyaan ${i + 1} dari ${qs.length}`}</span>
                     <div class="quiz-q">${q.q}</div>
                 </div>
             </div>
-            <div id="q-opts" class="m4s-choices">${q.o.map((t, k) => `<button class="quiz-opt m4s-choice" type="button" data-k="${k}"><span class="m4s-letter">${L[k]}</span><span>${t}</span></button>`).join('')}</div>
-            <div id="q-fb" aria-live="polite"></div>`;
+            <div id="q-opts" class="m4s-choices">${q.o.map((t, k) => `<button class="quiz-opt m4s-choice" type="button" data-k="${k}"><span class="m4s-letter">${L[k]}</span><span>${t}</span></button>`).join('')}</div>`;
 
-        host.innerHTML = `
-            <div class="m2i-top-header quiz-top-header">
-                <div>
-                    <div class="eyebrow">Evaluasi &middot; ${opt.title}</div>
-                    <h1>${opt.title}</h1>
-                    <p class="m2i-lead">${hasCase ? 'Amati ilustrasi dan narasi studi kasus, lalu pilih keputusan terbaik.' : 'Pilih satu jawaban yang paling tepat untuk setiap pertanyaan.'}</p>
-                </div>
-                <div class="m2i-progress-badge" aria-live="polite">
-                    <span>${i + 1} / ${qs.length} Soal</span>
-                    <div class="m2i-progress-dots" aria-hidden="true">${dots}</div>
-                </div>
-            </div>
-            ${hasCase
-                ? `<div class="m4s-card quiz-m4-card is-case">
-                    <div class="quiz-case-grid">
-                        <div class="quiz-case-col">
-                            <div class="quiz-case-img-box" aria-label="Ilustrasi studi kasus">
-                                ${q.case.svg}
-                            </div>
-                            <div class="quiz-case-narration">
-                                <span class="m2i-stage-tag">Narasi Studi Kasus</span>
-                                <p>${q.case.text}</p>
-                            </div>
+        const mediaVisual = q.img
+            ? `<img src="${q.img}" alt="${q.imgAlt || 'Ilustrasi soal kuis'}" loading="eager">`
+            : (q.svg || '');
+
+        const cardHtml = hasCase
+            ? `<div class="mod-card m4s-card quiz-m4-card is-case">
+                <div class="quiz-case-grid">
+                    <div class="quiz-case-col">
+                        <div class="quiz-case-img-box" aria-label="Ilustrasi studi kasus">
+                            ${q.case.svg}
                         </div>
-                        <div class="quiz-qa-col">${qaHtml}</div>
+                        <div class="quiz-case-narration">
+                            <span class="m2i-stage-tag">Narasi Studi Kasus</span>
+                            <p>${q.case.text}</p>
+                        </div>
+                    </div>
+                    <div class="quiz-qa-col">${qaCoreHtml}</div>
+                </div>
+               </div>`
+            : hasMedia
+                ? `<div class="mod-card m4s-card quiz-m4-card is-media">
+                    <div class="quiz-media-grid">
+                        <figure class="quiz-media-frame">
+                            <div class="quiz-media-stage">${mediaVisual}</div>
+                            ${q.imgCaption ? `<figcaption class="quiz-media-caption">${q.imgCaption}</figcaption>` : ''}
+                        </figure>
+                        <div class="quiz-qa-col">${qaCoreHtml}</div>
                     </div>
                    </div>`
-                : `<div class="m4s-card quiz-m4-card">${qaHtml}</div>`
-            }`;
+                : `<div class="mod-card m4s-card quiz-m4-card">${qaCoreHtml}</div>`;
+
+        const leadText = hasCase
+            ? 'Amati ilustrasi dan narasi studi kasus, lalu pilih keputusan terbaik.'
+            : (hasMedia ? 'Amati gambar pada frame di samping, lalu pilih jawaban yang paling tepat.' : 'Pilih satu jawaban yang paling tepat untuk setiap pertanyaan.');
+
+        host.innerHTML = `
+            <div class="mod-header">
+                <div>
+                    <div class="eyebrow mod-eyebrow">Evaluasi &middot; ${opt.title}</div>
+                    <h1>${opt.title}</h1>
+                    <p class="mod-lead">${leadText}</p>
+                </div>
+                <div class="mod-badge" aria-live="polite">
+                    <span>${i + 1} / ${qs.length} Soal</span>
+                    <div class="mod-dots" aria-hidden="true">${dots}</div>
+                </div>
+            </div>
+            ${cardHtml}
+            <div class="mod-footer mod-footer--quiz">
+                <div class="mod-footer-msg" id="q-fb-msg" aria-live="polite">Pilih salah satu jawaban (A–D) di atas untuk melihat penjelasan.</div>
+                <button class="btn btn-primary mod-btn-next" type="button" id="q-next" disabled>${last ? 'Lihat Hasil Kuis' : 'Pertanyaan Berikutnya &rarr;'}</button>
+            </div>`;
+
         $$('.quiz-opt', host).forEach(btn => btn.addEventListener('click', () => answer(+btn.dataset.k)));
+        $('#q-next', host).addEventListener('click', () => { if (last) result(); else { i++; question(); } });
     }
 
     function answer(k) {
@@ -1117,18 +1154,19 @@ function runQuiz(host, qs, opt) {
             else if (n === k) b.classList.add('is-wrong');
         });
 
-        const last = i === qs.length - 1;
-        const fbText = ok
-            ? `<div class="quiz-m4-fb is-ok"><strong>Jawaban Tepat!</strong> <span>${q.e}</span></div>`
-            : `<div class="quiz-m4-fb is-bad"><strong>Kurang Tepat — Penguatan Konsep:</strong> <span>${q.e}</span></div>`;
+        const fbEl = $('#q-fb-msg', host);
+        if (fbEl) {
+            fbEl.className = `mod-footer-msg ${ok ? 'is-ok' : 'is-bad'}`;
+            fbEl.innerHTML = ok
+                ? `<strong>Jawaban Tepat!</strong> <span>${q.e}</span>`
+                : `<strong>Kurang Tepat — Penguatan Konsep:</strong> <span>${q.e}</span>`;
+        }
 
-        $('#q-fb', host).innerHTML = `${fbText}
-            <div class="quiz-m4-next-wrap">
-                <button class="btn btn-primary hint-pulse" type="button" id="q-next">${last ? 'Lihat Hasil Kuis' : 'Pertanyaan Berikutnya &rarr;'}</button>
-            </div>`;
-
-        $('#q-next', host).addEventListener('click', () => { if (last) result(); else { i++; question(); } });
-        $('#q-next', host).focus();
+        const nextBtn = $('#q-next', host);
+        if (nextBtn) {
+            nextBtn.disabled = false;
+            nextBtn.focus();
+        }
     }
 
     function result() {
@@ -1136,14 +1174,14 @@ function runQuiz(host, qs, opt) {
         saveQuizResult(opt.statKey, score, qs.length, pass);
 
         host.innerHTML = `
-            <div class="m2i-top-header quiz-top-header">
+            <div class="mod-header">
                 <div>
-                    <div class="eyebrow">Hasil Evaluasi &middot; ${opt.title}</div>
+                    <div class="eyebrow mod-eyebrow">Hasil Evaluasi &middot; ${opt.title}</div>
                     <h1>${pass ? 'Selamat, Kamu Lulus!' : 'Perlu Penguatan Materi'}</h1>
-                    <p class="m2i-lead">Tinjau skor dan lanjutkan ke tahap berikutnya.</p>
+                    <p class="mod-lead">Tinjau skor dan lanjutkan ke tahap berikutnya.</p>
                 </div>
             </div>
-            <div class="result-card m4r-card quiz-m4-result ${pass ? 'good' : 'bad'}">
+            <div class="result-card mod-card m4r-card quiz-m4-result ${pass ? 'good' : 'bad'}">
                 <div class="score-big">${score}/${qs.length}</div>
                 <h3>${pass ? 'Lulus Evaluasi' : `Minimal ${Math.ceil(opt.pass * qs.length)} dari ${qs.length} benar`}</h3>
                 <p>${pass
@@ -1161,7 +1199,12 @@ function runQuiz(host, qs, opt) {
             if (opt.onPass) opt.onPass(score, qs.length);
             $('#q-exit', host).addEventListener('click', () => goTo(opt.passTo));
         } else {
-            $('#q-retry', host).addEventListener('click', () => { i = 0; score = 0; question(); });
+            $('#q-retry', host).addEventListener('click', () => {
+                qs = pickQuestions(bank, opt.pickCount);
+                i = 0;
+                score = 0;
+                question();
+            });
         }
     }
 
@@ -1173,7 +1216,10 @@ const QUIZ_M1 = [
     { q: 'Manakah yang termasuk tujuan K3 menurut UU No. 1 Tahun 1970?', o: ['Menambah jam lembur pekerja', 'Melindungi keselamatan setiap tenaga kerja dan orang lain di tempat kerja', 'Mengurangi jumlah pekerja', 'Menghindari pelaporan kecelakaan'], a: 1, e: 'UU 1/1970 bertujuan melindungi keselamatan tenaga kerja dan orang lain di tempat kerja, serta menjamin sumber produksi digunakan secara aman dan efisien.' },
     { q: 'Permenaker No. 8 Tahun 2020 mengatur persyaratan untuk…', o: ['Lingkungan kerja', 'Pekerjaan di ketinggian', 'Pesawat angkat dan pesawat angkut (crane, forklift)', 'Sistem manajemen K3'], a: 2, e: 'Permenaker 8/2020 menyangkut alat angkat dan angkut seperti crane dan forklift.' },
     { q: 'Hak atas pekerjaan dan penghidupan yang layak bagi kemanusiaan tercantum dalam…', o: ['UUD 1945 Pasal 27 ayat (2)', 'UU No. 6 Tahun 2023 Pasal 1', 'Permenaker 5/2018', 'PP 50/2012 Pasal 3'], a: 0, e: 'Hak tersebut dijamin oleh UUD 1945 Pasal 27 ayat (2).' },
-    { q: 'Secara umum, upaya K3 bertujuan mencegah…', o: ['Kenaikan harga barang', 'Kecelakaan kerja dan penyakit akibat kerja', 'Pergantian pekerja', 'Keterlambatan pengiriman'], a: 1, e: 'Menurut PP 50/2012, K3 adalah upaya pencegahan kecelakaan kerja dan penyakit akibat kerja.' }
+    { q: 'Secara umum, upaya K3 bertujuan mencegah…', o: ['Kenaikan harga barang', 'Kecelakaan kerja dan penyakit akibat kerja', 'Pergantian pekerja', 'Keterlambatan pengiriman'], a: 1, e: 'Menurut PP 50/2012, K3 adalah upaya pencegahan kecelakaan kerja dan penyakit akibat kerja.' },
+    { q: 'Permenaker No. 5 Tahun 2018 terutama mengatur tentang…', o: ['K3 lingkungan kerja (fisika, kimia, biologi, ergonomi, psikologi)', 'Sertifikasi pengemudi truk logistik', 'Tarif bongkar muat pelabuhan', 'Standar warna seragam perusahaan'], a: 0, e: 'Permenaker 5/2018 mengatur syarat K3 lingkungan kerja termasuk pencahayaan, kebisingan, debu, dan ergonomi.' },
+    { q: 'Siapa yang bertanggung jawab menerapkan budaya K3 di area bongkar muat?', o: ['Hanya petugas K3 atau pengawas lapangan', 'Hanya operator forklift saja', 'Seluruh pihak: manajemen, pengawas, dan setiap pekerja', 'Hanya pekerja baru di masa percobaan'], a: 2, e: 'Keselamatan kerja adalah tanggung jawab bersama antara pengurus/manajemen dan seluruh tenaga kerja.' },
+    { q: 'Mengapa K3 penting diterapkan secara konsisten dalam aktivitas bongkar muat?', o: ['Agar pekerjaan bisa dilakukan tanpa alat bantu', 'Karena bongkar muat melibatkan beban berat, alat angkut, dan risiko cedera tinggi', 'Hanya untuk memenuhi syarat administrasi tahunan', 'Supaya pekerja tidak perlu memakai APD'], a: 1, e: 'Aktivitas bongkar muat memiliki potensi bahaya tinggi seperti tertimpa, terjepit, dan tertabrak sehingga K3 wajib diterapkan konsisten.' }
 ];
 
 const QUIZ_M2 = [
@@ -1181,15 +1227,21 @@ const QUIZ_M2 = [
     { q: 'Apa perbedaan utama antara hazard dan risk (risiko)?', o: ['Hazard adalah APD, sedangkan risiko adalah prosedur kerja', 'Hazard hanya ada di gudang, sedangkan risiko hanya di jalan', 'Hazard adalah potensi sumber bahaya, sedangkan risiko mempertimbangkan kemungkinan dan dampaknya', 'Keduanya selalu berarti kecelakaan yang telah terjadi'], a: 2, e: 'Hazard merupakan sumber potensi bahaya; risiko menilai kemungkinan kejadian dan tingkat keparahan dampaknya.' },
     { q: 'Manakah contoh metode untuk mengidentifikasi bahaya di tempat kerja?', o: ['Menunggu sampai terjadi kecelakaan', 'Mengabaikan laporan near-miss', 'Observasi pekerjaan dan inspeksi fasilitas', 'Mengurangi jumlah rambu keselamatan'], a: 2, e: 'Observasi dan inspeksi merupakan metode untuk mengenali kondisi dan aktivitas berbahaya.' },
     { q: 'Apa yang perlu dipertimbangkan saat menilai tingkat risiko?', o: ['Warna seragam pekerja', 'Lama perusahaan beroperasi', 'Jumlah kendaraan di luar area kerja', 'Kemungkinan kejadian dan keparahan dampaknya'], a: 3, e: 'Penilaian risiko mempertimbangkan kemungkinan bahaya terjadi serta keparahan dampaknya.' },
-    { q: 'Apa tindakan yang tepat ketika menemukan kondisi tidak aman?', o: ['Tetap bekerja agar target selesai', 'Pindahkan rambu tanpa memberi tahu siapa pun', 'Amankan area, laporkan, dan lakukan pengendalian yang sesuai', 'Tunggu sampai ada pekerja yang terluka'], a: 2, e: 'Kondisi tidak aman perlu diamankan dan dilaporkan agar dapat ditindaklanjuti dengan pengendalian.' }
+    { q: 'Apa tindakan yang tepat ketika menemukan kondisi tidak aman?', o: ['Tetap bekerja agar target selesai', 'Pindahkan rambu tanpa memberi tahu siapa pun', 'Amankan area, laporkan, dan lakukan pengendalian yang sesuai', 'Tunggu sampai ada pekerja yang terluka'], a: 2, e: 'Kondisi tidak aman perlu diamankan dan dilaporkan agar dapat ditindaklanjuti dengan pengendalian.' },
+    { q: 'Kejadian hampir celaka yang belum menimbulkan cedera namun berpotensi bahaya disebut…', o: ['Near-miss', 'Overtime', 'Manual handling', 'Safety briefing'], a: 0, e: 'Near-miss (nyaris celaka) wajib dilaporkan agar akar bahaya segera dikendalikan sebelum menimbulkan kecelakaan nyata.' },
+    { q: 'Tumpahan oli di jalur pejalan kaki gudang termasuk contoh bahaya yang dapat memicu…', o: ['Kebisingan berlebih', 'Terpeleset dan jatuh', 'Paparan radiasi', 'Kelelahan mata'], a: 1, e: 'Lantai licin akibat oli atau genangan air berisiko tinggi menyebabkan pekerja terpeleset dan jatuh.' },
+    { q: 'Mengganti angkat beban manual yang terlalu berat dengan forklift atau hand pallet termasuk tindakan…', o: ['Mengabaikan risiko', 'Pengendalian risiko (substitusi/rekayasa)', 'Pelanggaran prosedur kerja', 'Penambahan beban kerja'], a: 1, e: 'Penggunaan alat bantu angkut mengurangi beban fisik dan risiko cedera otot saat pemindahan muatan berat.' }
 ];
 
 const QUIZ_M3 = [
-    { q: 'APD yang melindungi kepala dari benda jatuh dan benturan adalah…', o: ['Helm safety', 'Topi kain', 'Rompi high-vis', 'Masker'], a: 0, e: 'Helm safety dirancang untuk melindungi kepala dari benturan dan benda jatuh.' },
-    { q: 'Mengapa rompi high-vis wajib digunakan di area yang dilalui forklift?', o: ['Agar tubuh tetap hangat', 'Agar pekerja mudah terlihat oleh operator', 'Agar muatan tidak berdebu', 'Agar tangan tidak lecet'], a: 1, e: 'Warna terang dan strip reflektif membuat pekerja lebih mudah terlihat oleh operator forklift.' },
-    { q: 'APD yang melindungi kaki dari beban tindih dan lantai licin adalah…', o: ['Sandal jepit', 'Jaket tebal', 'Sepatu safety', 'Topi kain'], a: 2, e: 'Sepatu safety memiliki pelindung jari dan sol anti-slip.' },
+    { q: 'APD pada ilustrasi di samping wajib dipakai untuk melindungi bagian tubuh dari…', svg: '<svg viewBox="0 0 64 64" width="120" height="120"><g stroke="#162b50" stroke-width="2.5" stroke-linejoin="round" stroke-linecap="round"><path d="M8 40C8 20 20 12 32 12S56 20 56 40Z" fill="#ffd23f"/><rect x="29" y="12" width="6" height="28" fill="#f0b000"/><rect x="4" y="40" width="56" height="9" rx="4.5" fill="#f0b000"/></g></svg>', imgCaption: 'Ilustrasi APD Pelindung Kepala', o: ['Benda jatuh dan benturan di kepala', 'Lantai licin di area gudang', 'Debu halus pada saluran pernapasan', 'Gesekan pada jari tangan'], a: 0, e: 'Helm safety dirancang untuk melindungi kepala dari benda jatuh dan benturan.' },
+    { q: 'Mengapa rompi high-vis pada gambar wajib dipakai di area yang dilalui forklift?', svg: '<svg viewBox="0 0 64 64" width="120" height="120"><g stroke="#162b50" stroke-width="2.5" stroke-linejoin="round" stroke-linecap="round"><path d="M16 8L26 8L32 22L38 8L48 8L56 20V56H8V20Z" fill="#f58b22"/><path d="M8 34H56M8 45H56" stroke="#e8edf2" stroke-width="5"/><path d="M32 22V56"/></g></svg>', imgCaption: 'Ilustrasi Rompi High-Vis Reflektif', o: ['Agar tubuh tetap hangat saat bekerja', 'Agar pekerja mudah terlihat oleh operator forklift dan truk', 'Agar muatan tidak berdebu', 'Agar tangan tidak lecet'], a: 1, e: 'Warna terang dan strip reflektif membuat pekerja lebih mudah terlihat oleh operator forklift.' },
+    { q: 'APD yang melindungi kaki dari beban tindih dan lantai licin adalah…', o: ['Sandal jepit', 'Jaket tebal', 'Sepatu safety', 'Topi kain'], a: 2, e: 'Sepatu safety memiliki pelindung jari (steel toe) dan sol anti-slip.' },
     { q: 'Sarung tangan kerja digunakan untuk melindungi tangan dari…', o: ['Gesekan dan titik jepit', 'Suara forklift', 'Debu di mata', 'Benda jatuh ke kepala'], a: 0, e: 'Sarung tangan membantu melindungi tangan dari gesekan, goresan, dan titik jepit.' },
-    { q: 'Perlindungan yang tepat dari debu muatan adalah…', o: ['Masker dan kacamata', 'Topi kain dan sandal', 'Jaket tebal saja', 'Rompi saja'], a: 0, e: 'Masker melindungi saluran napas dan kacamata melindungi mata dari debu muatan.' }
+    { q: 'Perlindungan yang tepat dari debu muatan di area gudang adalah…', o: ['Masker dan kacamata safety', 'Topi kain dan sandal', 'Jaket tebal saja', 'Rompi saja'], a: 0, e: 'Masker melindungi saluran napas dan kacamata melindungi mata dari debu muatan.' },
+    { q: 'Apa yang harus dilakukan jika tali dagu helm safety putus atau cangkang helm retak?', o: ['Tetap dipakai sementara sampai akhir minggu', 'Direkatkan dengan lakban biasa', 'Segera laporkan dan ganti dengan helm yang layak sebelum bekerja', 'Dilepas saja saat mengangkat barang'], a: 2, e: 'Helm yang retak atau rusak kehilangan daya lindungnya dan wajib segera diganti.' },
+    { q: 'Mengapa sandal jepit dilarang keras di zona bongkar muat?', o: ['Karena warnanya kurang mencolok', 'Karena jari kaki terbuka dan tidak terlindung dari benturan atau beban tindih', 'Karena membuat langkah terlalu cepat', 'Karena hanya boleh dipakai operator forklift'], a: 1, e: 'Sandal jepit tidak memiliki pelindung jari maupun sol anti-slip standar industri.' },
+    { q: 'Berapa jenis APD standar wajib yang harus diperiksa sebelum mulai bongkar muat?', o: ['2 jenis saja (helm dan sepatu)', '3 jenis (helm, rompi, jaket)', '5 jenis (helm, masker & kacamata, rompi, sarung tangan, sepatu safety)', 'Tidak perlu APD jika muatan ringan'], a: 2, e: 'Terdapat 5 APD standar wajib: helm safety, masker & kacamata, rompi high-vis, sarung tangan, dan sepatu safety.' }
 ];
 
 const QUIZ_M4 = [
@@ -1197,7 +1249,10 @@ const QUIZ_M4 = [
     { q: 'Saat hendak melintasi jalur forklift yang sedang bermanuver, tindakan paling tepat adalah…', o: ['Berlari cepat di depan forklift', 'Meminta rekan menahan laju forklift dari jauh', 'Berhenti di tempat aman, kontak mata dengan operator, dan tunggu isyarat aman', 'Melintas tepat di belakang forklift'], a: 2, e: 'Kontak mata dan menunggu isyarat memastikan operator mengetahui posisi Anda dan mencegah risiko tertabrak.' },
     { q: 'Bagaimana posisi tubuh yang benar saat mengangkat beban berat secara manual dari lantai?', o: ['Tekuk lutut, jaga punggung tetap tegak, dan angkat dengan kekuatan kaki', 'Membungkukkan punggung dengan lutut lurus', 'Memutar pinggang secara mendadak sambil menahan beban', 'Melompat turun dari bak truk sambil membawa muatan'], a: 0, e: 'Menekuk lutut dan menjaga punggung tegak melindungi tulang belakang dari cedera.' },
     { q: 'Dalam prinsip Stop–Think–Act, apa arti langkah "Think" ketika menemukan tumpukan muatan miring?', o: ['Segera melanjutkan pekerjaan agar target tercapai', 'Mengabaikan tumpukan jika belum roboh', 'Langsung memindahkan tumpukan sendirian tanpa pengaman', 'Menilai potensi bahaya, siapa yang terdampak, dan cara penanganan paling aman'], a: 3, e: 'Think berarti menilai bahaya, dampak, dan cara pengendalian paling aman sebelum bertindak.' },
-    { q: 'Kegiatan penutupan wajib setelah aktivitas bongkar muat selesai di akhir shift adalah…', o: ['Meninggalkan kabel dan palet di jalur lalu lintas', 'Merapikan area & alat serta melaporkan kondisi tidak aman atau near-miss', 'Melepas semua rambu peringatan agar gudang terlihat rapi', 'Langsung pulang tanpa memeriksa kondisi area'], a: 1, e: 'Langkah penutupan meliputi merapikan muatan/alat dan melaporkan kondisi tidak aman atau near-miss.' }
+    { q: 'Kegiatan penutupan wajib setelah aktivitas bongkar muat selesai di akhir shift adalah…', o: ['Meninggalkan kabel dan palet di jalur lalu lintas', 'Merapikan area & alat serta melaporkan kondisi tidak aman atau near-miss', 'Melepas semua rambu peringatan agar gudang terlihat rapi', 'Langsung pulang tanpa memeriksa kondisi area'], a: 1, e: 'Langkah penutupan meliputi merapikan muatan/alat dan melaporkan kondisi tidak aman atau near-miss.' },
+    { q: 'Mengapa hanya satu orang yang boleh memberi aba-aba saat proses bongkar muat dengan alat berat?', o: ['Agar pekerjaan terasa lebih santai', 'Agar instruksi jelas dan tidak saling bertentangan bagi operator', 'Supaya pekerja lain tidak perlu memperhatikan sekitar', 'Karena isyarat tangan hanya boleh dipakai malam hari'], a: 1, e: 'Satu pemberi aba-aba mencegah kebingungan operator akibat instruksi yang bertentangan.' },
+    { q: 'Bagaimana cara aman saat hendak turun dari bak truk setelah selesai membongkar muatan?', o: ['Melompat langsung ke lantai agar cepat', 'Berpegangan pada tumpukan kardus', 'Menggunakan tangga atau akses resmi dengan tumpuan stabil', 'Meluncur lewat tepi bak truk'], a: 2, e: 'Melompat dari bak truk berisiko tinggi menimbulkan cedera pergelangan kaki atau terjatuh.' },
+    { q: 'Apa yang harus dilakukan jika saat bekerja pandangan terhalang atau komunikasi dengan operator terputus?', o: ['Tetap lanjutkan agar tidak terlambat', 'Hentikan pekerjaan sementara hingga komunikasi dan pandangan kembali jelas', 'Tebak saja arah gerak forklift', 'Berjalan di bawah garpu forklift'], a: 1, e: 'Pekerjaan wajib dihentikan sementara bila komunikasi terputus atau pandangan tertutup.' }
 ];
 
 const QUIZ_FINAL = [
@@ -1490,7 +1545,7 @@ onEnter['scene-04'] = () => mark(1, 'landasan');
 onEnter['scene-04b'] = () => mark(1, 'regulasi');
 onEnter['scene-05'] = () => {
     const qHost = $('#quiz-m1');
-    if (qHost) runQuiz(qHost, QUIZ_M1, { title: 'Kuis Formatif Modul 1', statKey: 'm1', pass: 0.6, passLabel: 'Selesai, Kembali ke Menu', passTo: 'scene-02', onPass: () => mark(1, 'kuis') });
+    if (qHost) runQuiz(qHost, QUIZ_M1, { title: 'Kuis Formatif Modul 1', statKey: 'm1', pickCount: 5, pass: 0.6, passLabel: 'Selesai, Kembali ke Menu', passTo: 'scene-02', onPass: () => mark(1, 'kuis') });
 };
 
 // Modul 2
@@ -1628,16 +1683,16 @@ const NEAR_REPORT_STEPS = [
 })();
 onEnter['scene-11b'] = () => {
     const qHost = $('#quiz-m2');
-    if (qHost) runQuiz(qHost, QUIZ_M2, { title: 'Kuis Pilihan Ganda Modul 2', statKey: 'm2', pass: 0.6, passLabel: 'Selesai, Kembali ke Menu', passTo: 'scene-02', onPass: () => mark(2, 'kuis') });
+    if (qHost) runQuiz(qHost, QUIZ_M2, { title: 'Kuis Pilihan Ganda Modul 2', statKey: 'm2', pickCount: 5, pass: 0.6, passLabel: 'Selesai, Kembali ke Menu', passTo: 'scene-02', onPass: () => mark(2, 'kuis') });
 };
 onEnter['scene-13q'] = () => {
     const qHost = $('#quiz-m3');
-    if (qHost) runQuiz(qHost, QUIZ_M3, { title: 'Kuis Pilihan APD Modul 3', statKey: 'm3', pass: 0.6, passLabel: 'Selesai, Kembali ke Latihan APD', passTo: 'scene-13', onPass: () => mark(3, 'kuis') });
+    if (qHost) runQuiz(qHost, QUIZ_M3, { title: 'Kuis Pilihan APD Modul 3', statKey: 'm3', pickCount: 5, pass: 0.6, passLabel: 'Selesai, Kembali ke Latihan APD', passTo: 'scene-13', onPass: () => mark(3, 'kuis') });
 };
 
 onEnter['scene-16q'] = () => {
     const qHost = $('#quiz-m4');
-    if (qHost) runQuiz(qHost, QUIZ_M4, { title: 'Kuis Formatif Modul 4', statKey: 'm4', pass: 0.6, passLabel: 'Selesai, Kembali ke Menu', passTo: 'scene-02', onPass: () => mark(4, 'kuis') });
+    if (qHost) runQuiz(qHost, QUIZ_M4, { title: 'Kuis Formatif Modul 4', statKey: 'm4', pickCount: 5, pass: 0.6, passLabel: 'Selesai, Kembali ke Menu', passTo: 'scene-02', onPass: () => mark(4, 'kuis') });
 };
 
 function buildRadarSvg(axes) {
@@ -2411,11 +2466,11 @@ const APD_INFO = {
 
 /* ---------- Modul 4 ---------- */
 const PROC = [
-    ['Inspeksi APD Mandiri', 'Sebelum memasuki area bongkar muat, pastikan APD sesuai pekerjaan, pas di badan, dan terpasang dengan benar. APD yang rusak atau tidak layak harus diganti sebelum pekerjaan dimulai.', ['Helm tidak retak atau rusak; tali dagu dapat dikencangkan dan terpasang dengan nyaman.', 'Sepatu keselamatan tidak sobek, sol masih mencengkeram, dan tali sepatu terikat rapi.', 'Rompi reflektif bersih, terlihat jelas, dan dikenakan dengan benar.', 'Sarung tangan sesuai pekerjaan, tidak robek, dan tetap memberi pegangan yang baik.', 'Jika APD tidak layak atau tidak tersedia, laporkan dan jangan mulai bekerja sebelum penggantinya tersedia.']],
-    ['Cek Area Kerja', 'Amati jalur dan area kerja sebelum kegiatan dimulai. Kenali bahaya yang dapat membuat pekerja tersandung, tertabrak, atau tertimpa muatan, lalu pastikan bahaya ditangani sesuai prosedur.', ['Pastikan lantai dan jalur bebas oli, genangan, kabel, serta benda yang menghalangi.', 'Periksa kestabilan tumpukan dan muatan; jangan menaiki atau menarik muatan yang tampak bergeser.', 'Jaga jalur pejalan kaki dan forklift tetap jelas serta terpisah sesuai batas area.', 'Pastikan akses keluar-masuk dan pandangan tidak terhalang saat bergerak.', 'Hentikan persiapan dan laporkan bila ada kondisi berbahaya yang belum dikendalikan.']],
-    ['Komunikasi & Koordinasi', 'Sebelum melintas atau menangani muatan, pastikan operator dan rekan kerja memahami posisi, tugas, serta isyarat yang digunakan. Jangan mengandalkan tebakan ketika komunikasi belum jelas.', ['Lakukan kontak dengan operator dan tunggu konfirmasi sebelum memasuki jalur alat bergerak.', 'Gunakan isyarat tangan yang telah disepakati; satu orang memberi aba-aba agar instruksi tidak bertentangan.', 'Pastikan posisi tubuh terlihat oleh operator dan tetap di luar jalur pergerakan muatan.', 'Ulangi atau klarifikasi instruksi yang kurang jelas sebelum pekerjaan diteruskan.', 'Hentikan pekerjaan jika komunikasi terputus, pandangan tertutup, atau ada orang memasuki zona kerja.']],
-    ['Operasional & Postur Aman', 'Lakukan pekerjaan sesuai pelatihan dan instruksi kerja. Nilai bentuk serta kestabilan muatan terlebih dahulu, gunakan alat bantu yang tersedia, dan hindari gerakan yang membuat tubuh kehilangan keseimbangan.', ['Tekuk lutut dan jaga punggung tetap netral; dekatkan muatan ke tubuh saat mengangkat.', 'Hindari memutar pinggang sambil membawa beban; ubah arah dengan menggerakkan kaki.', 'Gunakan alat bantu atau minta bantuan rekan untuk muatan berat, besar, atau sulit digenggam.', 'Jangan berdiri di bawah muatan terangkat, di antara muatan dan benda tetap, atau di jalur alat bergerak.', 'Jangan melompat dari bak truk; gunakan akses yang disediakan dan hentikan pekerjaan bila muatan bergeser.']],
-    ['Penutupan & Lapor', 'Akhiri pekerjaan dengan memastikan area kembali tertata dan setiap kondisi penting tersampaikan. Laporan yang jelas membantu mencegah bahaya yang sama terjadi pada giliran kerja berikutnya.', ['Letakkan muatan dan alat di tempat yang ditentukan; pastikan jalur kerja tidak tertutup.', 'Rapikan area sesuai prosedur dan kembalikan alat kerja tanpa meninggalkan kerusakan yang belum dilaporkan.', 'Sampaikan bahaya, kerusakan alat, insiden, dan kejadian nyaris celaka kepada penanggung jawab.', 'Berikan informasi yang jelas: lokasi, kondisi yang ditemukan, dan tindakan awal yang sudah dilakukan.', 'Periksa kondisi diri; segera laporkan cedera atau keluhan setelah bekerja.']]
+    ['Inspeksi APD Mandiri', 'Pastikan seluruh APD sesuai pekerjaan, pas dipakai, dan dalam kondisi layak sebelum memasuki area bongkar muat.', ['Helm tidak retak dengan tali dagu terpasang kencang.', 'Sepatu safety utuh, sol anti-selip, dan tali terikat rapi.', 'Rompi reflektif bersih dan terlihat jelas dari segala arah.', 'Sarung tangan tidak robek serta memberi pegangan kuat.', 'Laporkan dan ganti APD yang rusak sebelum mulai bekerja.']],
+    ['Cek Area Kerja', 'Amati area dan jalur kerja untuk mengenali potensi tersandung, tertabrak, atau tertimpa sebelum mulai bekerja.', ['Pastikan lantai bebas oli, genangan, kabel, dan penghalang.', 'Cek kestabilan tumpukan; jangan menarik muatan yang bergeser.', 'Pastikan jalur pejalan kaki dan forklift terpisah dengan jelas.', 'Pastikan akses keluar-masuk dan jarak pandang tidak terhalang.', 'Hentikan persiapan dan laporkan bahaya yang belum terkendali.']],
+    ['Komunikasi & Koordinasi', 'Pastikan operator dan rekan kerja memahami posisi, tugas, serta isyarat sebelum melintas atau menangani muatan.', ['Lakukan kontak mata dan tunggu tanda operator sebelum melintas.', 'Gunakan isyarat tangan baku dari satu pemberi aba-aba saja.', 'Posisikan tubuh terlihat operator dan di luar jalur muatan.', 'Klarifikasi ulang setiap instruksi yang masih kurang jelas.', 'Hentikan kerja bila komunikasi putus atau ada orang masuk zona.']],
+    ['Operasional & Postur Aman', 'Kerjakan sesuai prosedur, cek kestabilan muatan, gunakan alat bantu, dan jaga keseimbangan tubuh.', ['Tekuk lutut, punggung tetap lurus, dan dekatkan beban ke tubuh.', 'Jangan memutar pinggang saat membawa beban; putar langkah kaki.', 'Gunakan alat bantu atau angkat tim untuk beban berat/besar.', 'Jangan berdiri di bawah muatan terangkat atau jalur alat berat.', 'Jangan melompat dari bak truk; gunakan tangga atau akses resmi.']],
+    ['Penutupan & Lapor', 'Pastikan area kembali aman dan rapi setelah selesai, lalu laporkan setiap temuan untuk giliran kerja berikutnya.', ['Susun muatan dan alat di tempatnya tanpa menutup jalur kerja.', 'Rapikan area dan kembalikan peralatan dalam kondisi terpantau.', 'Laporkan bahaya, kerusakan alat, insiden, dan near-miss ke pengawas.', 'Sertakan lokasi, kondisi temuan, dan tindakan awal yang dilakukan.', 'Periksa kondisi diri dan segera laporkan bila ada cedera/keluhan.']]
 ];
 const PROC_MOBILE_LABELS = ['APD', 'Area', 'Koordinasi', 'Operasional', 'Penutupan'];
 (() => {
