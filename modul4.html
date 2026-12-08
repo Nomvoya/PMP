@@ -84,6 +84,19 @@
                     <p class="m4-video-caption">Pemeriksaan APD, area kerja, koordinasi, operasional, hingga pelaporan.</p>
                 </aside>
             </div>
+            <button type="button" class="m4p-steps-trigger" id="m4p-steps-trigger">
+                <span class="m4p-tr-left">
+                    <span class="m4p-tr-icon" aria-hidden="true">📋</span>
+                    <span class="m4p-tr-copy">
+                        <strong>Langkah Prosedur Kerja Aman</strong>
+                        <small>Pelajari 5 langkah prosedur sebelum skenario</small>
+                    </span>
+                </span>
+                <span class="m4p-tr-right">
+                    <span class="m4p-tr-count" id="m4p-tr-count">1/5</span>
+                    <span aria-hidden="true">→</span>
+                </span>
+            </button>
         </div>
 
         <div class="mod-footer">
@@ -92,6 +105,31 @@
         </div>
     </div>
 </section>
+
+<dialog class="m1-law-modal m4p-proc-modal" id="m4p-proc-modal" aria-labelledby="m4p-modal-title">
+    <div class="m1-law-modal-inner">
+        <button class="m1-law-modal-close" id="m4p-modal-close" type="button" aria-label="Tutup panduan">&times;</button>
+        <div class="m4p-modal-tabs" id="m4p-modal-tabs" role="tablist" aria-label="Pilih langkah prosedur"></div>
+        <div class="m1-law-modal-body" id="m4p-modal-body">
+            <div class="m2-report-detail-head">
+                <span class="m2-report-badge" id="m4p-modal-num">1</span>
+                <div>
+                    <span class="m2i-stage-tag" id="m4p-modal-tag">Langkah 1 dari 5</span>
+                    <h2 id="m4p-modal-title"></h2>
+                </div>
+            </div>
+            <p id="m4p-modal-desc"></p>
+            <div class="m2-report-checklist">
+                <strong>Panduan Kerja:</strong>
+                <ul id="m4p-modal-list"></ul>
+            </div>
+            <button class="m4-sta-open" id="m4p-modal-sta" type="button" hidden>🛑 Pelajari Stop–Think–Act &rarr;</button>
+        </div>
+        <div class="m1-law-modal-foot">
+            <button class="btn btn-primary m1-law-modal-ok" id="m4p-modal-next" type="button">Langkah Berikutnya →</button>
+        </div>
+    </div>
+</dialog>
 
 <dialog class="m4-sta-dialog" id="sta-dialog" aria-labelledby="sta-title" aria-describedby="sta-intro">
     <div class="m4-sta-dialog-inner">
@@ -102,15 +140,15 @@
             </div>
             <button class="m4-sta-close" id="sta-close" type="button" aria-label="Tutup penjelasan">×</button>
         </div>
-        <p class="m4-sta-intro" id="sta-intro">Gunakan tiga langkah ini sebelum melanjutkan pekerjaan ketika menemukan kondisi tidak aman.</p>
+        <p class="m4-sta-intro" id="sta-intro">Terapkan 3 langkah cepat ini saat menemukan kondisi tidak aman:</p>
         <ol class="m4-sta-steps">
-            <li><strong>Stop</strong><span>Hentikan pekerjaan dan menjauh ke tempat aman. Jangan lanjutkan saat bahaya belum terkendali.</span></li>
-            <li><strong>Think</strong><span>Kenali bahayanya, siapa yang dapat terdampak, dan cara paling aman untuk mengatasinya.</span></li>
-            <li><strong>Act</strong><span>Lakukan tindakan yang sesuai, seperti mengamankan area dan melaporkan kondisi. Lanjutkan setelah situasi dinyatakan aman.</span></li>
+            <li><strong>Stop</strong><span>Hentikan kerja dan menjauh ke area aman.</span></li>
+            <li><strong>Think</strong><span>Kenali bahaya, siapa yang terdampak, dan cara paling aman.</span></li>
+            <li><strong>Act</strong><span>Amankan area, lapor pengawas, lalu lanjut setelah dinyatakan aman.</span></li>
         </ol>
         <div class="m4-sta-example">
-            <strong>Contoh: tumpukan muatan tidak stabil</strong>
-            <p>Hentikan pekerjaan dan jauhi area. Nilai risiko muatan roboh serta siapa yang berada di dekatnya. Laporkan kepada penanggung jawab dan minta area diamankan serta muatan ditata ulang oleh petugas berwenang sebelum pekerjaan dilanjutkan.</p>
+            <strong>Contoh: tumpukan muatan miring</strong>
+            <p>Hentikan kerja dan jauhi rak, nilai risiko roboh, lalu lapor pengawas agar area diamankan &amp; ditata ulang sebelum lanjut.</p>
         </div>
         <div class="m4-sta-dialog-actions">
             <button class="btn btn-primary" id="sta-done" type="button">Saya Mengerti</button>
@@ -141,92 +179,22 @@
         </div>
     </header>
     <div class="page mod-shell m4-page">
-        <div class="mod-header m2i-top-header">
+        <div class="mod-header">
             <div>
                 <div class="eyebrow mod-eyebrow">Langkah 2 dari 2 &middot; Modul 4</div>
-                <h1>Skenario Bercabang</h1>
-                <p class="mod-lead m2i-lead">Pilih tindakan yang paling aman saat menghadapi situasi kerja di bawah ini.</p>
+                <h1>Skenario: Satu Shift di Gudang</h1>
+                <p class="mod-lead">Ambil keputusan sepanjang shift. Akibatnya bisa baru terasa beberapa jam kemudian.</p>
             </div>
-            <div class="mod-badge m2i-progress-badge">
-                <span>Studi Kasus</span>
-            </div>
+            <div class="mod-badge" id="sim-status" aria-live="polite"><span>Skenario berjalan</span></div>
         </div>
 
-        <div class="mod-card m4s-card">
-            <div class="m4s-prompt">
-                <div class="m4s-prompt-icon" aria-hidden="true">
-                    <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M10.29 3.86 1.82 18a2 2 0 0 0 1.71 3h16.94a2 2 0 0 0 1.71-3L13.71 3.86a2 2 0 0 0-3.42 0z"/><line x1="12" y1="9" x2="12" y2="13"/><line x1="12" y1="17" x2="12.01" y2="17"/></svg>
-                </div>
-                <div>
-                    <span class="m2i-stage-tag">Situasi Lapangan</span>
-                    <p class="m4s-quote">"Aku harus ke area truk, tapi forklift sedang bermanuver di dekatku&hellip;"</p>
-                </div>
-            </div>
-            <h2 class="m4s-question">Apa yang kamu lakukan?</h2>
-            <div class="m4s-choices">
-                <button class="choice m4s-choice" type="button" data-scenario="A">
-                    <span class="m4s-letter">A</span>
-                    <span>Langsung melintas dengan cepat</span>
-                </button>
-                <button class="choice m4s-choice" type="button" data-scenario="B">
-                    <span class="m4s-letter">B</span>
-                    <span>Berhenti di tempat aman, kontak mata dengan operator, tunggu tanda</span>
-                </button>
-                <button class="choice m4s-choice" type="button" data-scenario="C">
-                    <span class="m4s-letter">C</span>
-                    <span>Memanggil rekan agar menahan forklift</span>
-                </button>
-            </div>
+        <div class="mod-card m4-sim-card">
+            <iframe id="m4-sim-frame" class="m4-sim-frame" title="Skenario Satu Shift di Gudang" data-src="assets/skenario/skenario-satu-shift.html" src="about:blank"></iframe>
         </div>
 
         <div class="mod-footer">
             <button class="btn btn-secondary mod-btn-back" type="button" data-go="scene-14">Kembali</button>
-            <span></span>
-        </div>
-    </div>
-</section>
-
-<section id="scene-16" class="scene mod-scene">
-    <header class="app-bar">
-        <div class="brand">K3 BONGKAR MUAT</div>
-        <span class="crumb">Modul 4 &middot; Hasil Skenario</span>
-        
-        <div style="display:flex; align-items:center; gap:8px; font-size:13px; background:rgba(255,255,255,0.15); padding:4px 12px; border-radius:20px;">
-            <span>Progres: <strong data-mod-pct="4">0%</strong></span>
-            <div class="bar" style="width:80px; height:6px; margin:0;"><span data-mod-fill="4"></span></div>
-        </div>
-
-        <div class="app-nav">
-            <button class="btn btn-ghost btn-sound" id="btn-sound" type="button" title="Suara On/Off" aria-label="Suara On/Off">🔊</button>
-            <button class="btn btn-primary" type="button" data-go="scene-16q">Kuis</button>
-            <button class="btn btn-menu" type="button" data-go="scene-02" title="Menu Utama" aria-label="Menu Utama">
-                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-                    <line x1="3" y1="6" x2="21" y2="6"></line>
-                    <line x1="3" y1="12" x2="21" y2="12"></line>
-                    <line x1="3" y1="18" x2="21" y2="18"></line>
-                </svg>
-            </button>
-        </div>
-    </header>
-    <div class="page mod-shell m4-page">
-        <div class="mod-header m2i-top-header">
-            <div>
-                <div class="eyebrow mod-eyebrow">Evaluasi Skenario &middot; Modul 4</div>
-                <h1>Hasil Keputusan Anda</h1>
-                <p class="mod-lead m2i-lead">Tinjau hasil pilihan skenario sebelum melanjutkan ke Kuis Formatif.</p>
-            </div>
-        </div>
-
-        <div class="result-card mod-card m4r-card" id="scenario-card">
-            <h1 id="scenario-title"></h1>
-            <p id="scenario-desc"></p>
-            <h3 id="scenario-score"></h3>
-            <div class="actions center" id="scenario-actions"></div>
-        </div>
-
-        <div class="mod-footer">
-            <button class="btn btn-secondary mod-btn-back" type="button" data-go="scene-15">Kembali</button>
-            <span></span>
+            <button class="btn btn-primary mod-btn-next" type="button" id="btn-sim-finish" data-go="scene-16q" disabled>Lanjut ke Kuis</button>
         </div>
     </div>
 </section>
