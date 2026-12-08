@@ -254,8 +254,18 @@ const PARTS = [['head', 'Kepala'], ['face', 'Wajah'], ['body', 'Tubuh'], ['hands
 const $ = s => document.querySelector(s);
 const grid = $('#grid'), go = $('#go'), next = $('#practice-next'), msg = $('#msg'), nEl = $('#n'), app = $('#m3-practice-app');
 let locked = false;
-// urutan acak tetap per sesi supaya posisi jawaban tidak mudah ditebak
-const order = ITEMS.map((_, i) => i).sort(() => Math.random() - .5);
+// acak dengan selang-seling pengecoh (selalu mulai dengan pengecoh agar tidak runtut benar)
+const shuffle = arr => {
+  const a = arr.slice();
+  for (let i = a.length - 1; i > 0; i--) {
+    const j = Math.floor(Math.random() * (i + 1));
+    [a[i], a[j]] = [a[j], a[i]];
+  }
+  return a;
+};
+const okIdx = shuffle(ITEMS.map((it, i) => it.ok ? i : -1).filter(i => i >= 0));
+const badIdx = shuffle(ITEMS.map((it, i) => !it.ok ? i : -1).filter(i => i >= 0));
+const order = [badIdx[0], okIdx[0], okIdx[1], badIdx[1], okIdx[2], badIdx[2], okIdx[3], okIdx[4]];
 order.forEach(i => {
   const it = ITEMS[i], b = document.createElement('button');
   b.type = 'button'; b.className = 'practice-card'; b.dataset.id = it.id; b.setAttribute('aria-pressed', 'false');
@@ -316,6 +326,60 @@ go.addEventListener('click', () => {
   }
 });
 function finish() { location.href = window.K3_BACK_URL || 'beranda.html'; }
+
+/* Carousel 1 kartu dengan panah geser khas untuk mobile (<= 760px) */
+(() => {
+  const mq = window.matchMedia('(max-width: 760px)');
+  const shell = document.createElement('div');
+  shell.className = 'practice-carousel-shell';
+  grid.parentNode.insertBefore(shell, grid);
+
+  const prevBtn = document.createElement('button');
+  prevBtn.type = 'button';
+  prevBtn.className = 'practice-carousel-arrow is-prev';
+  prevBtn.setAttribute('aria-label', 'Kartu APD sebelumnya');
+  prevBtn.innerHTML = '<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="15 18 9 12 15 6"/></svg>';
+
+  const nextBtn = document.createElement('button');
+  nextBtn.type = 'button';
+  nextBtn.className = 'practice-carousel-arrow is-next';
+  nextBtn.setAttribute('aria-label', 'Kartu APD berikutnya');
+  nextBtn.innerHTML = '<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="9 18 15 12 9 6"/></svg>';
+
+  shell.append(prevBtn, grid, nextBtn);
+
+  let idx = 0;
+  const syncArrows = () => {
+    const list = cards();
+    const isMob = mq.matches && list.length > 1;
+    prevBtn.classList.toggle('is-hidden', !isMob || idx <= 0);
+    nextBtn.classList.toggle('is-hidden', !isMob || idx >= list.length - 1);
+  };
+  const goCard = (target, instant = false) => {
+    const list = cards();
+    idx = Math.max(0, Math.min(list.length - 1, target));
+    if (mq.matches && grid.clientWidth > 0 && list.length) {
+      const baseLeft = list[0].offsetLeft;
+      const left = Math.max(0, list[idx].offsetLeft - baseLeft);
+      if (instant) grid.scrollLeft = left;
+      else grid.scrollTo({ left, behavior: 'smooth' });
+    } else {
+      grid.scrollLeft = 0;
+    }
+    syncArrows();
+  };
+
+  prevBtn.addEventListener('click', () => goCard(idx - 1));
+  nextBtn.addEventListener('click', () => goCard(idx + 1));
+  window.addEventListener('resize', () => goCard(idx, true));
+  document.addEventListener('click', e => {
+    if (e.target.closest('[data-go="scene-13"]')) {
+      requestAnimationFrame(() => goCard(idx, true));
+    }
+  });
+  requestAnimationFrame(() => goCard(0, true));
+})();
+
 sync();
 })();
 </script>
