@@ -12,43 +12,145 @@ const MODULES = {
 };
 const STORE = 'k3-bongkar-muat-progress';
 const QUIZ_STORE = 'k3-bongkar-muat-quiz-results';
+const READ_STORE = 'k3-bongkar-muat-read-items';
+const SIM_STORE = 'k3-bongkar-muat-sim';
+
 let progress = (() => { try { const p = JSON.parse(localStorage.getItem(STORE)); if (p && typeof p === 'object') return p; } catch (e) {} return {}; })();
 const save = () => { try { localStorage.setItem(STORE, JSON.stringify(progress)); } catch (e) {} };
+
+let readItems = (() => { try { const r = JSON.parse(localStorage.getItem(READ_STORE)); if (r && typeof r === 'object') return r; } catch (e) {} return {}; })();
+const getReadItems = bucket => Array.isArray(readItems[bucket]) ? readItems[bucket] : [];
+const saveReadItem = (bucket, id) => {
+    const list = readItems[bucket] = Array.isArray(readItems[bucket]) ? readItems[bucket] : [];
+    if (!list.includes(id)) {
+        list.push(id);
+        try { localStorage.setItem(READ_STORE, JSON.stringify(readItems)); } catch (e) {}
+    }
+};
+
+const getSimStats = () => {
+    try {
+        const s = JSON.parse(localStorage.getItem(SIM_STORE));
+        if (s && typeof s === 'object') return s;
+    } catch (e) {}
+    return {};
+};
+const updateSimStats = patch => {
+    const cur = getSimStats();
+    const next = Object.assign({}, cur, patch);
+    try { localStorage.setItem(SIM_STORE, JSON.stringify(next)); } catch (e) {}
+    updateScoreUI();
+};
+
 let quizResults = (() => { try { const r = JSON.parse(localStorage.getItem(QUIZ_STORE)); if (r && typeof r === 'object') return r; } catch (e) {} return {}; })();
 const saveQuizResult = (key, score, total, passed) => {
     if (!key) return;
-    const previous = quizResults[key] || { attempts: 0 };
-    quizResults[key] = { score, total, passed, attempts: previous.attempts + 1 };
+    const previous = quizResults[key] || { attempts: 0, bestScore: 0, bestTotal: total, bestPassed: false };
+    const prevBest = Number.isFinite(previous.bestScore) ? previous.bestScore : (previous.score || 0);
+    const bestScore = Math.max(prevBest, score);
+    const bestPassed = Boolean(previous.bestPassed || previous.passed || passed);
+    quizResults[key] = {
+        score,
+        total,
+        passed,
+        bestScore,
+        bestTotal: total,
+        bestPassed,
+        attempts: (previous.attempts || 0) + 1
+    };
     try { localStorage.setItem(QUIZ_STORE, JSON.stringify(quizResults)); } catch (e) {}
     updateScoreUI();
 };
 
 function getGamificationScore() {
-    let modulePoints = 0;
+    // 1. Poin Materi & Latihan Interaktif (15 poin per langkah non-kuis yang selesai)
+    let learningSteps = 0;
     [1, 2, 3, 4].forEach(m => {
-        if (isComplete(m)) modulePoints += 100;
+        const steps = (progress[m] || []).filter(k => k !== 'kuis' && MODULES[m].includes(k));
+        learningSteps += steps.length;
     });
+    const learningPoints = learningSteps * 15;
 
-    const quizKeys = ['m1', 'm2', 'm3', 'final'];
-    const quizPoints = quizKeys.reduce((sum, key) => {
-        const result = quizResults[key];
-        return sum + (result ? result.score * 10 : 0);
-    }, 0);
+    // 2. Poin Kuis (M1-M4: 20 poin/benar, Kuis Akhir: 25 poin/benar — pakai skor terbaik)
+    const modQuizKeys = ['m1', 'm2', 'm3', 'm4'];
+    let quizPoints = 0;
+    let totalCorrect = 0;
+    let totalAnswered = 0;
+    modQuizKeys.forEach(key => {
+        const r = quizResults[key];
+        if (r && r.total) {
+            const best = Number.isFinite(r.bestScore) ? r.bestScore : (r.score || 0);
+            quizPoints += best * 20;
+            totalCorrect += best;
+            totalAnswered += r.total;
+        }
+    });
+    const finalRes = quizResults.final;
+    if (finalRes && finalRes.total) {
+        const best = Number.isFinite(finalRes.bestScore) ? finalRes.bestScore : (finalRes.score || 0);
+        quizPoints += best * 25;
+        totalCorrect += best;
+        totalAnswered += finalRes.total;
+    }
+
+    // 3. Bonus Poin Simulasi (K3 Walk + Skenario Satu Shift di Gudang)
+    const sim = getSimStats();
+    const walkLevels = Math.min(5, sim.walkLevelsDone || 0);
+    const walkScore = Math.min(100, sim.walkBestScore || 0);
+    const walkPoints = walkLevels * 10 + Math.round(walkScore * 0.5);
+    const scenDone = Boolean(sim.scenarioDone || (progress[4] || []).includes('skenario'));
+    const scenHp = Math.min(3, sim.scenarioBestHp || 0);
+    const scenPoints = scenDone ? (25 + scenHp * 10) : 0;
+    const simPoints = walkPoints + scenPoints;
+
+    // 4. Skill Tree 4 Cabang Kompetensi RPG (0–100%)
+    const quizPct = key => {
+        const r = quizResults[key];
+        if (!r || !r.total) return 0;
+        const best = Number.isFinite(r.bestScore) ? r.bestScore : (r.score || 0);
+        return Math.min(100, Math.round((best / r.total) * 100));
+    };
+    const skillReg = Math.round(pct(1) * 0.5 + quizPct('m1') * 0.5);
+    const skillRisk = Math.round(pct(2) * 0.5 + quizPct('m2') * 0.5);
+    const skillApd = Math.round(pct(3) * 0.5 + quizPct('m3') * 0.5);
+    const walkPct = Math.round((walkLevels / 5) * 60 + (walkScore / 100) * 40);
+    const skillOps = Math.round(pct(4) * 0.4 + quizPct('m4') * 0.35 + walkPct * 0.25);
+
+    const skills = [
+        { id: 'reg', code: 'INT', name: 'Regulasi & Prinsip K3', val: skillReg, color: '#3262ad', role: 'Ahli Regulasi K3' },
+        { id: 'risk', code: 'PER', name: 'Deteksi & Kendali Risiko', val: skillRisk, color: '#f58b22', role: 'Analis Risiko Lapangan' },
+        { id: 'apd', code: 'DEF', name: 'Disiplin & Proteksi APD', val: skillApd, color: '#2f9a56', role: 'Spesialis Proteksi APD' },
+        { id: 'ops', code: 'AGI', name: 'Eksekusi & Simulasi K3', val: skillOps, color: '#203d70', role: 'Komandan Operasi Aman' }
+    ];
+
+    const avgSkill = Math.round(skills.reduce((s, k) => s + k.val, 0) / skills.length);
+    const topSkill = skills.slice().sort((a, b) => b.val - a.val)[0];
+    let specTitle = 'Calon Praktisi K3';
+    if (avgSkill >= 85 && skills.every(s => s.val >= 75)) specTitle = 'Spesialis K3 Terpadu';
+    else if (topSkill.val >= 20) specTitle = topSkill.role;
+
+    const accuracy = totalAnswered ? Math.round((totalCorrect / totalAnswered) * 100) : 0;
 
     return {
-        total: modulePoints + quizPoints,
-        modulePoints,
+        total: learningPoints + quizPoints + simPoints,
+        learningPoints,
         quizPoints,
+        simPoints,
+        walkLevels,
+        walkScore,
+        accuracy,
         modules: [1, 2, 3, 4].filter(m => isComplete(m)).length,
-        quizzes: quizKeys.filter(key => quizResults[key]).length
+        quizzes: [...modQuizKeys, 'final'].filter(key => quizResults[key]).length,
+        skills,
+        specTitle
     };
 }
 
-function getScoreLevel(total) {
-    if (total >= 600) return { name: 'Ahli K3', icon: '🏆' };
-    if (total >= 400) return { name: 'Pekerja Siaga', icon: '🥇' };
-    if (total >= 200) return { name: 'Penjelajah Aman', icon: '🥈' };
-    return { name: 'Pemula Siaga', icon: '🥉' };
+function getSkillTier(val) {
+    if (val >= 85) return 'Lv.3 Ahli';
+    if (val >= 55) return 'Lv.2 Terampil';
+    if (val >= 20) return 'Lv.1 Siaga';
+    return 'Lv.0 Dasar';
 }
 
 function initScorePopup() {
@@ -57,31 +159,42 @@ function initScorePopup() {
         dialog.id = 'score-dialog';
         dialog.setAttribute('aria-labelledby', 'score-dialog-title');
         dialog.innerHTML = `
-            <div class="dlg score-dlg">
+            <div class="dlg score-dlg rpg-dlg">
                 <div class="dlg-head">
-                    <h2 id="score-dialog-title">Poin &amp; Pencapaian</h2>
+                    <h2 id="score-dialog-title">Profil Kompetensi &amp; Poin K3</h2>
                     <button class="dlg-close" type="button" id="score-dialog-close" aria-label="Tutup">&times;</button>
                 </div>
-                <div class="score-popup-level">
-                    <div class="score-popup-trophy" id="score-popup-icon" aria-hidden="true">🏆</div>
-                    <div>
-                        <span>Peringkat saat ini</span>
-                        <strong id="score-popup-level">Pemula Siaga</strong>
+
+                <div class="rpg-hero">
+                    <div class="rpg-hero-left">
+                        <span class="rpg-eyebrow">Spesialisasi Dominan</span>
+                        <strong id="score-popup-level">Calon Praktisi K3</strong>
                     </div>
-                    <div class="score-progress-ring" id="score-progress-ring" role="progressbar" aria-label="Progres penyelesaian modul" aria-valuemin="0" aria-valuemax="4" aria-valuenow="0">
-                        <strong id="score-progress-ring-value">0%</strong>
+                    <div class="rpg-xp-pill">
+                        <strong id="score-popup-total">0</strong>
+                        <span>POIN</span>
                     </div>
                 </div>
-                <div class="score-popup-total"><strong id="score-popup-total">0</strong><span>poin</span></div>
-                <div class="score-popup-grid">
-                    <div><strong id="score-popup-modules">0/4</strong><span>Modul selesai</span></div>
-                    <div><strong id="score-popup-quizzes">0/4</strong><span>Kuis dikerjakan</span></div>
+
+                <div class="rpg-kda-grid" aria-label="Ringkasan performa K3">
+                    <div class="rpg-kda-box"><strong id="score-popup-acc">0%</strong><span>Akurasi Kuis</span></div>
+                    <div class="rpg-kda-box"><strong id="score-popup-modules">0/4</strong><span>Modul Tuntas</span></div>
+                    <div class="rpg-kda-box"><strong id="score-popup-sim-badge">+0</strong><span>Bonus Simulasi</span></div>
                 </div>
+
+                <div class="rpg-skill-section">
+                    <div class="rpg-section-head">
+                        <span>Skill Tree Kompetensi K3</span>
+                        <small id="score-popup-walk-meta">K3 Walk: 0/5 Level</small>
+                    </div>
+                    <div class="rpg-skill-list" id="rpg-skill-list"></div>
+                </div>
+
                 <div class="score-popup-breakdown">
-                    <div><span>Modul selesai</span><strong id="score-popup-module-points">0 poin</strong></div>
-                    <div><span>Jawaban kuis benar</span><strong id="score-popup-quiz-points">0 poin</strong></div>
+                    <div><span>Materi &amp; latihan dibaca</span><strong id="score-popup-module-points">0 poin</strong></div>
+                    <div><span>Kuis modul &amp; kuis akhir</span><strong id="score-popup-quiz-points">0 poin</strong></div>
+                    <div><span>Bonus simulasi (K3 Walk &amp; Shift)</span><strong id="score-popup-sim-points">+0 poin</strong></div>
                 </div>
-                <p class="score-popup-note">Modul selesai bernilai 100 poin. Setiap jawaban kuis benar bernilai 10 poin.</p>
             </div>
         `;
         document.body.appendChild(dialog);
@@ -94,11 +207,10 @@ function initScorePopup() {
 
 function updateScoreUI() {
     const score = getGamificationScore();
-    const level = getScoreLevel(score.total);
 
     $$('.score-trophy-button').forEach(button => {
-        button.setAttribute('aria-label', `Skor ${score.total} poin: ${level.name}`);
-        button.title = `${level.name} - ${score.total} poin`;
+        button.setAttribute('aria-label', `Profil K3: ${score.total} poin (${score.specTitle})`);
+        button.title = `${score.specTitle} · ${score.total} poin`;
         const value = $('[data-score-value]', button);
         if (value) value.textContent = score.total;
     });
@@ -106,19 +218,30 @@ function updateScoreUI() {
     const popupTotal = $('#score-popup-total');
     if (popupTotal) {
         popupTotal.textContent = score.total;
-        $('#score-popup-level').textContent = level.name;
-        $('#score-popup-icon').textContent = level.icon;
+        $('#score-popup-level').textContent = score.specTitle;
+        $('#score-popup-acc').textContent = `${score.accuracy}%`;
         $('#score-popup-modules').textContent = `${score.modules}/4`;
-        $('#score-popup-quizzes').textContent = `${score.quizzes}/4`;
-        $('#score-popup-module-points').textContent = `${score.modulePoints} poin`;
+        $('#score-popup-sim-badge').textContent = `+${score.simPoints}`;
+        $('#score-popup-module-points').textContent = `${score.learningPoints} poin`;
         $('#score-popup-quiz-points').textContent = `${score.quizPoints} poin`;
-        const modulePercent = Math.round(score.modules * 25);
-        const ring = $('#score-progress-ring');
-        if (ring) {
-            ring.style.setProperty('--progress', `${modulePercent * 3.6}deg`);
-            ring.setAttribute('aria-valuenow', String(score.modules));
-            ring.setAttribute('aria-valuetext', `${score.modules} dari 4 modul selesai`);
-            $('#score-progress-ring-value').textContent = `${modulePercent}%`;
+        $('#score-popup-sim-points').textContent = `+${score.simPoints} poin`;
+        const walkMeta = $('#score-popup-walk-meta');
+        if (walkMeta) walkMeta.textContent = `K3 Walk: ${score.walkLevels}/5 Level (${score.walkScore} skor)`;
+
+        const list = $('#rpg-skill-list');
+        if (list) {
+            list.innerHTML = score.skills.map(s => `
+                <div class="rpg-skill-row">
+                    <span class="rpg-skill-code" style="background:${s.color}">${s.code}</span>
+                    <div class="rpg-skill-body">
+                        <div class="rpg-skill-top">
+                            <strong>${s.name}</strong>
+                            <span>${getSkillTier(s.val)} &middot; ${s.val}%</span>
+                        </div>
+                        <div class="rpg-skill-bar"><i style="width:${s.val}%;background:${s.color}"></i></div>
+                    </div>
+                </div>
+            `).join('');
         }
     }
 }
@@ -254,6 +377,11 @@ function goTo(id) {
         }
         if (cur && cur.id !== id) {
             cur.querySelectorAll('video').forEach(video => video.pause());
+            cur.querySelectorAll('iframe[data-src]').forEach(frame => {
+                if (frame.getAttribute('src') !== 'about:blank') {
+                    frame.setAttribute('src', 'about:blank');
+                }
+            });
         }
         $$('.scene').forEach(s => s.classList.toggle('active', s.id === id));
         window.scrollTo(0, 0);
@@ -976,6 +1104,7 @@ $$('[role="tablist"]').forEach(list => {
 const controlGuideQuery = window.matchMedia('(max-width: 700px)');
 const controlGuides = $$('#scene-10 .control-guide');
 const guideDialog = $('#control-guide-dialog');
+const guideDialogTag = $('#control-guide-tag');
 const guideDialogTitle = $('#control-guide-title');
 const guideDialogBody = $('#control-guide-dialog-body');
 const guideDialogTabs = $$('.control-guide-dialog-tab', guideDialog || document);
@@ -989,7 +1118,11 @@ const showGuideDialogContent = kind => {
     });
     const guide = activeGuidePanel.querySelector(activeKind === 'prevention' ? '.control-guide.prevention' : '.control-guide:not(.prevention)');
     if (!guide) return;
-    guideDialogTitle.textContent = guide.querySelector('summary').textContent;
+    const panelTag = activeGuidePanel.querySelector('.m1-law-tag')?.textContent?.trim();
+    const panelHeading = activeGuidePanel.querySelector('h2')?.textContent?.trim();
+    if (guideDialogTag && panelTag) guideDialogTag.textContent = panelTag;
+    guideDialogTitle.textContent = panelHeading || guide.querySelector('summary').textContent;
+    guideDialogBody.dataset.kind = activeKind;
     guideDialogBody.replaceChildren(guide.querySelector('ul').cloneNode(true));
     guideDialogTabs.forEach(tab => tab.setAttribute('aria-pressed', tab.dataset.guideKind === activeKind));
 };
@@ -1010,7 +1143,9 @@ controlGuides.forEach(guide => {
 });
 guideDialogTabs.forEach(tab => tab.addEventListener('click', () => showGuideDialogContent(tab.dataset.guideKind)));
 const closeGuideDialog = $('.dlg-close', guideDialog || document);
+const okGuideDialog = $('.cgd-ok', guideDialog || document);
 if (closeGuideDialog && guideDialog) closeGuideDialog.addEventListener('click', () => guideDialog.close());
+if (okGuideDialog && guideDialog) okGuideDialog.addEventListener('click', () => guideDialog.close());
 if (guideDialog) guideDialog.addEventListener('click', event => {
     if (event.target === guideDialog) guideDialog.close();
 });
@@ -1027,7 +1162,19 @@ const syncControlProgress = () => {
     if (controlNextButton) controlNextButton.disabled = !(progress[2] || []).includes('kendali');
 };
 if (controlTopicList) {
-    controlTopicList.addEventListener('click', syncControlProgress);
+    controlTopicList.addEventListener('click', event => {
+        syncControlProgress();
+        if (!event.isTrusted) return;
+        const topicBtn = event.target.closest('.control-topic');
+        if (!topicBtn || !window.matchMedia('(max-width: 760px)').matches) return;
+        const panelId = topicBtn.dataset.tab;
+        const panel = panelId ? document.getElementById(panelId) : null;
+        if (panel && guideDialog) {
+            activeGuidePanel = panel;
+            showGuideDialogContent('control');
+            if (!guideDialog.open) guideDialog.showModal();
+        }
+    });
     controlTopicList.addEventListener('keydown', syncControlProgress);
 }
 
@@ -1862,20 +2009,104 @@ const STEPS = [
     }
 })();
 
-/* ---------- Modul 2: temukan bahaya ---------- */
-const HAZ_TEXT = [
-    'Tumpukan miring di rak: berpotensi roboh dan menimpa pekerja.',
-    'Tumpahan oli di lantai: risiko terpeleset.',
-    'Pekerja di jalur forklift: risiko tertabrak.',
-    'Kabel melintang di lantai: risiko tersandung.',
-    'Jalur evakuasi terhalang barang: menghambat penyelamatan saat darurat.'
+/* ---------- Modul 2: temukan bahaya (EVE-Style Probe Scanner) ---------- */
+const HAZ_TARGETS = [
+    { id: 0, x: 25.5, y: 22, title: 'Tumpukan miring di rak', text: 'Tumpukan miring di rak: berpotensi roboh dan menimpa pekerja.' },
+    { id: 1, x: 29, y: 78, title: 'Tumpahan oli di lantai', text: 'Tumpahan oli di lantai: risiko terpeleset.' },
+    { id: 2, x: 44.5, y: 59, title: 'Pekerja di jalur forklift', text: 'Pekerja di jalur forklift: risiko tertabrak.' },
+    { id: 3, x: 70, y: 83, title: 'Kabel melintang di lantai', text: 'Kabel melintang di lantai: risiko tersandung.' },
+    { id: 4, x: 89, y: 55, title: 'Jalur evakuasi terhalang', text: 'Jalur evakuasi terhalang barang: menghambat penyelamatan saat darurat.' }
 ];
+const HAZ_DECOYS = [
+    { x: 37.5, y: 37, label: 'APAR terpasang rapi & siap pakai' },
+    { x: 10, y: 80, label: 'Palet tersusun rapi & stabil' },
+    { x: 69, y: 44, label: 'Pengawas ber-APD lengkap di jalur hijau' },
+    { x: 62, y: 30, label: 'Papan informasi K3 & rak rapi' }
+];
+const HAZ_TEXT = HAZ_TARGETS.map(h => h.text);
+
 (() => {
     const hazList = $('#hazard-found');
-    if (!hazList) return;
+    const stage = $('#m2h-scanner-stage');
+    const probe = $('#m2h-probe');
+    const probeBadge = $('#m2h-probe-badge');
+    const pinsWrap = $('#m2h-found-pins');
+    const radiusSlider = $('#m2h-radius-slider');
+    const radiusVal = $('#m2h-radius-val');
+    const signalPctEl = $('#m2h-signal-pct');
+    const signalFill = $('#m2h-signal-fill');
+    const scanBtn = $('#m2h-scan-btn');
+    const feedbackEl = $('#m2h-scan-feedback');
+    const checklistTrigger = $('#m2h-checklist-trigger');
+    const checklistTriggerSub = $('#m2h-ct-sub');
+    const checklistModal = $('#m2h-checklist-modal');
+    const checklistModalBody = $('#m2h-checklist-modal-body');
+    if (!hazList || !stage || !probe || !radiusSlider || !scanBtn) return;
+
     const found = new Set();
-    const hasPrebuiltSlots = !!hazList.querySelector('[data-slot]');
-    const render = () => {
+    let probeX = 50;
+    let probeY = 48;
+    let probeR = Number(radiusSlider.value) || 24;
+    let dragging = false;
+
+    const setFeedback = (text, tone = '') => {
+        if (!feedbackEl) return;
+        feedbackEl.textContent = text;
+        feedbackEl.className = `m2h-scan-feedback${tone ? ` is-${tone}` : ''}`;
+    };
+
+    const evalSignal = () => {
+        const aspect = 9 / 16;
+        let bestPct = 0;
+        let bestTarget = null;
+        for (const h of HAZ_TARGETS) {
+            if (found.has(h.id)) continue;
+            const dist = Math.hypot(probeX - h.x, (probeY - h.y) * aspect);
+            if (dist > probeR) continue;
+            const centerScore = Math.max(0, 1 - dist / probeR);
+            const focusScore = Math.max(0.25, Math.min(1, (31 - probeR) / 20));
+            const pct = Math.round(Math.min(100, (0.22 + 0.78 * centerScore) * focusScore * 100));
+            if (pct > bestPct) {
+                bestPct = pct;
+                bestTarget = h;
+            }
+        }
+        return { pct: bestPct, target: bestTarget };
+    };
+
+    const findNearbyDecoy = () => {
+        const aspect = 9 / 16;
+        for (const d of HAZ_DECOYS) {
+            const dist = Math.hypot(probeX - d.x, (probeY - d.y) * aspect);
+            if (dist <= Math.max(10, probeR * 0.85)) return d;
+        }
+        return null;
+    };
+
+    const updateProbeUI = () => {
+        probe.style.setProperty('--px', `${probeX.toFixed(1)}%`);
+        probe.style.setProperty('--py', `${probeY.toFixed(1)}%`);
+        probe.style.setProperty('--pr', `${probeR}%`);
+        if (radiusVal) {
+            radiusVal.textContent = probeR <= 11 ? 'Fokus' : probeR <= 19 ? 'Sedang' : 'Luas';
+        }
+        const { pct } = evalSignal();
+        const state = pct >= 85 ? 'lock' : pct >= 50 ? 'warm' : pct >= 15 ? 'detect' : 'idle';
+        probe.dataset.signal = state;
+        probe.classList.toggle('is-complete', found.size === HAZ_TARGETS.length);
+        if (probeBadge) probeBadge.textContent = `${pct}%`;
+        if (signalPctEl) {
+            signalPctEl.textContent = `${pct}%`;
+            signalPctEl.dataset.signal = state;
+        }
+        if (signalFill) {
+            signalFill.style.width = `${pct}%`;
+            signalFill.dataset.signal = state;
+        }
+        scanBtn.classList.toggle('is-ready', pct >= 85);
+    };
+
+    const renderProgress = () => {
         const hc = $('#hazard-count');
         if (hc) hc.textContent = found.size;
         const pill = $('#m2h-status-pill');
@@ -1883,9 +2114,21 @@ const HAZ_TEXT = [
             pill.textContent = found.size === 5 ? 'Semua lengkap' : `${found.size} / 5 ditemukan`;
             pill.classList.toggle('is-complete', found.size === 5);
         }
+        if (checklistTriggerSub) {
+            checklistTriggerSub.textContent = found.size === 5
+                ? '5 / 5 bahaya ditemukan · Semua lengkap!'
+                : `${found.size} / 5 bahaya ditemukan · Ketuk untuk lihat`;
+        }
         const dots = $$('#hazard-progress-dots span');
         dots.forEach((dot, idx) => dot.classList.toggle('done', idx < found.size));
+        const btnAfter = $('#btn-after-find');
+        if (btnAfter) {
+            const unlocked = found.size === 5 || (progress[2] || []).includes('temukan');
+            btnAfter.hidden = !unlocked;
+            btnAfter.classList.toggle('hint-pulse', found.size === 5);
+        }
     };
+
     const markSlotFound = (i) => {
         const slot = hazList.querySelector(`[data-slot="${i}"]`);
         if (slot) {
@@ -1894,48 +2137,106 @@ const HAZ_TEXT = [
             const textEl = slot.querySelector('.m2h-slot-text');
             if (numEl) numEl.textContent = '✓';
             if (textEl) textEl.textContent = HAZ_TEXT[i];
-        } else {
-            hazList.insertAdjacentHTML('beforeend', `<li>${HAZ_TEXT[i]}</li>`);
+        }
+        const target = HAZ_TARGETS[i];
+        if (pinsWrap && target && !pinsWrap.querySelector(`[data-pin="${i}"]`)) {
+            const pin = document.createElement('span');
+            pin.className = 'm2h-found-pin';
+            pin.dataset.pin = String(i);
+            pin.style.left = `${target.x}%`;
+            pin.style.top = `${target.y}%`;
+            pin.title = target.title;
+            pin.textContent = '✓';
+            pinsWrap.appendChild(pin);
         }
     };
-    const resetSlots = () => {
-        if (!hasPrebuiltSlots) {
-            hazList.innerHTML = '';
+
+    const moveProbeFromEvent = (e) => {
+        if (found.size === HAZ_TARGETS.length) return;
+        const rect = stage.getBoundingClientRect();
+        if (!rect.width || !rect.height) return;
+        const x = ((e.clientX - rect.left) / rect.width) * 100;
+        const y = ((e.clientY - rect.top) / rect.height) * 100;
+        probeX = Math.max(4, Math.min(96, x));
+        probeY = Math.max(6, Math.min(94, y));
+        updateProbeUI();
+    };
+
+    stage.addEventListener('pointerdown', (e) => {
+        dragging = true;
+        if (stage.setPointerCapture) {
+            try { stage.setPointerCapture(e.pointerId); } catch (_) {}
+        }
+        moveProbeFromEvent(e);
+    });
+    stage.addEventListener('pointermove', (e) => {
+        if (!dragging) return;
+        moveProbeFromEvent(e);
+    });
+    const endDrag = () => { dragging = false; };
+    stage.addEventListener('pointerup', endDrag);
+    stage.addEventListener('pointercancel', endDrag);
+
+    radiusSlider.addEventListener('input', () => {
+        probeR = Number(radiusSlider.value);
+        updateProbeUI();
+    });
+
+    scanBtn.addEventListener('click', () => {
+        if (found.size === HAZ_TARGETS.length) return;
+        const { pct, target } = evalSignal();
+        if (target && pct >= 85) {
+            found.add(target.id);
+            markSlotFound(target.id);
+            renderProgress();
+            if (found.size === HAZ_TARGETS.length) {
+                mark(2, 'temukan');
+                setFeedback('Semua 5 potensi bahaya berhasil dipindai & dicatat!', 'ok');
+            } else {
+                setFeedback(`Terdeteksi: ${target.title}! Lingkaran pemindai diperbarui.`, 'ok');
+                /* Perbarui ke 1 lingkaran baru (radius luas) agar tidak spam lingkaran */
+                probeR = 24;
+                radiusSlider.value = '24';
+                probeX = 50;
+                probeY = 48;
+                probe.classList.remove('is-respawn');
+                void probe.offsetWidth;
+                probe.classList.add('is-respawn');
+            }
+            updateProbeUI();
             return;
         }
-        hazList.querySelectorAll('[data-slot]').forEach((slot) => {
-            const idx = Number(slot.dataset.slot) + 1;
-            slot.classList.remove('is-found');
-            const numEl = slot.querySelector('.m2h-slot-num');
-            const textEl = slot.querySelector('.m2h-slot-text');
-            if (numEl) numEl.textContent = String(idx);
-            if (textEl) textEl.textContent = 'Belum ditemukan — klik titik pada gambar';
-        });
-    };
-    $$('[data-h]').forEach(b => b.addEventListener('click', () => {
-        const i = +b.dataset.h;
-        if (found.has(i)) return;
-        found.add(i);
-        b.classList.add('found');
-        markSlotFound(i);
-        render();
-        if (found.size === 5) {
-            const btnAfter = $('#btn-after-find');
-            if (btnAfter) {
-                btnAfter.hidden = false;
-                btnAfter.classList.add('hint-pulse');
-            }
-            mark(2, 'temukan');
+        if (pct >= 15) {
+            setFeedback(`Sinyal ${pct}% — perkecil radius lingkaran & geser lebih dekat ke pusat bahaya!`, 'warn');
+            return;
         }
-    }));
+        const decoy = findNearbyDecoy();
+        if (decoy) {
+            setFeedback(`Area Aman: ${decoy.label}. Bukan bahaya — pindai area lain!`, 'safe');
+        } else {
+            setFeedback('Tidak ada sinyal bahaya di lingkaran ini. Perbesar radius untuk menyapu area lebih luas.', 'idle');
+        }
+    });
+
+    if (checklistTrigger && checklistModal && checklistModalBody) {
+        const closeChecklist = () => { if (checklistModal.open) checklistModal.close(); };
+        checklistModal.querySelector('.m1-law-modal-close')?.addEventListener('click', closeChecklist);
+        checklistModal.querySelector('.m1-law-modal-ok')?.addEventListener('click', closeChecklist);
+        checklistModal.addEventListener('click', e => { if (e.target === checklistModal) closeChecklist(); });
+        checklistTrigger.addEventListener('click', () => {
+            const card = document.querySelector('#scene-08 .m2h-checklist-card');
+            if (!card) return;
+            checklistModalBody.innerHTML = card.innerHTML;
+            if (!checklistModal.open) checklistModal.showModal();
+        });
+    }
+
     onEnter['scene-08'] = () => {
-        found.clear();
-        resetSlots();
-        $$('[data-h]').forEach(b => b.classList.remove('found'));
-        const btnAfter = $('#btn-after-find');
-        if (btnAfter) btnAfter.hidden = !(progress[2] || []).includes('temukan');
-        render();
+        renderProgress();
+        updateProbeUI();
     };
+    renderProgress();
+    updateProbeUI();
 })();
 
 /* ---------- Modul 2: latihan penilaian risiko ---------- */
@@ -1949,20 +2250,10 @@ const HAZ_TEXT = [
     const placedText = $('#risk-placed');
     const checkButton = $('#risk-check');
     const nextButton = $('#btn-after-risk');
-    const carouselToggle = $('#risk-carousel-toggle');
-    if (!scene || !msg || !pool || !countText || !placedText || !checkButton || !nextButton || !carouselToggle || !cards.length) return;
+    if (!scene || !msg || !pool || !countText || !placedText || !checkButton || !nextButton || !cards.length) return;
 
     let selectedCard = null;
-    let loopLength = 0;
-    let animationFrame = 0;
-    let lastFrameTime = 0;
-    let pauseUntil = 0;
-    let hovered = false;
-    let focused = false;
-    let pausedByUser = false;
     const carouselMedia = window.matchMedia('(max-width: 760px)');
-    const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
-    pausedByUser = reducedMotion.matches;
     const levelNames = { rendah: 'Rendah', sedang: 'Sedang', tinggi: 'Tinggi' };
 
     function setMessage(text, state = '') {
@@ -1970,23 +2261,7 @@ const HAZ_TEXT = [
         msg.className = `risk-message${state ? ` ${state}` : ''}`;
     }
 
-    function syncCarouselClones() {
-        const clones = $$('[data-risk-clone="true"]', pool);
-        clones.forEach(clone => {
-            const source = cards.find(card => card.dataset.riskCard === clone.dataset.riskCard);
-            if (!source) return;
-            clone.className = source.className;
-            clone.setAttribute('aria-pressed', source.getAttribute('aria-pressed'));
-            if (source.dataset.assignedLevel) clone.dataset.assignedLevel = source.dataset.assignedLevel;
-            else delete clone.dataset.assignedLevel;
-            ['.risk-assigned-level', '.risk-answer-note'].forEach(selector => {
-                const sourceLabel = source.querySelector(selector);
-                const cloneLabel = clone.querySelector(selector);
-                cloneLabel.textContent = sourceLabel.textContent;
-                cloneLabel.hidden = sourceLabel.hidden;
-            });
-        });
-    }
+    function syncCarouselClones() {}
 
     function getSourceCard(card) {
         return card && card.dataset.riskClone === 'true'
@@ -2199,130 +2474,70 @@ const HAZ_TEXT = [
         if (zone) assignCard(card, zone.dataset.level);
     });
 
-    function normalizeCarousel() {
-        if (!loopLength) return;
-        const wrapAt = pool.scrollWidth - pool.clientWidth - 2;
-        if (pool.scrollLeft >= wrapAt) pool.scrollLeft -= loopLength;
-        else if (pool.scrollLeft <= 0) pool.scrollLeft += loopLength;
+    /* Carousel 2 kartu dengan tombol panah khas pada mobile (#scene-09) */
+    const chevronLeft = '<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="15 18 9 12 15 6"/></svg>';
+    const chevronRight = '<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="9 18 15 12 9 6"/></svg>';
+    let riskShell = pool.parentElement && pool.parentElement.classList.contains('risk-carousel-shell')
+        ? pool.parentElement
+        : null;
+    if (!riskShell) {
+        riskShell = document.createElement('div');
+        riskShell.className = 'risk-carousel-shell';
+        pool.parentNode.insertBefore(riskShell, pool);
+        const prevBtn = document.createElement('button');
+        prevBtn.type = 'button';
+        prevBtn.className = 'risk-carousel-arrow is-prev';
+        prevBtn.setAttribute('aria-label', 'Geser kartu risiko ke kiri');
+        prevBtn.innerHTML = chevronLeft;
+        const nextBtn = document.createElement('button');
+        nextBtn.type = 'button';
+        nextBtn.className = 'risk-carousel-arrow is-next';
+        nextBtn.setAttribute('aria-label', 'Geser kartu risiko ke kanan');
+        nextBtn.innerHTML = chevronRight;
+        riskShell.append(prevBtn, pool, nextBtn);
+    }
+    const riskPrevBtn = riskShell.querySelector('.risk-carousel-arrow.is-prev');
+    const riskNextBtn = riskShell.querySelector('.risk-carousel-arrow.is-next');
+    const riskTotalPages = Math.max(1, Math.ceil(cards.length / 2));
+    let riskPageIndex = 0;
+
+    function syncRiskArrows() {
+        if (!riskPrevBtn || !riskNextBtn) return;
+        const isMobile = carouselMedia.matches;
+        riskPrevBtn.classList.toggle('is-hidden', !isMobile || riskPageIndex <= 0);
+        riskNextBtn.classList.toggle('is-hidden', !isMobile || riskPageIndex >= riskTotalPages - 1);
     }
 
-    function animateCarousel(time) {
-        animationFrame = 0;
-        if (!carouselMedia.matches || !scene.classList.contains('active') || document.hidden) {
-            lastFrameTime = 0;
-            return;
+    function goRiskPage(page, instant = false) {
+        riskPageIndex = Math.max(0, Math.min(riskTotalPages - 1, page));
+        if (carouselMedia.matches && pool.clientWidth > 0 && cards.length) {
+            const baseLeft = cards[0].offsetLeft;
+            const targetCard = cards[riskPageIndex * 2];
+            const targetLeft = targetCard ? Math.max(0, targetCard.offsetLeft - baseLeft) : 0;
+            if (instant) pool.scrollLeft = targetLeft;
+            else pool.scrollTo({ left: targetLeft, behavior: 'smooth' });
+        } else {
+            pool.scrollLeft = 0;
         }
-
-        if (!pausedByUser && !reducedMotion.matches && !hovered && !focused && time >= pauseUntil) {
-            const elapsed = lastFrameTime ? Math.min(time - lastFrameTime, 50) : 16;
-            pool.scrollLeft += elapsed * .014;
-            normalizeCarousel();
-        }
-        lastFrameTime = time;
-        animationFrame = requestAnimationFrame(animateCarousel);
+        syncRiskArrows();
     }
 
-    function startCarousel() {
-        if (!animationFrame && carouselMedia.matches && !pausedByUser && !reducedMotion.matches && scene.classList.contains('active')) {
-            animationFrame = requestAnimationFrame(animateCarousel);
-        }
-    }
-
-    function stopCarousel() {
-        if (animationFrame) cancelAnimationFrame(animationFrame);
-        animationFrame = 0;
-        lastFrameTime = 0;
-    }
-
-    function pauseAfterInteraction() {
-        pauseUntil = performance.now() + 3000;
-    }
-
-    function syncCarouselToggle() {
-        carouselToggle.textContent = pausedByUser ? '▶' : 'Ⅱ';
-        carouselToggle.setAttribute('aria-pressed', String(pausedByUser));
-        carouselToggle.disabled = reducedMotion.matches;
-        const label = reducedMotion.matches
-            ? 'Gerakan otomatis nonaktif sesuai preferensi perangkat'
-            : pausedByUser ? 'Lanjutkan gerakan carousel' : 'Jeda gerakan carousel';
-        carouselToggle.setAttribute('aria-label', label);
-        carouselToggle.title = label;
-    }
+    if (riskPrevBtn) riskPrevBtn.addEventListener('click', () => goRiskPage(riskPageIndex - 1));
+    if (riskNextBtn) riskNextBtn.addEventListener('click', () => goRiskPage(riskPageIndex + 1));
 
     function configureCarousel() {
-        stopCarousel();
         $$('[data-risk-clone="true"]', pool).forEach(clone => clone.remove());
-        loopLength = 0;
-        if (!carouselMedia.matches) return;
-
-        cards.forEach(card => {
-            const clone = card.cloneNode(true);
-            clone.dataset.riskClone = 'true';
-            clone.setAttribute('aria-hidden', 'true');
-            clone.setAttribute('tabindex', '-1');
-            clone.setAttribute('aria-pressed', 'false');
-            pool.append(clone);
-        });
-        syncCarouselClones();
-        requestAnimationFrame(() => {
-            if (!carouselMedia.matches || !pool.clientWidth) return;
-            const clones = $$('[data-risk-clone="true"]', pool);
-            if (!clones.length) return;
-            loopLength = clones[0].getBoundingClientRect().left - cards[0].getBoundingClientRect().left;
-            if (loopLength <= 0) return;
-            pool.scrollLeft = loopLength;
-            startCarousel();
-        });
+        requestAnimationFrame(() => goRiskPage(riskPageIndex, true));
     }
 
-    carouselToggle.addEventListener('click', () => {
-        pausedByUser = !pausedByUser;
-        syncCarouselToggle();
-        if (!pausedByUser) {
-            pauseAfterInteraction();
-            startCarousel();
-        }
-    });
-
-    pool.addEventListener('pointerenter', event => {
-        if (event.pointerType === 'mouse') hovered = true;
-    });
-    pool.addEventListener('pointerleave', event => {
-        if (event.pointerType === 'mouse') {
-            hovered = false;
-            pauseAfterInteraction();
-        }
-    });
-    pool.addEventListener('pointerdown', pauseAfterInteraction);
-    pool.addEventListener('pointerup', pauseAfterInteraction);
-    pool.addEventListener('wheel', pauseAfterInteraction, { passive: true });
-    pool.addEventListener('focusin', () => { focused = true; });
-    pool.addEventListener('focusout', event => {
-        if (!pool.contains(event.relatedTarget)) {
-            focused = false;
-            pauseAfterInteraction();
-        }
-    });
-    pool.addEventListener('scroll', normalizeCarousel, { passive: true });
-    window.addEventListener('resize', configureCarousel);
-    document.addEventListener('visibilitychange', () => {
-        if (!document.hidden) startCarousel();
-    });
+    window.addEventListener('resize', () => goRiskPage(riskPageIndex, true));
     if (carouselMedia.addEventListener) carouselMedia.addEventListener('change', configureCarousel);
     else carouselMedia.addListener(configureCarousel);
-    const handleMotionPreference = () => {
-        pausedByUser = reducedMotion.matches;
-        syncCarouselToggle();
-        if (pausedByUser) stopCarousel();
-        else startCarousel();
-    };
-    if (reducedMotion.addEventListener) reducedMotion.addEventListener('change', handleMotionPreference);
-    else reducedMotion.addListener(handleMotionPreference);
-    syncCarouselToggle();
     resetBoard();
     configureCarousel();
     onEnter['scene-09'] = () => {
         resetBoard();
+        riskPageIndex = 0;
         configureCarousel();
     };
 })();
@@ -2367,18 +2582,30 @@ const APD_INFO = {
 (() => {
     const apdDetailEl = $('#apd-detail');
     if (!apdDetailEl) return;
-    const seen = new Set();
     const order = ['helm', 'kacamata', 'rompi', 'sarung', 'sepatu'];
+    const seen = new Set(getReadItems('m3-apd').filter(id => order.includes(id)));
+    if ((progress[3] || []).includes('apd-lihat')) order.forEach(id => seen.add(id));
     const defaultIcon = '<svg viewBox="0 0 64 64" width="44" height="44" fill="none" stroke="#3262ad" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M32 8L12 16v14c0 13.5 8.5 24 20 28 11.5-4 20-14.5 20-28V16L32 8z"/><path d="M23 32l6 6 12-12"/></svg>';
     const updateProgress = () => {
         const pt = $('#apd-progress-text');
         if (pt) pt.textContent = `${seen.size} / 5 APD`;
         $$('#apd-progress-dots span').forEach((dot, idx) => dot.classList.toggle('done', seen.has(order[idx])));
     };
+    const syncCards = activeId => {
+        $$('#scene-12 [data-apd]').forEach(el => {
+            const isMatch = activeId && el.dataset.apd === activeId;
+            el.classList.toggle('active', Boolean(isMatch));
+            const isSeen = seen.has(el.dataset.apd);
+            el.classList.toggle(el.classList.contains('hs') ? 'found' : 'seen', isSeen);
+            const statusEl = el.querySelector('.m3a-card-status');
+            if (statusEl) statusEl.textContent = isSeen ? '✓ Dibaca' : 'Belum dibuka';
+        });
+    };
     const show = id => {
         const info = APD_INFO[id];
         if (!info) return;
         seen.add(id);
+        saveReadItem('m3-apd', id);
         const iconEl = $('#apd-detail-icon');
         const tagEl = $('#apd-detail-tag');
         const titleEl = $('#apd-detail-title');
@@ -2394,41 +2621,34 @@ const APD_INFO = {
         } else {
             apdDetailEl.innerHTML = `<h3>${info.title}</h3><p style="margin:0">${info.desc}</p>`;
         }
-        $$('#scene-12 [data-apd]').forEach(el => {
-            const isMatch = el.dataset.apd === id;
-            el.classList.toggle('active', isMatch);
-            if (seen.has(el.dataset.apd)) {
-                el.classList.add(el.classList.contains('hs') ? 'found' : 'seen');
-                const statusEl = el.querySelector('.m3a-card-status');
-                if (statusEl) statusEl.textContent = '✓ Dibaca';
-            }
-        });
+        syncCards(id);
         updateProgress();
         if (seen.size === 5) mark(3, 'apd-lihat');
     };
     $$('#scene-12 [data-apd]').forEach(el => el.addEventListener('click', () => show(el.dataset.apd)));
     onEnter['scene-12'] = () => {
-        seen.clear();
-        $$('#scene-12 [data-apd]').forEach(el => {
-            el.classList.remove('found', 'seen', 'active');
-            const statusEl = el.querySelector('.m3a-card-status');
-            if (statusEl) statusEl.textContent = 'Belum dibuka';
-        });
-        const iconEl = $('#apd-detail-icon');
-        const tagEl = $('#apd-detail-tag');
-        const titleEl = $('#apd-detail-title');
-        const descEl = $('#apd-detail-desc');
-        const tipEl = $('#apd-detail-tip');
-        if (iconEl && tagEl && titleEl && descEl && tipEl) {
-            iconEl.innerHTML = defaultIcon;
-            tagEl.textContent = 'Pilih APD';
-            titleEl.textContent = 'Klik Tombol APD untuk Melihat Penjelasan';
-            descEl.textContent = 'Setiap pekerjaan bongkar muat wajib dilengkapi 5 APD standar. Pilih salah satu tombol di bawah untuk mempelajari fungsi dan cara pemakaiannya.';
-            tipEl.hidden = true;
-            tipEl.innerHTML = '';
+        getReadItems('m3-apd').forEach(id => { if (order.includes(id)) seen.add(id); });
+        if ((progress[3] || []).includes('apd-lihat')) order.forEach(id => seen.add(id));
+        syncCards(null);
+        if (seen.size === 0) {
+            const iconEl = $('#apd-detail-icon');
+            const tagEl = $('#apd-detail-tag');
+            const titleEl = $('#apd-detail-title');
+            const descEl = $('#apd-detail-desc');
+            const tipEl = $('#apd-detail-tip');
+            if (iconEl && tagEl && titleEl && descEl && tipEl) {
+                iconEl.innerHTML = defaultIcon;
+                tagEl.textContent = 'Pilih APD';
+                titleEl.textContent = 'Klik Tombol APD untuk Melihat Penjelasan';
+                descEl.textContent = 'Setiap pekerjaan bongkar muat wajib dilengkapi 5 APD standar. Pilih salah satu tombol di bawah untuk mempelajari fungsi dan cara pemakaiannya.';
+                tipEl.hidden = true;
+                tipEl.innerHTML = '';
+            }
         }
         updateProgress();
     };
+    syncCards(null);
+    updateProgress();
 })();
 (() => {
     const fb = $('#apd-feedback');
@@ -2476,10 +2696,52 @@ const PROC_MOBILE_LABELS = ['APD', 'Area', 'Koordinasi', 'Operasional', 'Penutup
 (() => {
     const wrap = $('#proc-steps');
     if (!wrap) return;
-    const seen = new Set();
+    const seen = new Set(getReadItems('m4-proc').map(Number).filter(n => n >= 0 && n < PROC.length));
+    if ((progress[4] || []).includes('prosedur')) PROC.forEach((_, idx) => seen.add(idx));
     PROC.forEach((p, i) => wrap.insertAdjacentHTML('beforeend', `<button type="button" data-i="${i}" aria-label="Langkah ${i + 1}: ${p[0]}"><span class="m4p-step-index" aria-hidden="true">${i + 1}</span><span class="m4p-step-label">${p[0]}</span><span class="m4p-step-mobile-label" aria-hidden="true">${PROC_MOBILE_LABELS[i]}</span></button>`));
+    const procModal = $('#m4p-proc-modal');
+    const procModalTabs = $('#m4p-modal-tabs');
+    const procTrigger = $('#m4p-steps-trigger');
+    const procTriggerCount = $('#m4p-tr-count');
+    const procModalNext = $('#m4p-modal-next');
+    const procModalSta = $('#m4p-modal-sta');
+    let activeStepIdx = 0;
+
+    if (procModalTabs) {
+        PROC.forEach((p, i) => {
+            procModalTabs.insertAdjacentHTML('beforeend', `<button type="button" class="m4p-modal-tab" data-i="${i}">${i + 1}. ${PROC_MOBILE_LABELS[i]}</button>`);
+        });
+    }
+
+    const syncProcModal = i => {
+        if (procTriggerCount) procTriggerCount.textContent = `${seen.size}/${PROC.length}`;
+        if (!procModal) return;
+        const mNum = $('#m4p-modal-num');
+        const mTag = $('#m4p-modal-tag');
+        const mTitle = $('#m4p-modal-title');
+        const mDesc = $('#m4p-modal-desc');
+        const mList = $('#m4p-modal-list');
+        if (mNum) mNum.textContent = i + 1;
+        if (mTag) mTag.textContent = `Langkah ${i + 1} dari ${PROC.length}`;
+        if (mTitle) mTitle.textContent = PROC[i][0];
+        if (mDesc) mDesc.textContent = PROC[i][1];
+        if (mList) mList.innerHTML = PROC[i][2].map(t => `<li>${t}</li>`).join('');
+        if (procModalSta) procModalSta.hidden = i !== 2;
+        if (procModalTabs) {
+            $$('.m4p-modal-tab', procModalTabs).forEach((btn, n) => {
+                btn.classList.toggle('is-active', n === i);
+                btn.classList.toggle('is-read', seen.has(n));
+            });
+        }
+        if (procModalNext) {
+            procModalNext.textContent = i < PROC.length - 1 ? `Langkah ${i + 2} →` : 'Selesai & Tutup';
+        }
+    };
+
     const show = i => {
+        activeStepIdx = i;
         seen.add(i);
+        saveReadItem('m4-proc', i);
         $('#proc-num').textContent = i + 1;
         $('#proc-title').textContent = PROC[i][0];
         $('#proc-desc').textContent = PROC[i][1];
@@ -2503,12 +2765,35 @@ const PROC_MOBILE_LABELS = ['APD', 'Area', 'Koordinasi', 'Operasional', 'Penutup
                 btnScen.classList.add('hint-pulse');
             }
         }
+        syncProcModal(i);
     };
     $$('button', wrap).forEach(b => b.addEventListener('click', () => show(+b.dataset.i)));
+    if (procModalTabs) {
+        $$('.m4p-modal-tab', procModalTabs).forEach(b => b.addEventListener('click', () => show(+b.dataset.i)));
+    }
+    if (procTrigger && procModal) {
+        procTrigger.addEventListener('click', () => {
+            show(activeStepIdx);
+            if (!procModal.open) procModal.showModal();
+        });
+        $('#m4p-modal-close')?.addEventListener('click', () => procModal.close());
+        procModal.addEventListener('click', e => { if (e.target === procModal) procModal.close(); });
+        if (procModalNext) {
+            procModalNext.addEventListener('click', () => {
+                if (activeStepIdx < PROC.length - 1) show(activeStepIdx + 1);
+                else procModal.close();
+            });
+        }
+    }
     const staDialog = $('#sta-dialog');
     const staOpen = $('#sta-open');
     const staClose = $('#sta-close');
     const staDone = $('#sta-done');
+    if (procModalSta && staDialog) {
+        procModalSta.addEventListener('click', () => {
+            if (!staDialog.open) staDialog.showModal();
+        });
+    }
     if (staDialog && staOpen && staClose && staDone) {
         const closeStaDialog = () => staDialog.close();
         staOpen.addEventListener('click', () => {
@@ -2529,35 +2814,84 @@ const PROC_MOBILE_LABELS = ['APD', 'Area', 'Koordinasi', 'Operasional', 'Penutup
         staDialog.addEventListener('close', () => staOpen.focus());
     }
     onEnter['scene-14'] = () => {
-        seen.clear();
+        getReadItems('m4-proc').forEach(n => { const idx = Number(n); if (idx >= 0 && idx < PROC.length) seen.add(idx); });
+        if ((progress[4] || []).includes('prosedur')) PROC.forEach((_, idx) => seen.add(idx));
         const btnScen = $('#btn-to-scenario');
-        if (btnScen) btnScen.disabled = !(progress[4] || []).includes('prosedur');
+        if (btnScen) btnScen.disabled = !(seen.size === PROC.length || (progress[4] || []).includes('prosedur'));
         show(0);
     };
+    show(0);
 })();
 
-const SCEN = {
-    A: { cls: 'bad', t: 'Berbahaya', d: 'Melintas tiba-tiba membuat operator tidak sempat melihat atau berhenti. Forklift punya blind spot dan jarak henti yang panjang, sehingga risiko tertabrak sangat tinggi.', s: 0 },
-    B: { cls: 'good', t: 'Tepat', d: 'Kontak mata memastikan operator melihat Anda. Menunggu tanda aman sebelum melintas adalah penerapan prinsip Stop–Think–Act.', s: 100 },
-    C: { cls: 'mid', t: 'Kurang tepat', d: 'Memanggil rekan tidak menjamin forklift berhenti, dan rekan Anda ikut terpapar bahaya. Komunikasi harus langsung dengan operator.', s: 40 }
-};
+(() => {
+    const simFrame = $('#m4-sim-frame');
+    if (!simFrame) return;
+    const btnFinish = $('#btn-sim-finish');
+    const statusBadge = $('#sim-status');
 
-$$('[data-scenario]').forEach(b => b.addEventListener('click', () => {
-    const r = SCEN[b.dataset.scenario];
-    saveQuizResult('m4', r.s === 100 ? 1 : 0, 1, r.cls === 'good');
-    $('#scenario-card').className = 'result-card m4r-card ' + r.cls;
-    $('#scenario-title').textContent = r.t; $('#scenario-desc').textContent = r.d; $('#scenario-score').textContent = `Skor: ${r.s}`;
-    $('#scenario-actions').innerHTML = r.cls === 'good'
-        ? '<button class="btn btn-success hint-pulse" type="button" id="sc-finish">Lanjut ke Kuis Formatif</button>'
-        : '<button class="btn btn-primary hint-pulse" type="button" id="sc-retry">Coba Lagi</button>';
-    const f = $('#sc-finish'), t = $('#sc-retry');
-    if (f) f.addEventListener('click', () => { mark(4, 'skenario'); goTo('scene-16q'); });
-    if (t) t.addEventListener('click', () => goTo('scene-15'));
-    goTo('scene-16');
-}));
+    const syncSimDone = done => {
+        if (btnFinish) {
+            btnFinish.disabled = !done;
+            btnFinish.classList.toggle('hint-pulse', done);
+        }
+        if (statusBadge) {
+            statusBadge.innerHTML = done ? '<span>&#10003; Skenario selesai</span>' : '<span>Skenario berjalan</span>';
+            statusBadge.classList.toggle('is-done', done);
+        }
+    };
+
+    onEnter['scene-15'] = () => {
+        const src = simFrame.dataset.src;
+        if (src && simFrame.getAttribute('src') !== src) {
+            simFrame.setAttribute('src', src);
+        }
+        syncSimDone((progress[4] || []).includes('skenario'));
+    };
+
+    window.addEventListener('message', event => {
+        const data = event && event.data;
+        if (!data || typeof data !== 'object') return;
+        if (data.type === 'K3_SKENARIO_COMPLETE') {
+            mark(4, 'skenario');
+            const prevHp = getSimStats().scenarioBestHp || 0;
+            updateSimStats({
+                scenarioDone: true,
+                scenarioBestHp: Math.max(prevHp, Number(data.hp) || 0)
+            });
+            syncSimDone(true);
+        } else if (data.type === 'K3_SKENARIO_EXIT') {
+            mark(4, 'skenario');
+            updateSimStats({ scenarioDone: true });
+            syncSimDone(true);
+            goTo('scene-16q');
+        }
+    });
+
+    window.addEventListener('pagehide', () => {
+        if (simFrame.getAttribute('src') !== 'about:blank') {
+            simFrame.setAttribute('src', 'about:blank');
+        }
+    });
+})();
 
 /* ---------- Reset ---------- */
-const bReset = $('#btn-reset'); if (bReset) bReset.addEventListener('click', () => { progress = {}; save(); renderMenu(); goTo('scene-01'); });
+const bReset = $('#btn-reset');
+if (bReset) {
+    bReset.addEventListener('click', () => {
+        progress = {};
+        quizResults = {};
+        readItems = {};
+        save();
+        try {
+            localStorage.removeItem(QUIZ_STORE);
+            localStorage.removeItem(READ_STORE);
+            localStorage.removeItem(SIM_STORE);
+        } catch (e) {}
+        renderMenu();
+        updateScoreUI();
+        goTo('scene-01');
+    });
+}
 
 /* ---------- Modul 2: Interaksi Pill Hazard vs Risk ---------- */
 const HVR_DATA = {
@@ -2594,6 +2928,7 @@ const hvrProgressText = document.getElementById('hvr-progress-text');
 const hvrProgressDots = document.querySelectorAll('#hvr-progress-dots span');
 const seenHvr = new Set(['hazard']);
 const hvrDialog = document.getElementById('hvr-dialog');
+const hvrDialogTag = document.getElementById('hvr-dialog-tag');
 const hvrDialogTitle = document.getElementById('hvr-dialog-title');
 const hvrDialogDesc = document.getElementById('hvr-dialog-desc');
 const hvrDialogExample = document.getElementById('hvr-dialog-example');
@@ -2616,7 +2951,8 @@ if (hvrTitle && hvrPills.length) {
             const keys = ['hazard', 'risk', 'formula'];
             hvrProgressDots.forEach((dot, idx) => dot.classList.toggle('done', seenHvr.has(keys[idx])));
             if (hvrDialog && hvrDialogTitle && hvrDialogDesc && hvrDialogExample &&
-                window.matchMedia('(max-width: 700px)').matches) {
+                window.matchMedia('(max-width: 760px)').matches) {
+                if (hvrDialogTag) hvrDialogTag.textContent = data.tag;
                 hvrDialogTitle.textContent = data.title;
                 hvrDialogDesc.textContent = data.desc;
                 hvrDialogExample.innerHTML = data.example;
@@ -2678,22 +3014,35 @@ if (initialHash && document.getElementById(initialHash) && document.getElementBy
     updateModuleZoom();
 })();
 
-/* ---------- Logika Audio Global & Tombol Suara ---------- */
+/* ---------- Logika Audio Global (Musik & SFX Terpisah via Modal Dialog) ---------- */
 (() => {
-    let soundOn = localStorage.getItem('k3_sound_on') !== 'false';
-    const storedVolume = parseFloat(localStorage.getItem('k3_sound_volume') || '0.25');
-    let soundVolume = Number.isFinite(storedVolume) ? Math.min(1, Math.max(0, storedVolume)) : 0.25;
+    const legacyOn = localStorage.getItem('k3_sound_on') !== 'false';
+    const clamp01 = (val, fallback) => {
+        const n = parseFloat(val);
+        return Number.isFinite(n) ? Math.min(1, Math.max(0, n)) : fallback;
+    };
+
+    let musicOn = localStorage.getItem('k3_music_on') !== null
+        ? localStorage.getItem('k3_music_on') !== 'false'
+        : legacyOn;
+    let musicVol = clamp01(localStorage.getItem('k3_music_volume') ?? localStorage.getItem('k3_sound_volume'), 0.25);
+
+    let sfxOn = localStorage.getItem('k3_sfx_on') !== null
+        ? localStorage.getItem('k3_sfx_on') !== 'false'
+        : legacyOn;
+    let sfxVol = clamp01(localStorage.getItem('k3_sfx_volume'), 0.5);
+
     let audioCtx = null;
-    let masterGain = null;
+    let sfxGain = null;
 
     function getAudioCtx() {
         const Ctx = window.AudioContext || window.webkitAudioContext;
         if (!Ctx) return null;
         if (!audioCtx) {
             audioCtx = new Ctx();
-            masterGain = audioCtx.createGain();
-            masterGain.gain.value = soundVolume;
-            masterGain.connect(audioCtx.destination);
+            sfxGain = audioCtx.createGain();
+            sfxGain.gain.value = sfxVol;
+            sfxGain.connect(audioCtx.destination);
         }
         return audioCtx;
     }
@@ -2721,7 +3070,7 @@ if (initialHash && document.getElementById(initialHash) && document.getElementBy
 
         osc.connect(gain);
         overtone.connect(gain);
-        gain.connect(masterGain || ctx.destination);
+        gain.connect(sfxGain || ctx.destination);
 
         osc.start(now);
         overtone.start(now);
@@ -2730,7 +3079,7 @@ if (initialHash && document.getElementById(initialHash) && document.getElementBy
     }
 
     function playButtonSound(variant = 'default') {
-        if (!soundOn) return;
+        if (!sfxOn || sfxVol <= 0) return;
         try {
             const ctx = getAudioCtx();
             if (!ctx) return;
@@ -2745,106 +3094,173 @@ if (initialHash && document.getElementById(initialHash) && document.getElementBy
     document.addEventListener('pointerdown', (e) => {
         const btn = e.target.closest('button, .btn, summary, .choice, .pick, .risk-col, .m2i-step, .m2i-method-card, .m3a-card, .practice-card, .hvr-pill, .hs, .control-topic, .quiz-opt');
         if (!btn || btn.disabled) return;
-        if (btn.classList.contains('btn-sound') || btn.classList.contains('sound-mute-toggle')) return;
+        if (btn.classList.contains('sound-toggle-btn')) return;
         const isPrimary = btn.classList.contains('btn-primary') || btn.classList.contains('practice-go') || btn.classList.contains('m2i-modal-ok');
         const isBack = btn.classList.contains('btn-secondary') || btn.classList.contains('btn-ghost');
         playButtonSound(isPrimary ? 'primary' : (isBack ? 'back' : 'default'));
     }, true);
 
     const bgm = document.getElementById('bgm-player');
-    if (!bgm) return;
+    const soundButtons = Array.from(document.querySelectorAll('.btn-sound'));
+    if (!soundButtons.length) return;
 
-    const soundControls = [];
-    document.querySelectorAll('.btn-sound').forEach(button => {
-        const wrapper = document.createElement('div');
-        wrapper.className = 'sound-control';
-        button.parentNode.insertBefore(wrapper, button);
-        wrapper.appendChild(button);
+    const dialog = document.createElement('dialog');
+    dialog.id = 'k3-sound-dialog';
+    dialog.className = 'sound-modal';
+    dialog.setAttribute('aria-labelledby', 'k3-sound-title');
+    dialog.innerHTML = `
+        <div class="sound-modal-inner">
+            <div class="sound-modal-head">
+                <div>
+                    <span class="sound-modal-eyebrow">Pengaturan Audio</span>
+                    <h2 id="k3-sound-title">Musik &amp; Efek Suara</h2>
+                </div>
+                <button class="sound-modal-close" type="button" aria-label="Tutup pengaturan audio">&times;</button>
+            </div>
 
-        const panel = document.createElement('div');
-        panel.className = 'sound-volume-panel';
+            <div class="sound-row" data-channel="music">
+                <div class="sound-row-top">
+                    <div class="sound-row-label">
+                        <strong>Musik Latar (BGM)</strong>
+                        <small>Musik pengiring selama belajar</small>
+                    </div>
+                    <button class="sound-toggle-btn" id="toggle-music" type="button" aria-pressed="true">Aktif</button>
+                </div>
+                <div class="sound-row-slider">
+                    <input id="slider-music" class="sound-slider" type="range" min="0" max="100" step="1" aria-label="Volume musik latar">
+                    <output id="val-music" class="sound-val">25%</output>
+                </div>
+            </div>
 
-        const muteButton = document.createElement('button');
-        muteButton.className = 'sound-mute-toggle';
-        muteButton.type = 'button';
+            <div class="sound-row" data-channel="sfx">
+                <div class="sound-row-top">
+                    <div class="sound-row-label">
+                        <strong>Efek Suara (SFX)</strong>
+                        <small>Suara klik tombol &amp; interaksi</small>
+                    </div>
+                    <button class="sound-toggle-btn" id="toggle-sfx" type="button" aria-pressed="true">Aktif</button>
+                </div>
+                <div class="sound-row-slider">
+                    <input id="slider-sfx" class="sound-slider" type="range" min="0" max="100" step="1" aria-label="Volume efek suara">
+                    <output id="val-sfx" class="sound-val">50%</output>
+                </div>
+            </div>
 
-        const slider = document.createElement('input');
-        slider.className = 'sound-volume-slider';
-        slider.type = 'range';
-        slider.min = '0';
-        slider.max = '100';
-        slider.step = '1';
-        slider.setAttribute('aria-label', 'Volume suara');
+            <div class="sound-modal-foot">
+                <button class="btn btn-primary sound-modal-done" type="button">Selesai</button>
+            </div>
+        </div>
+    `;
+    document.body.appendChild(dialog);
 
-        const value = document.createElement('output');
-        value.className = 'sound-volume-value';
+    const toggleMusicBtn = dialog.querySelector('#toggle-music');
+    const sliderMusic = dialog.querySelector('#slider-music');
+    const valMusic = dialog.querySelector('#val-music');
+    const toggleSfxBtn = dialog.querySelector('#toggle-sfx');
+    const sliderSfx = dialog.querySelector('#slider-sfx');
+    const valSfx = dialog.querySelector('#val-sfx');
+    const closeBtn = dialog.querySelector('.sound-modal-close');
+    const doneBtn = dialog.querySelector('.sound-modal-done');
 
-        panel.append(muteButton, slider, value);
-        wrapper.appendChild(panel);
-        soundControls.push({ button, wrapper, muteButton, slider, value });
+    function syncUI() {
+        const mPct = Math.round(musicVol * 100);
+        const sPct = Math.round(sfxVol * 100);
+        const anyOn = (musicOn && mPct > 0) || (sfxOn && sPct > 0);
 
-        slider.addEventListener('input', () => {
-            setSoundVolume(Number(slider.value) / 100);
+        soundButtons.forEach(btn => {
+            btn.textContent = anyOn ? '🔊' : '🔇';
+            btn.title = 'Pengaturan Audio (Musik & SFX)';
+            btn.setAttribute('aria-label', 'Pengaturan Audio (Musik & SFX)');
+            btn.setAttribute('aria-haspopup', 'dialog');
         });
+
+        toggleMusicBtn.textContent = musicOn ? 'Aktif' : 'Mati';
+        toggleMusicBtn.classList.toggle('is-on', musicOn);
+        toggleMusicBtn.setAttribute('aria-pressed', String(musicOn));
+        sliderMusic.value = String(mPct);
+        sliderMusic.disabled = !musicOn;
+        valMusic.textContent = `${mPct}%`;
+
+        toggleSfxBtn.textContent = sfxOn ? 'Aktif' : 'Mati';
+        toggleSfxBtn.classList.toggle('is-on', sfxOn);
+        toggleSfxBtn.setAttribute('aria-pressed', String(sfxOn));
+        sliderSfx.value = String(sPct);
+        sliderSfx.disabled = !sfxOn;
+        valSfx.textContent = `${sPct}%`;
+    }
+
+    function applyMusic() {
+        localStorage.setItem('k3_music_on', String(musicOn));
+        localStorage.setItem('k3_music_volume', String(musicVol));
+        if (bgm) {
+            bgm.volume = musicVol;
+            if (musicOn && musicVol > 0) {
+                const savedTime = parseFloat(localStorage.getItem('k3_bgm_time') || '0');
+                if (!isNaN(savedTime) && Math.abs(bgm.currentTime - savedTime) > 2) {
+                    bgm.currentTime = savedTime;
+                }
+                bgm.play().catch(() => {});
+            } else {
+                bgm.pause();
+            }
+        }
+        syncUI();
+    }
+
+    function applySfx() {
+        localStorage.setItem('k3_sfx_on', String(sfxOn));
+        localStorage.setItem('k3_sfx_volume', String(sfxVol));
+        if (sfxGain && audioCtx) {
+            sfxGain.gain.setTargetAtTime(sfxVol, audioCtx.currentTime, 0.02);
+        }
+        syncUI();
+    }
+
+    toggleMusicBtn.addEventListener('click', () => {
+        musicOn = !musicOn;
+        applyMusic();
+        if (sfxOn) playButtonSound('default');
     });
 
-    function setSoundVolume(volume) {
-        if (!Number.isFinite(volume)) return;
-        soundVolume = Math.min(1, Math.max(0, volume));
-        localStorage.setItem('k3_sound_volume', String(soundVolume));
-        bgm.volume = soundVolume;
-        document.querySelectorAll('video').forEach(video => {
-            video.volume = soundVolume;
-        });
-        if (masterGain && audioCtx) {
-            masterGain.gain.setTargetAtTime(soundVolume, audioCtx.currentTime, 0.02);
+    sliderMusic.addEventListener('input', () => {
+        musicVol = Number(sliderMusic.value) / 100;
+        if (!musicOn && musicVol > 0) musicOn = true;
+        applyMusic();
+    });
+
+    toggleSfxBtn.addEventListener('click', () => {
+        sfxOn = !sfxOn;
+        applySfx();
+        if (sfxOn) playButtonSound('primary');
+    });
+
+    sliderSfx.addEventListener('input', () => {
+        sfxVol = Number(sliderSfx.value) / 100;
+        if (!sfxOn && sfxVol > 0) sfxOn = true;
+        applySfx();
+    });
+
+    sliderSfx.addEventListener('change', () => {
+        if (sfxOn) playButtonSound('default');
+    });
+
+    const closeModal = () => { if (dialog.open) dialog.close(); };
+    closeBtn.addEventListener('click', closeModal);
+    doneBtn.addEventListener('click', closeModal);
+    dialog.addEventListener('click', e => {
+        if (e.target === dialog) closeModal();
+    });
+
+    document.addEventListener('click', (e) => {
+        const btnSound = e.target.closest('.btn-sound');
+        if (btnSound) {
+            if (!dialog.open) dialog.showModal();
+            return;
         }
-        updateSoundUI();
-    }
-
-    function closeSoundControls() {
-        soundControls.forEach(control => {
-            control.wrapper.classList.remove('is-open');
-        });
-        updateSoundUI();
-    }
-
-    function updateSoundUI() {
-        soundControls.forEach(control => {
-            const percentage = Math.round(soundVolume * 100);
-            control.button.textContent = soundOn ? '🔊' : '🔇';
-            control.button.setAttribute('aria-label', 'Pengatur volume suara');
-            control.button.setAttribute('aria-expanded', String(control.wrapper.classList.contains('is-open')));
-            control.button.title = 'Pengatur volume suara';
-            control.muteButton.textContent = soundOn ? '🔊' : '🔇';
-            control.muteButton.setAttribute('aria-label', soundOn ? 'Matikan suara' : 'Nyalakan suara');
-            control.muteButton.setAttribute('aria-pressed', String(!soundOn));
-            control.slider.value = String(percentage);
-            control.value.textContent = `${percentage}%`;
-        });
-    }
-
-    function playBGM() {
-        if (soundOn) {
-            const savedTime = parseFloat(localStorage.getItem('k3_bgm_time') || '0');
-            if (!isNaN(savedTime) && Math.abs(bgm.currentTime - savedTime) > 2) {
-                bgm.currentTime = savedTime;
-            }
-            bgm.play().catch(() => {});
-        } else {
-            bgm.pause();
+        if (bgm && musicOn && musicVol > 0 && bgm.paused) {
+            applyMusic();
         }
-        updateSoundUI();
-    }
-
-    function setSoundEnabled(enabled) {
-        soundOn = enabled;
-        localStorage.setItem('k3_sound_on', String(soundOn));
-        document.querySelectorAll('video').forEach(video => {
-            video.muted = !soundOn;
-        });
-        playBGM();
-    }
+    });
 
     window.addEventListener('beforeunload', () => {
         if (bgm && !bgm.paused) {
@@ -2852,39 +3268,179 @@ if (initialHash && document.getElementById(initialHash) && document.getElementBy
         }
     });
 
-    document.addEventListener('click', (e) => {
-        const btnSound = e.target.closest('.btn-sound');
-        if (btnSound) {
-            const control = soundControls.find(item => item.button === btnSound);
-            const shouldOpen = !control.wrapper.classList.contains('is-open');
-            closeSoundControls();
-            if (shouldOpen) control.wrapper.classList.add('is-open');
-            updateSoundUI();
-            return;
-        }
-        const muteButton = e.target.closest('.sound-mute-toggle');
-        if (muteButton) {
-            setSoundEnabled(!soundOn);
-            return;
-        }
-        if (!e.target.closest('.sound-control')) closeSoundControls();
-        if (soundOn && bgm.paused) {
-            playBGM();
-        }
+    applySfx();
+    applyMusic();
+})();
+
+/* ---------- Carousel Navigasi Tab Mobile Gaya YouTube (.mod-tabs) ---------- */
+(() => {
+    const navs = Array.from(document.querySelectorAll('nav.mod-tabs'));
+    if (!navs.length) return;
+
+    const chevronLeft = '<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="15 18 9 12 15 6"/></svg>';
+    const chevronRight = '<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="9 18 15 12 9 6"/></svg>';
+
+    const controllers = [];
+
+    navs.forEach(nav => {
+        if (nav.parentElement && nav.parentElement.classList.contains('mod-tabs-shell')) return;
+        const shell = document.createElement('div');
+        shell.className = 'mod-tabs-shell';
+        nav.parentNode.insertBefore(shell, nav);
+
+        const prevBtn = document.createElement('button');
+        prevBtn.type = 'button';
+        prevBtn.className = 'mod-tabs-arrow is-prev';
+        prevBtn.setAttribute('aria-label', 'Geser navigasi ke kiri');
+        prevBtn.innerHTML = chevronLeft;
+
+        const nextBtn = document.createElement('button');
+        nextBtn.type = 'button';
+        nextBtn.className = 'mod-tabs-arrow is-next';
+        nextBtn.setAttribute('aria-label', 'Geser navigasi ke kanan');
+        nextBtn.innerHTML = chevronRight;
+
+        shell.append(prevBtn, nav, nextBtn);
+
+        const tabs = Array.from(nav.querySelectorAll('.mod-tab'));
+        const maxStart = Math.max(0, tabs.length - 2);
+        let startIndex = 0;
+
+        const syncArrows = () => {
+            const isMobile = window.matchMedia('(max-width: 900px)').matches;
+            const hasOverflow = isMobile && maxStart > 0;
+            prevBtn.classList.toggle('is-hidden', !hasOverflow || startIndex <= 0);
+            nextBtn.classList.toggle('is-hidden', !hasOverflow || startIndex >= maxStart);
+        };
+
+        const goStart = (idx, instant = false) => {
+            startIndex = Math.max(0, Math.min(maxStart, idx));
+            if (window.matchMedia('(max-width: 900px)').matches && nav.clientWidth > 0 && tabs.length) {
+                const baseLeft = tabs[0].offsetLeft;
+                const targetTab = tabs[startIndex];
+                const targetLeft = targetTab ? Math.max(0, targetTab.offsetLeft - baseLeft) : 0;
+                if (instant) nav.scrollLeft = targetLeft;
+                else nav.scrollTo({ left: targetLeft, behavior: 'smooth' });
+            } else {
+                nav.scrollLeft = 0;
+            }
+            syncArrows();
+        };
+
+        const centerActive = (instant = false) => {
+            const activeIdx = tabs.findIndex(t => t.getAttribute('aria-current') === 'page' || t.classList.contains('is-active'));
+            const nextStart = activeIdx >= 0 ? Math.min(activeIdx, maxStart) : 0;
+            goStart(nextStart, instant);
+        };
+
+        prevBtn.addEventListener('click', () => goStart(startIndex - 2));
+        nextBtn.addEventListener('click', () => goStart(startIndex + 2));
+
+        controllers.push({ nav, syncArrows, centerActive, goStart, getStart: () => startIndex });
     });
 
-    document.addEventListener('keydown', e => {
-        if (e.key !== 'Escape') return;
-        const openedControl = soundControls.find(control => control.wrapper.classList.contains('is-open'));
-        if (!openedControl) return;
-        closeSoundControls();
-        openedControl.button.focus();
+    const refreshAll = (instant = false) => {
+        controllers.forEach(c => c.centerActive(instant));
+    };
+
+    window.addEventListener('resize', () => {
+        controllers.forEach(c => c.goStart(c.getStart(), true));
+    });
+    document.addEventListener('click', e => {
+        const goEl = e.target.closest('[data-go]');
+        if (!goEl) return;
+        const clickedTab = e.target.closest('.mod-tab');
+        if (clickedTab) {
+            const srcNav = clickedTab.closest('nav.mod-tabs');
+            const srcCtrl = controllers.find(c => c.nav === srcNav);
+            const preservedStart = srcCtrl ? srcCtrl.getStart() : 0;
+            window.requestAnimationFrame(() => {
+                controllers.forEach(c => c.goStart(preservedStart, true));
+            });
+            return;
+        }
+        window.requestAnimationFrame(() => refreshAll(true));
     });
 
-    setSoundVolume(soundVolume);
-    document.querySelectorAll('video').forEach(video => {
-        video.muted = !soundOn;
+    window.requestAnimationFrame(() => refreshAll(true));
+})();
+
+/* ---------- Modal Materi Mobile untuk Modul 1 Hal 3-4, Modul 2 Hal 6, Modul 3 Hal 1 ---------- */
+(() => {
+    const hasModalScenes = document.getElementById('scene-04')
+        || document.getElementById('scene-04b')
+        || document.getElementById('scene-11')
+        || document.getElementById('scene-12');
+    if (!hasModalScenes) return;
+
+    const modal = document.createElement('dialog');
+    modal.id = 'm1-law-modal';
+    modal.className = 'm1-law-modal';
+    modal.setAttribute('aria-label', 'Detail materi K3');
+    modal.innerHTML = `
+        <div class="m1-law-modal-inner">
+            <button class="m1-law-modal-close" type="button" aria-label="Tutup materi">&times;</button>
+            <div class="m1-law-modal-body" id="m1-law-modal-body"></div>
+            <div class="m1-law-modal-foot">
+                <button class="btn btn-primary m1-law-modal-ok" type="button">Saya Mengerti</button>
+            </div>
+        </div>
+    `;
+    document.body.appendChild(modal);
+
+    const bodyEl = modal.querySelector('#m1-law-modal-body');
+    const closeModal = () => { if (modal.open) modal.close(); };
+    modal.querySelector('.m1-law-modal-close').addEventListener('click', closeModal);
+    modal.querySelector('.m1-law-modal-ok').addEventListener('click', closeModal);
+    modal.addEventListener('click', e => { if (e.target === modal) closeModal(); });
+
+    document.addEventListener('click', e => {
+        if (!window.matchMedia('(max-width: 760px)').matches) return;
+        const lawBtn = e.target.closest('#scene-04 .m1-law-step, #scene-04b .m1-law-step');
+        if (lawBtn) {
+            const scene = lawBtn.closest('.scene');
+            const detail = scene ? scene.querySelector('.m1-law-detail') : null;
+            if (!detail) return;
+            window.requestAnimationFrame(() => {
+                bodyEl.innerHTML = detail.innerHTML;
+                if (!modal.open) modal.showModal();
+            });
+            return;
+        }
+        const reportBtn = e.target.closest('#scene-11 #near-report-steps button[data-report-step]');
+        if (reportBtn) {
+            const detail = document.getElementById('near-report-panel');
+            if (!detail) return;
+            window.requestAnimationFrame(() => {
+                bodyEl.innerHTML = detail.innerHTML;
+                if (!modal.open) modal.showModal();
+            });
+            return;
+        }
+        const apdBtn = e.target.closest('#scene-12 .m3a-card');
+        if (apdBtn) {
+            const detail = document.getElementById('apd-detail');
+            if (!detail) return;
+            window.requestAnimationFrame(() => {
+                const iconHtml = document.getElementById('apd-detail-icon')?.innerHTML || '';
+                const tagText = document.getElementById('apd-detail-tag')?.textContent || 'APD Wajib';
+                const titleText = document.getElementById('apd-detail-title')?.textContent || '';
+                const descText = document.getElementById('apd-detail-desc')?.textContent || '';
+                const tipEl = document.getElementById('apd-detail-tip');
+                const tipHtml = tipEl && !tipEl.hidden ? tipEl.innerHTML : '';
+                bodyEl.innerHTML = `
+                    <div class="m2-report-detail-head">
+                        <span class="m3a-modal-icon" aria-hidden="true">${iconHtml}</span>
+                        <div>
+                            <span class="m2i-stage-tag">${tagText}</span>
+                            <h2>${titleText}</h2>
+                        </div>
+                    </div>
+                    <p>${descText}</p>
+                    ${tipHtml ? `<div class="m2-report-example">${tipHtml}</div>` : ''}
+                `;
+                if (!modal.open) modal.showModal();
+            });
+        }
     });
-    updateSoundUI();
-    playBGM();
 })();
