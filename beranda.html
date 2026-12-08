@@ -19,12 +19,14 @@
         <span class="crumb">Pilih Modul Belajar</span>
         <div class="app-nav">
             <button class="btn btn-ghost btn-sound" id="btn-sound" type="button" title="Suara On/Off" aria-label="Suara On/Off">🔊</button>
-            <button class="btn btn-primary btn-sim-nav" type="button" data-go="scene-game">Simulasi K3 Walk</button>
         </div>
     </header>
     <div class="page">
-        <h1>Pilih Modul Belajar</h1>
-        <p class="lead">Selamat datang, <strong id="greeting-user-name" style="color:var(--navy)">Pekerja</strong>! <button type="button" id="btn-edit-profile" style="background:none; border:none; color:var(--blue); font-size:13px; font-weight:700; cursor:pointer; text-decoration:underline; padding:0 4px;" title="Ubah Nama/ID">(Ubah Profil)</button><br>Selesaikan keempat modul secara berurutan untuk membuka Kuis Akhir. Simulasi K3 Walk dapat dimainkan kapan saja.</p>
+        <div class="beranda-head">
+            <div class="beranda-eyebrow">Beranda Pembelajaran &middot; K3 Bongkar Muat</div>
+            <h1>Pilih Modul Belajar</h1>
+            <p class="lead">Selamat datang, <strong id="greeting-user-name">Pekerja</strong> <button type="button" id="btn-edit-profile" class="profile-chip-btn" title="Ubah Nama/ID">Ubah Profil</button><span class="lead-break"></span>Selesaikan keempat modul secara berurutan untuk membuka Kuis Akhir. Simulasi K3 Walk dapat dimainkan kapan saja.</p>
+        </div>
 
         <div class="module-grid">
             <article class="module-card" data-module="1">
@@ -84,6 +86,16 @@
                 <div class="bar"><span id="overall-fill"></span></div>
             </div>
             <button class="btn btn-primary" type="button" id="btn-final" data-go="scene-18" disabled>Kuis Akhir (terkunci)</button>
+            <button class="btn btn-sim-cta" type="button" id="btn-sim-home" data-go="scene-game" title="Mulai Simulasi Interaktif K3 Walk">
+                <span class="sim-cta-icon" aria-hidden="true">
+                    <svg viewBox="0 0 24 24" width="16" height="16" fill="currentColor"><path d="M8 5.14v13.72a1 1 0 0 0 1.52.85l10.86-6.86a1 1 0 0 0 0-1.7L9.52 4.29A1 1 0 0 0 8 5.14Z"/></svg>
+                </span>
+                <span class="sim-cta-text">
+                    <strong>Simulasi K3 Walk</strong>
+                    <small>Interaktif &middot; Main Kapan Saja</small>
+                </span>
+                
+            </button>
         </div>
 
         <div class="sim-card">
