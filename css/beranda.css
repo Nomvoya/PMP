@@ -825,7 +825,7 @@
     position: relative;
 }
 .cert-org {
-    font-family: 'Fredoka', 'Nunito', system-ui, sans-serif;
+    font-family: 'Nunito', system-ui, sans-serif;
     font-size: 16px;
     font-weight: 800;
     color: #1a365d;
@@ -833,7 +833,7 @@
     text-transform: uppercase;
 }
 .cert-title {
-    font-family: 'Fredoka', 'Nunito', system-ui, sans-serif;
+    font-family: 'Nunito', system-ui, sans-serif;
     font-size: 26px;
     font-weight: 900;
     color: #f58b22;
@@ -848,7 +848,7 @@
     font-style: italic;
 }
 .cert-name {
-    font-family: 'Fredoka', 'Nunito', system-ui, sans-serif;
+    font-family: 'Nunito', system-ui, sans-serif;
     font-size: 28px;
     font-weight: 800;
     color: #1a365d;
@@ -1284,7 +1284,7 @@
 #scene-17 .m2i-top-header h1 {
     margin: 0;
     color: #203d70;
-    font-family: "Fredoka", "Nunito", sans-serif;
+    font-family: "Nunito", sans-serif;
     font-size: clamp(24px, 2.2vw, 30px);
     line-height: 1.15;
 }
@@ -1361,7 +1361,7 @@
     }
 #scene-17 .s17-kpi strong {
         color: #203d70;
-        font-family: "Fredoka", "Nunito", sans-serif;
+        font-family: "Nunito", sans-serif;
         font-size: 22px;
     }
 #scene-17 .s17-kpi span {
@@ -1398,7 +1398,7 @@
 #scene-17 .s17-card-head h2 {
         margin: 0;
         color: #203d70;
-        font-family: "Fredoka", "Nunito", sans-serif;
+        font-family: "Nunito", sans-serif;
         font-size: 16px;
     }
 #scene-17 .s17-pill {
@@ -1563,7 +1563,7 @@
         flex: 0 0 auto;
         margin: 0 !important;
         color: #162b50 !important;
-        font-family: "Fredoka", "Nunito", sans-serif;
+        font-family: "Nunito", sans-serif;
         font-size: clamp(22px, 2vw, 28px) !important;
         line-height: 1.15;
     }
@@ -1621,5 +1621,322 @@
         margin: auto 0 0 !important;
         padding: 0 !important;
         align-items: center !important;
+    }
+}
+
+/* =====================================================================
+   CTA SIMULASI K3 WALK DI BERANDA (AFFORDANCE & SIGNIFIER PROFESIONAL)
+   ===================================================================== */
+@keyframes sim-cta-halo {
+    0%, 100% { box-shadow: 0 4px 0 #b85d08, 0 0 0 0 rgba(245, 139, 34, 0.38); }
+    55% { box-shadow: 0 4px 0 #b85d08, 0 0 0 7px rgba(245, 139, 34, 0); }
+}
+
+#scene-02 .home-footer #btn-sim-home.btn-sim-cta {
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+    flex: 0 0 auto;
+    min-height: 46px;
+    padding: 6px 14px 6px 10px;
+    border: 2px solid #e07610;
+    border-bottom-width: 2px;
+    border-radius: 14px;
+    background: linear-gradient(180deg, #ff9d3b 0%, #f58b22 100%);
+    color: #fff;
+    text-align: left;
+    white-space: nowrap;
+    cursor: pointer;
+    box-shadow: 0 4px 0 #b85d08;
+    animation: sim-cta-halo 2.8s infinite ease-out;
+    transition: transform 0.14s ease, filter 0.14s ease, box-shadow 0.14s ease;
+}
+
+#scene-02 .home-footer #btn-sim-home.btn-sim-cta:hover {
+    filter: brightness(1.05);
+    transform: translateY(-2px);
+    box-shadow: 0 6px 0 #b85d08, 0 10px 20px -6px rgba(245, 139, 34, 0.45);
+}
+
+#scene-02 .home-footer #btn-sim-home.btn-sim-cta:active {
+    transform: translateY(2px);
+    box-shadow: 0 2px 0 #b85d08;
+}
+
+#scene-02 .home-footer #btn-sim-home.btn-sim-cta:focus-visible {
+    outline: 3px solid var(--navy);
+    outline-offset: 3px;
+}
+
+#scene-02 .sim-cta-icon {
+    width: 30px;
+    height: 30px;
+    flex: 0 0 30px;
+    border-radius: 10px;
+    background: rgba(255, 255, 255, 0.22);
+    border: 1.5px solid rgba(255, 255, 255, 0.45);
+    display: grid;
+    place-items: center;
+    color: #fff;
+}
+
+#scene-02 .sim-cta-text {
+    display: flex;
+    flex-direction: column;
+    line-height: 1.15;
+}
+
+#scene-02 .sim-cta-text strong {
+    font-family: "Nunito", sans-serif;
+    font-size: 14.5px;
+    font-weight: 700;
+    letter-spacing: 0.01em;
+    color: #fff;
+}
+
+#scene-02 .sim-cta-text small {
+    font-size: 10.5px;
+    font-weight: 800;
+    color: rgba(255, 255, 255, 0.92);
+    letter-spacing: 0.02em;
+}
+
+#scene-02 .sim-cta-arrow {
+    font-size: 16px;
+    font-weight: 900;
+    margin-left: 2px;
+    transition: transform 0.16s ease;
+}
+
+#scene-02 .home-footer #btn-sim-home.btn-sim-cta:hover .sim-cta-arrow {
+    transform: translateX(3px);
+}
+
+@media (max-width: 700px) {
+    /* Mobile sudah menampilkan .sim-card khusus di bawah .home-footer */
+    #scene-02 .home-footer #btn-sim-home.btn-sim-cta {
+        display: none !important;
+    }
+
+    #scene-02 .sim-card .btn {
+        background: linear-gradient(180deg, #ff9d3b 0%, #f58b22 100%) !important;
+        border-color: #e07610 !important;
+        color: #fff !important;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    #scene-02 .home-footer #btn-sim-home.btn-sim-cta {
+        animation: none !important;
+    }
+}
+
+/* =====================================================================
+   PENYELARASAN VISUAL BERANDA DESKTOP DENGAN SISTEM .mod-* (LAYOUT TETAP)
+   Mobile 4-kuadran (<= 700px) tidak diubah.
+   ===================================================================== */
+#scene-02 .beranda-eyebrow {
+    display: none;
+}
+
+#scene-02 .lead-break {
+    display: block;
+    height: 2px;
+}
+
+#scene-02 .profile-chip-btn {
+    display: inline-flex;
+    align-items: center;
+    margin-left: 6px;
+    padding: 2px 10px;
+    border: 1.5px solid #cbd6e1;
+    border-radius: 999px;
+    background: #fff;
+    color: #3262ad;
+    font-size: 12px;
+    font-weight: 800;
+    cursor: pointer;
+    vertical-align: middle;
+    transition: border-color 0.15s ease, background-color 0.15s ease, color 0.15s ease;
+}
+
+#scene-02 .profile-chip-btn:hover {
+    border-color: #3262ad;
+    background: #eef3fb;
+    color: #203d70;
+}
+
+@media (min-width: 701px) {
+    #scene-02 .page {
+        max-width: 1140px !important;
+        padding: 18px 28px 22px !important;
+        gap: clamp(14px, 2vh, 20px) !important;
+    }
+
+    #scene-02 .beranda-head {
+        flex: 0 0 auto;
+    }
+
+    #scene-02 .beranda-eyebrow {
+        display: block;
+        margin: 0 0 3px;
+        color: #3262ad;
+        font-size: 12px;
+        font-weight: 900;
+        letter-spacing: 0.08em;
+        text-transform: uppercase;
+        line-height: 1.2;
+    }
+
+    #scene-02 .beranda-head h1 {
+        margin: 0;
+        color: #203d70;
+        font-family: "Nunito", sans-serif;
+        font-size: clamp(25px, 2.2vw, 31px);
+        font-weight: 700;
+        line-height: 1.15;
+    }
+
+    #scene-02 .beranda-head .lead {
+        margin: 5px 0 0;
+        color: #5b6b82;
+        font-size: 14px;
+        font-weight: 600;
+        line-height: 1.45;
+        max-width: none;
+    }
+
+    #scene-02 .beranda-head .lead strong {
+        color: #203d70;
+        font-weight: 800;
+    }
+
+    /* Kartu Modul Desktop: selaras 100% dengan .mod-card (border 2px + lip 4px, tanpa double shadow) */
+    #scene-02 .module-card {
+        border: 2px solid #cbd6e1 !important;
+        border-bottom-width: 4px !important;
+        border-radius: 18px !important;
+        background: #fff !important;
+        box-shadow: none !important;
+        transition: transform 0.15s ease, border-color 0.16s ease, background-color 0.16s ease;
+    }
+
+    #scene-02 .module-card:hover {
+        border-color: #3262ad !important;
+        transform: translateY(-2px);
+    }
+
+    #scene-02 .module-body .eyebrow {
+        display: inline-block;
+        width: fit-content;
+        padding: 2px 9px;
+        margin-bottom: 6px;
+        border-radius: 999px;
+        background: #eef3fb;
+        color: #3262ad;
+        font-size: 11px;
+        font-weight: 900;
+        letter-spacing: 0.06em;
+        text-transform: uppercase;
+    }
+
+    #scene-02 .module-body h2 {
+        color: #203d70;
+        font-family: "Nunito", sans-serif;
+        font-weight: 700;
+    }
+
+    #scene-02 .module-card .bar {
+        background: #e6edf6;
+        border-radius: 999px;
+    }
+
+    #scene-02 .module-card .bar > span {
+        background: #2f9a56;
+    }
+
+    #scene-02 .module-card .btn {
+        border: 2px solid #cbd6e1;
+        border-bottom: 4px solid #b5c3d3;
+        border-radius: 12px !important;
+        background: #fff;
+        color: #203d70;
+        font-weight: 800;
+        transition: transform 0.14s ease, border-color 0.15s ease, background-color 0.15s ease, color 0.15s ease;
+    }
+
+    #scene-02 .module-card .btn:hover:not(:disabled) {
+        border-color: #2f63b8;
+        border-bottom-color: #203d70;
+        background: #2f63b8;
+        color: #fff;
+        transform: translateY(-1px);
+    }
+
+    #scene-02 .module-card .btn:disabled {
+        border-color: #dde2ea;
+        border-bottom-color: #c5ccd8;
+        background: #eef2f7;
+        color: #8c99ad;
+    }
+
+    /* Bar Bawah (.home-footer): selaras dengan .mod-card & tombol .mod-footer */
+    #scene-02 .home-footer {
+        border: 2px solid #cbd6e1 !important;
+        border-bottom-width: 4px !important;
+        border-radius: 18px !important;
+        background: #fff !important;
+        box-shadow: none !important;
+        padding: 12px 16px !important;
+        gap: 12px !important;
+    }
+
+    #scene-02 .home-footer #btn-map {
+        height: 42px;
+        min-height: 42px;
+        padding: 0 18px;
+        border: 2px solid #cbd6e1;
+        border-bottom: 4px solid #b5c3d3;
+        border-radius: 12px !important;
+        background: #fff;
+        color: #203d70;
+        font-weight: 800;
+    }
+
+    #scene-02 .home-footer #btn-map:hover {
+        border-color: #3262ad;
+        border-bottom-color: #203d70;
+        background: #f2f6fc;
+    }
+
+    #scene-02 .home-footer #btn-final {
+        height: 42px;
+        min-height: 42px;
+        padding: 0 18px;
+        border: 2px solid #2f63b8;
+        border-bottom: 4px solid #203d70;
+        border-radius: 12px !important;
+        background: #2f63b8;
+        color: #fff;
+        font-weight: 800;
+    }
+
+    #scene-02 .home-footer #btn-final:disabled {
+        border-color: #dde2ea;
+        border-bottom-color: #c5ccd8;
+        background: #dde2ea;
+        color: #7b8799;
+    }
+}
+
+@media (max-width: 700px) {
+    #scene-02 .beranda-head > .lead {
+        display: none !important;
+    }
+
+    #scene-02 .beranda-head > h1 {
+        margin: 0 !important;
+        font-size: 21px !important;
+        line-height: 1.2;
     }
 }
