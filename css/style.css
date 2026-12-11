@@ -3378,6 +3378,249 @@ body .app-bar .score-trophy-icon {
 }@keyframes devSauronGlow {
     0% { box-shadow: 0 0 14px rgba(245, 110, 20, 0.42), 0 0 0 2px rgba(255, 186, 82, 0.28); }
     100% { box-shadow: 0 0 24px rgba(235, 74, 18, 0.72), 0 0 0 2px rgba(255, 198, 96, 0.52); }
+}
+
+/* Switcher & Tampilan Best Contributor di Dalam Modal Pengembang */
+#developers-dialog .dev-eyebrow {
+    display: inline-block;
+    margin-bottom: 2px;
+    font-size: 11px;
+    font-weight: 900;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    color: var(--orange-d, #c5650c);
+}
+
+#developers-dialog .dev-view-panel[hidden] {
+    display: none !important;
+}
+
+#developers-dialog .dev-footer-bar {
+    display: flex;
+    justify-content: center;
+    margin-top: 20px;
+    padding-top: 14px;
+    border-top: 1.5px solid #e2eaf4;
+}
+
+#developers-dialog .dev-switch-btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    min-height: 42px;
+    padding: 8px 20px;
+    border-radius: 13px;
+    font-family: inherit;
+    font-size: 13.5px;
+    font-weight: 900;
+    cursor: pointer;
+    transition: transform 0.14s ease, box-shadow 0.16s ease, border-color 0.16s ease, background-color 0.16s ease;
+}
+
+#developers-dialog .dev-switch-btn.is-contrib {
+    border: 2px solid #f58b22;
+    border-bottom-width: 4px;
+    background: linear-gradient(180deg, #fff8ef 0%, #ffebd2 100%);
+    color: #b85605;
+    box-shadow: 0 6px 16px rgba(245, 139, 34, 0.18);
+}
+
+#developers-dialog .dev-switch-btn.is-contrib:hover {
+    transform: translateY(-1px);
+    background: linear-gradient(180deg, #fff3e3 0%, #ffe0bc 100%);
+    box-shadow: 0 8px 20px rgba(245, 139, 34, 0.28);
+}
+
+#developers-dialog .dev-switch-btn:active {
+    transform: translateY(2px) scale(0.97) !important;
+    border-bottom-width: 2px !important;
+    box-shadow: 0 2px 6px rgba(22, 43, 80, 0.14) !important;
+}
+
+#developers-dialog {
+    overflow: visible;
+    user-select: none;
+    -webkit-user-select: none;
+    cursor: default;
+}
+
+#developers-dialog .developer-dialog-content,
+#developers-dialog h2,
+#developers-dialog h3,
+#developers-dialog p,
+#developers-dialog span,
+#developers-dialog img {
+    user-select: none;
+    -webkit-user-select: none;
+    cursor: default;
+}
+
+#developers-dialog button,
+#developers-dialog button span,
+#developers-dialog .contrib-card,
+#developers-dialog .contrib-card img {
+    cursor: pointer;
+}
+
+#developers-dialog .contrib-fx-layer {
+    position: fixed;
+    inset: 0;
+    z-index: 9999;
+    pointer-events: none;
+    overflow: hidden;
+}
+
+#developers-dialog .contrib-spark-logo {
+    position: absolute;
+    left: 0;
+    top: 0;
+    object-fit: contain;
+    pointer-events: none;
+    user-select: none;
+    -webkit-user-select: none;
+    filter: drop-shadow(0 5px 10px rgba(22, 43, 80, 0.28));
+    will-change: transform, opacity;
+}
+
+#developers-dialog .contrib-card {
+    cursor: pointer;
+}
+
+#developers-dialog .contrib-card:active {
+    transform: translateY(3px) scale(0.95) !important;
+    border-bottom-width: 2px !important;
+}
+
+#developers-dialog .dev-switch-btn.is-back {
+    border: 2px solid #cbd6e1;
+    border-bottom-width: 4px;
+    background: #f8fafd;
+    color: #203d70;
+}
+
+#developers-dialog .dev-switch-btn.is-back:hover {
+    border-color: #3262ad;
+    background: #eef3fb;
+}
+
+#developers-dialog .dev-switch-spark {
+    color: #f58b22;
+    font-size: 15px;
+    line-height: 1;
+}
+
+#developers-dialog .contrib-showcase {
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+}
+
+#developers-dialog .contrib-lead {
+    margin: 0;
+    text-align: center;
+    font-size: 13.5px;
+    font-weight: 700;
+    color: #5b6b82;
+}
+
+#developers-dialog .contrib-grid {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 16px;
+}
+
+#developers-dialog .contrib-card {
+    position: relative;
+    display: grid;
+    place-items: center;
+    padding: 26px 18px;
+    border: 2px solid #cbd6e1;
+    border-bottom-width: 5px;
+    border-radius: 18px;
+    background: linear-gradient(180deg, #ffffff 0%, #f7faff 100%);
+    overflow: hidden;
+    transition: transform 0.2s cubic-bezier(0.22, 1, 0.36, 1), border-color 0.2s ease, box-shadow 0.2s ease;
+}
+
+#developers-dialog .contrib-card::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    opacity: 0;
+    pointer-events: none;
+    transition: opacity 0.25s ease;
+}
+
+#developers-dialog .contrib-card.is-gemini::before {
+    background: radial-gradient(circle at 50% 0%, rgba(59, 130, 246, 0.16), transparent 72%);
+}
+
+#developers-dialog .contrib-card.is-claude::before {
+    background: radial-gradient(circle at 50% 0%, rgba(217, 119, 87, 0.18), transparent 72%);
+}
+
+#developers-dialog .contrib-card.is-chatgpt::before {
+    background: radial-gradient(circle at 50% 0%, rgba(16, 163, 127, 0.16), transparent 72%);
+}
+
+#developers-dialog .contrib-card:hover {
+    transform: translateY(-4px);
+}
+
+#developers-dialog .contrib-card:hover::before {
+    opacity: 1;
+}
+
+#developers-dialog .contrib-card.is-gemini:hover {
+    border-color: #3b82f6;
+    box-shadow: 0 12px 26px -10px rgba(59, 130, 246, 0.38);
+}
+
+#developers-dialog .contrib-card.is-claude:hover {
+    border-color: #d97757;
+    box-shadow: 0 12px 26px -10px rgba(217, 119, 87, 0.38);
+}
+
+#developers-dialog .contrib-card.is-chatgpt:hover {
+    border-color: #10a37f;
+    box-shadow: 0 12px 26px -10px rgba(16, 163, 127, 0.38);
+}
+
+#developers-dialog .contrib-logo-wrap {
+    position: relative;
+    z-index: 1;
+    width: 100%;
+    height: 82px;
+    display: grid;
+    place-items: center;
+}
+
+#developers-dialog .contrib-logo-wrap img {
+    max-width: 100%;
+    max-height: 82px;
+    width: auto;
+    height: auto;
+    object-fit: contain;
+    display: block;
+    filter: drop-shadow(0 4px 10px rgba(22, 43, 80, 0.08));
+}
+
+@media (max-width: 600px) {
+    #developers-dialog .contrib-grid {
+        grid-template-columns: 1fr;
+        gap: 10px;
+    }
+
+    #developers-dialog .contrib-card {
+        padding: 16px 14px;
+    }
+
+    #developers-dialog .contrib-logo-wrap,
+    #developers-dialog .contrib-logo-wrap img {
+        height: 58px;
+        max-height: 58px;
+    }
 }.developer-card h3 {
     margin: 0 0 4px;
     color: var(--ink);
