@@ -189,6 +189,15 @@
                     reason: hasFatalHazard ? reason : '',
                     score: 20 - deduction
                 };
+                try {
+                    const simKey = 'k3-bongkar-muat-sim';
+                    const prev = JSON.parse(localStorage.getItem(simKey) || '{}') || {};
+                    const totalNow = getTotalScore();
+                    const levelsDone = Object.keys(levelScores).length;
+                    prev.walkLevelsDone = Math.max(prev.walkLevelsDone || 0, levelsDone);
+                    prev.walkBestScore = Math.max(prev.walkBestScore || 0, totalNow);
+                    localStorage.setItem(simKey, JSON.stringify(prev));
+                } catch (_) {}
                 frame.contentWindow.postMessage({
                     type: 'K3WALK_SCORE_UPDATE',
                     from: currentLevel,
