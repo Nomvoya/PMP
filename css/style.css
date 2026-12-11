@@ -3336,18 +3336,48 @@ body .app-bar .score-trophy-icon {
     min-width: 0;
     text-align: center;
 }.developer-photo {
+    position: relative;
     aspect-ratio: 1 / 1;
     margin-bottom: 14px;
     overflow: hidden;
     border: 2px solid #cbd6e1;
     border-radius: 12px;
     background: #f1f5fb;
+    transition: border-color 0.85s ease, box-shadow 0.85s ease;
 }.developer-photo img {
     display: block;
     width: 100%;
     height: 100%;
     object-fit: cover;
     object-position: center;
+    will-change: opacity, transform;
+    transition: opacity 1.1s ease-in-out, transform 1.1s ease-in-out;
+}.developer-photo .developer-fx-video {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    object-position: center;
+    border-radius: inherit;
+    opacity: 0;
+    transform: scale(1.04);
+    will-change: opacity, transform;
+    pointer-events: none;
+    transition: opacity 1.1s ease-in-out, transform 1.1s ease-in-out;
+}.developer-photo.is-fx-active {
+    border-color: #f58b22;
+    box-shadow: 0 0 20px rgba(245, 110, 20, 0.55), 0 0 0 2px rgba(255, 186, 82, 0.38);
+    animation: devSauronGlow 2.4s ease-in-out infinite alternate;
+}.developer-photo.is-fx-active .developer-photo-base {
+    opacity: 0;
+    transform: scale(1.03);
+}.developer-photo.is-fx-active .developer-fx-video {
+    opacity: 1;
+    transform: scale(1);
+}@keyframes devSauronGlow {
+    0% { box-shadow: 0 0 14px rgba(245, 110, 20, 0.42), 0 0 0 2px rgba(255, 186, 82, 0.28); }
+    100% { box-shadow: 0 0 24px rgba(235, 74, 18, 0.72), 0 0 0 2px rgba(255, 198, 96, 0.52); }
 }.developer-card h3 {
     margin: 0 0 4px;
     color: var(--ink);
