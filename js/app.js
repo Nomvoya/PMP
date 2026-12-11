@@ -1202,14 +1202,35 @@ if (methodDialog) methodDialog.addEventListener('click', e => { if (e.target ===
 
 /* ---------- Mesin Kuis Dengan Penguatan Jawaban Salah ---------- */
 function runQuiz(host, bank, opt) {
-    const pickQuestions = (source, count) => {
-        const list = source.slice();
-        if (!count || count >= list.length) return list;
-        for (let idx = list.length - 1; idx > 0; idx--) {
+    const shuffleArr = arr => {
+        const a = arr.slice();
+        for (let idx = a.length - 1; idx > 0; idx--) {
             const swap = Math.floor(Math.random() * (idx + 1));
-            [list[idx], list[swap]] = [list[swap], list[idx]];
+            [a[idx], a[swap]] = [a[swap], a[idx]];
         }
-        return list.slice(0, count);
+        return a;
+    };
+
+    const pickQuestions = (source, count) => {
+        const shuffled = shuffleArr(source);
+        const picked = count && count < shuffled.length ? shuffled.slice(0, count) : shuffled;
+        const withVisual = shuffleArr(picked.filter(q => q.case || q.img || q.svg));
+        const textOnly = shuffleArr(picked.filter(q => !(q.case || q.img || q.svg)));
+        if (!withVisual.length || !textOnly.length) return picked;
+        /* Selang-seling soal bergambar dan teks agar soal bergambar tidak muncul beruntun */
+        const interleaved = [];
+        const startVisual = Math.random() < 0.5;
+        let vi = 0, ti = 0;
+        while (vi < withVisual.length || ti < textOnly.length) {
+            if (startVisual) {
+                if (vi < withVisual.length) interleaved.push(withVisual[vi++]);
+                if (ti < textOnly.length) interleaved.push(textOnly[ti++]);
+            } else {
+                if (ti < textOnly.length) interleaved.push(textOnly[ti++]);
+                if (vi < withVisual.length) interleaved.push(withVisual[vi++]);
+            }
+        }
+        return interleaved;
     };
 
     let qs = pickQuestions(bank, opt.pickCount);
@@ -1284,7 +1305,7 @@ function runQuiz(host, bank, opt) {
             ${cardHtml}
             <div class="mod-footer mod-footer--quiz">
                 <div class="mod-footer-msg" id="q-fb-msg" aria-live="polite">Pilih salah satu jawaban (A–D) di atas untuk melihat penjelasan.</div>
-                <button class="btn btn-primary mod-btn-next" type="button" id="q-next" disabled>${last ? 'Lihat Hasil Kuis' : 'Pertanyaan Berikutnya &rarr;'}</button>
+                <button class="btn btn-primary mod-btn-next" type="button" id="q-next" disabled>${last ? 'Lihat Hasil Kuis' : 'Pertanyaan Berikutnya'}</button>
             </div>`;
 
         $$('.quiz-opt', host).forEach(btn => btn.addEventListener('click', () => answer(+btn.dataset.k)));
@@ -2986,32 +3007,95 @@ if (initialHash && document.getElementById(initialHash) && document.getElementBy
 }
 })();
 
-/* ---------- Kontrol Zoom Modul 1 ---------- */
+/* ---------- Balutan Info & Pintasan Zoom Bawaan Browser (Khusus Desktop) ---------- */
 (() => {
-    const zoomStops = [0.8, 0.9, 1, 1.1];
-    let zoomIndex = 2;
+    const desktopQuery = window.matchMedia('(min-width: 761px)');
+    const baseDpr = window.devicePixelRatio || 1;
 
-    function updateModuleZoom() {
-        const zoom = zoomStops[zoomIndex];
-        document.documentElement.style.setProperty('--module-content-zoom', String(zoom));
-        document.querySelectorAll('[data-module-zoom-value]').forEach(value => {
-            value.textContent = `${Math.round(zoom * 100)}%`;
+    const resizeIconSvg = `<svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+        <rect x="2.5" y="2.5" width="19" height="19" rx="3.5"></rect>
+        <polyline points="10.5 6.5 6.5 6.5 6.5 10.5"></polyline>
+        <line x1="6.5" y1="6.5" x2="10.8" y2="10.8"></line>
+        <polyline points="13.5 17.5 17.5 17.5 17.5 13.5"></polyline>
+        <line x1="17.5" y1="17.5" x2="13.2" y2="13.2"></line>
+    </svg>`;
+
+    const zoomButtons = [];
+    document.querySelectorAll('.app-bar .btn-sound').forEach(soundBtn => {
+        if (soundBtn.nextElementSibling && soundBtn.nextElementSibling.classList.contains('btn-zoom-desktop')) return;
+        const btn = document.createElement('button');
+        btn.type = 'button';
+        btn.className = 'btn btn-ghost btn-zoom-desktop';
+        btn.setAttribute('aria-label', 'Panduan ukuran layar browser');
+        btn.title = 'Ukuran Layar Browser (Ctrl + Scroll)';
+        btn.innerHTML = resizeIconSvg;
+        soundBtn.insertAdjacentElement('afterend', btn);
+        zoomButtons.push(btn);
+    });
+
+    const dialog = document.createElement('dialog');
+    dialog.id = 'k3-zoom-dialog';
+    dialog.className = 'sound-modal zoom-modal';
+    dialog.setAttribute('aria-labelledby', 'k3-zoom-title');
+    dialog.innerHTML = `
+        <div class="sound-modal-inner">
+            <div class="sound-modal-head">
+                <div>
+                    <span class="sound-modal-eyebrow">Ukuran Layar Browser</span>
+                    <h2 id="k3-zoom-title">Atur Skala Tampilan</h2>
+                </div>
+                <button class="sound-modal-close" type="button" aria-label="Tutup panduan ukuran">&times;</button>
+            </div>
+
+            <div class="sound-row">
+                <div class="sound-row-top">
+                    <div class="sound-row-label">
+                        <strong>Skala Browser Saat Ini</strong>
+                        <small>Disarankan antara 90% &ndash; 125%</small>
+                    </div>
+                    <output id="k3-zoom-val" class="zoom-pct-pill">100%</output>
+                </div>
+                <ul class="zoom-shortcut-list">
+                    <li><span>Perbesar / Perkecil cepat</span><kbd>Ctrl</kbd> + <kbd>Scroll</kbd></li>
+                    <li><span>Perbesar bertahap</span><kbd>Ctrl</kbd> + <kbd>+</kbd></li>
+                    <li><span>Perkecil bertahap</span><kbd>Ctrl</kbd> + <kbd>&minus;</kbd></li>
+                    <li><span>Kembalikan normal (100%)</span><kbd>Ctrl</kbd> + <kbd>0</kbd></li>
+                </ul>
+            </div>
+
+            <div class="sound-modal-foot">
+                <button class="btn btn-primary sound-modal-done" type="button">Mengerti</button>
+            </div>
+        </div>
+    `;
+    document.body.appendChild(dialog);
+
+    const valOut = dialog.querySelector('#k3-zoom-val');
+
+    function syncBrowserZoomInfo() {
+        document.documentElement.style.zoom = '';
+        const estPct = Math.round(((window.devicePixelRatio || 1) / baseDpr) * 100);
+        if (valOut) valOut.textContent = `${estPct}%`;
+        zoomButtons.forEach(b => {
+            b.title = `Ukuran Layar Browser (${estPct}%) · Gunakan Ctrl + Scroll`;
+            b.classList.toggle('is-zoomed', desktopQuery.matches && estPct !== 100);
         });
     }
 
     document.addEventListener('click', e => {
-        const zoomButton = e.target.closest('[data-module-zoom]');
-        if (!zoomButton) return;
-
-        if (zoomButton.dataset.moduleZoom === 'in') {
-            zoomIndex = Math.min(zoomIndex + 1, zoomStops.length - 1);
-        } else {
-            zoomIndex = Math.max(zoomIndex - 1, 0);
+        if (e.target.closest('.btn-zoom-desktop')) {
+            syncBrowserZoomInfo();
+            if (!dialog.open) dialog.showModal();
         }
-        updateModuleZoom();
     });
 
-    updateModuleZoom();
+    dialog.querySelector('.sound-modal-close')?.addEventListener('click', () => dialog.close());
+    dialog.querySelector('.sound-modal-done')?.addEventListener('click', () => dialog.close());
+    dialog.addEventListener('click', e => { if (e.target === dialog) dialog.close(); });
+    window.addEventListener('resize', syncBrowserZoomInfo);
+
+    try { localStorage.removeItem('k3_desktop_zoom'); } catch (_) {}
+    syncBrowserZoomInfo();
 })();
 
 /* ---------- Logika Audio Global (Musik & SFX Terpisah via Modal Dialog) ---------- */
@@ -3442,5 +3526,97 @@ if (initialHash && document.getElementById(initialHash) && document.getElementBy
                 if (!modal.open) modal.showModal();
             });
         }
+    });
+})();
+
+/* ---------- Animasi GSAP 3 Global (CDN Online, Ringan & Non-Destruktif) ---------- */
+(() => {
+    if (typeof window.gsap === 'undefined') return;
+    if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+
+    const gsap = window.gsap;
+
+    /* 1. Animasi Masuk Halaman Aktif (Splash, Beranda, Modul 1-4, & Kuis) */
+    const animateScene = scene => {
+        if (!scene) return;
+        const id = scene.id;
+
+        if (id === 'scene-01') {
+            const logo = scene.querySelector('.splash-logo');
+            const copy = scene.querySelectorAll('.splash-content h1, .splash-content .rule, .splash-content .sub, .splash-content .meta, .splash-content .btn');
+            const tl = gsap.timeline({ defaults: { ease: 'power3.out' } });
+            if (logo) tl.from(logo, { scale: 0.78, opacity: 0, duration: 0.55, ease: 'back.out(1.6)', clearProps: 'transform,opacity' });
+            if (copy.length) tl.from(copy, { y: 18, opacity: 0, duration: 0.42, stagger: 0.07, clearProps: 'transform,opacity' }, '-=0.25');
+            const vehicles = scene.querySelectorAll('.splash-truck, .splash-forklift');
+            if (vehicles.length) {
+                gsap.to(vehicles, { y: -6, duration: 2.4, repeat: -1, yoyo: true, ease: 'sine.inOut', stagger: 0.4 });
+            }
+            return;
+        }
+
+        if (id === 'scene-02') {
+            const head = scene.querySelector('.beranda-head');
+            const cards = scene.querySelectorAll('.module-card');
+            const footer = scene.querySelector('.home-footer');
+            const tl = gsap.timeline({ defaults: { ease: 'power2.out' } });
+            if (head) tl.from(head, { y: 12, opacity: 0, duration: 0.34, clearProps: 'transform,opacity' });
+            if (cards.length) tl.from(cards, { y: 18, scale: 0.97, opacity: 0, duration: 0.38, stagger: 0.06, clearProps: 'transform,opacity' }, '-=0.16');
+            if (footer) tl.from(footer, { y: 12, opacity: 0, duration: 0.32, clearProps: 'transform,opacity' }, '-=0.18');
+            return;
+        }
+
+        const header = scene.querySelector('.mod-header, .risk-brief, .practice-brief');
+        const items = scene.querySelectorAll(
+            '.mod-card, .m1-sb-card, .m1-goal-item, .m1-law-step, .m2i-stage-panel, .m2h-stage-card, .m2h-checklist-card, .risk-level-panel, .m3a-card, .m4-video-panel, .control-topic, .m2-report-steps button'
+        );
+        const visibleItems = Array.from(items).filter(el => el.offsetParent !== null);
+        if (header) {
+            gsap.fromTo(header,
+                { y: 10, opacity: 0 },
+                { y: 0, opacity: 1, duration: 0.3, ease: 'power2.out', clearProps: 'transform,opacity' }
+            );
+        }
+        if (visibleItems.length) {
+            gsap.fromTo(visibleItems,
+                { y: 14, opacity: 0 },
+                { y: 0, opacity: 1, duration: 0.34, stagger: 0.04, ease: 'power2.out', clearProps: 'transform,opacity' }
+            );
+        }
+    };
+
+    /* 2. Animasi Halus pada Isi <dialog> Modal (tidak menyentuh box <dialog> agar posisi/ukuran utuh) */
+    if (typeof HTMLDialogElement !== 'undefined' && HTMLDialogElement.prototype.showModal && !HTMLDialogElement.prototype.__k3GsapHooked) {
+        const origShowModal = HTMLDialogElement.prototype.showModal;
+        HTMLDialogElement.prototype.showModal = function (...args) {
+            origShowModal.apply(this, args);
+            const inner = this.firstElementChild;
+            if (inner) {
+                gsap.fromTo(inner,
+                    { y: 10, opacity: 0 },
+                    { y: 0, opacity: 1, duration: 0.22, ease: 'power2.out', clearProps: 'transform,opacity' }
+                );
+            }
+        };
+        HTMLDialogElement.prototype.__k3GsapHooked = true;
+    }
+
+    /* 3. Micro-feedback saat memilih kartu/opsi interaktif */
+    document.addEventListener('click', e => {
+        const card = e.target.closest('.m3a-card, .practice-card, .hvr-pill, .m1-sb-pill, .quiz-opt');
+        if (card && !card.disabled) {
+            gsap.fromTo(card, { scale: 0.96 }, { scale: 1, duration: 0.22, ease: 'back.out(2)', clearProps: 'transform' });
+        }
+        if (e.target.closest('[data-go]')) {
+            window.requestAnimationFrame(() => {
+                const active = document.querySelector('.scene.active');
+                if (active) animateScene(active);
+            });
+        }
+    });
+
+    /* Jalankan animasi masuk pada scene awal */
+    window.requestAnimationFrame(() => {
+        const initialScene = document.querySelector('.scene.active');
+        if (initialScene) animateScene(initialScene);
     });
 })();
