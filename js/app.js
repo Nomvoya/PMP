@@ -922,26 +922,63 @@ function initSideMenu() {
         { name: 'M. Razan Al Hazmi', id: '11016124014', photo: 'assets/pengembang/razan.png' },
         { name: 'Riska Febriana', id: '11016124008', photo: 'assets/pengembang/riska.png' }
     ];
+    const bestContributors = [
+        { src: 'assets/best contributor/gemini.png', alt: 'Gemini', theme: 'gemini' },
+        { src: 'assets/best contributor/claude.png', alt: 'Claude', theme: 'claude' },
+        { src: 'assets/best contributor/chatgpt.png', alt: 'ChatGPT', theme: 'chatgpt' }
+    ];
     const developersDialog = document.createElement('dialog');
     developersDialog.id = 'developers-dialog';
     developersDialog.setAttribute('aria-labelledby', 'developers-title');
     developersDialog.innerHTML = `
         <div class="dlg developer-dialog-content">
             <div class="dlg-head developer-dialog-head">
-                <h2 id="developers-title">Pengembang</h2>
+                <div>
+                    <span class="dev-eyebrow" id="developers-eyebrow">Tim Penyusun</span>
+                    <h2 id="developers-title">Pengembang</h2>
+                </div>
                 <button class="dlg-close" type="button" aria-label="Tutup">&times;</button>
             </div>
-            <div class="developer-grid">
-                ${developers.map(person => `
-                    <article class="developer-card">
-                        <div class="developer-photo${person.fxVideo ? ' has-dev-fx' : ''}">
-                            <img class="developer-photo-base" src="${person.photo}" alt="Foto ${person.name}" loading="lazy">
-                            ${person.fxVideo ? `<video class="developer-fx-video" src="${person.fxVideo}" muted loop playsinline preload="auto" aria-hidden="true"></video>` : ''}
-                        </div>
-                        <h3>${person.name}</h3>
-                        <p>${person.id}</p>
-                    </article>
-                `).join('')}
+            <div class="dev-view-panel" id="dev-view-team">
+                <div class="developer-grid">
+                    ${developers.map(person => `
+                        <article class="developer-card">
+                            <div class="developer-photo${person.fxVideo ? ' has-dev-fx' : ''}">
+                                <img class="developer-photo-base" src="${person.photo}" alt="Foto ${person.name}" loading="lazy">
+                                ${person.fxVideo ? `<video class="developer-fx-video" src="${person.fxVideo}" muted loop playsinline preload="auto" aria-hidden="true"></video>` : ''}
+                            </div>
+                            <h3>${person.name}</h3>
+                            <p>${person.id}</p>
+                        </article>
+                    `).join('')}
+                </div>
+                <div class="dev-footer-bar">
+                    <button type="button" class="dev-switch-btn is-contrib" id="btn-show-contributors">
+                        <span class="dev-switch-spark" aria-hidden="true">&#10022;</span>
+                        <span>Best Contributor</span>
+                        <span class="dev-switch-arrow" aria-hidden="true">&rarr;</span>
+                    </button>
+                </div>
+            </div>
+            <div class="dev-view-panel" id="dev-view-contrib" hidden>
+                <div class="contrib-showcase">
+                    <p class="contrib-lead">Didukung oleh kontributor teknologi AI terbaik dalam pengembangan media ini.</p>
+                    <div class="contrib-grid">
+                        ${bestContributors.map(item => `
+                            <div class="contrib-card is-${item.theme}" title="${item.alt}">
+                                <div class="contrib-logo-wrap">
+                                    <img src="${item.src}" alt="${item.alt}" loading="lazy">
+                                </div>
+                            </div>
+                        `).join('')}
+                    </div>
+                </div>
+                <div class="dev-footer-bar">
+                    <button type="button" class="dev-switch-btn is-back" id="btn-show-team">
+                        <span class="dev-switch-arrow" aria-hidden="true">&larr;</span>
+                        <span>Kembali ke Pengembang</span>
+                    </button>
+                </div>
             </div>
         </div>`;
     document.body.appendChild(developersDialog);
@@ -949,6 +986,12 @@ function initSideMenu() {
     /* Siklus transisi premium Haidar (4 detik foto -> 12 detik Eye of Sauron -> 4 detik foto) */
     const fxPhotoBox = developersDialog.querySelector('.developer-photo.has-dev-fx');
     const fxVideo = developersDialog.querySelector('.developer-fx-video');
+    const devEyebrow = developersDialog.querySelector('#developers-eyebrow');
+    const devTitle = developersDialog.querySelector('#developers-title');
+    const teamView = developersDialog.querySelector('#dev-view-team');
+    const contribView = developersDialog.querySelector('#dev-view-contrib');
+    const btnShowContrib = developersDialog.querySelector('#btn-show-contributors');
+    const btnShowTeam = developersDialog.querySelector('#btn-show-team');
     let fxTimer = 0;
 
     if (fxVideo) {
@@ -985,7 +1028,7 @@ function initSideMenu() {
         } catch (_) {}
 
         const enterSauron = () => {
-            if (!developersDialog.open) return;
+            if (!developersDialog.open || (teamView && teamView.hidden)) return;
             if (fxVideo.paused) {
                 try { fxVideo.play().catch(() => {}); } catch (_) {}
             }
@@ -993,18 +1036,137 @@ function initSideMenu() {
             fxTimer = window.setTimeout(returnToPhoto, 12000);
         };
         const returnToPhoto = () => {
-            if (!developersDialog.open) return;
+            if (!developersDialog.open || (teamView && teamView.hidden)) return;
             fxPhotoBox.classList.remove('is-fx-active');
             fxTimer = window.setTimeout(enterSauron, 4000);
         };
         fxTimer = window.setTimeout(enterSauron, 4000);
     };
 
+    const setDevModalView = mode => {
+        const isContrib = mode === 'contrib';
+        if (teamView) teamView.hidden = isContrib;
+        if (contribView) contribView.hidden = !isContrib;
+        if (devEyebrow) devEyebrow.textContent = isContrib ? 'Apresiasi Khusus' : 'Tim Penyusun';
+        if (devTitle) devTitle.textContent = isContrib ? 'Best Contributor' : 'Pengembang';
+        if (isContrib) {
+            stopDevFx();
+            if (typeof window.gsap !== 'undefined' && contribView) {
+                window.gsap.fromTo(contribView.querySelectorAll('.contrib-card'),
+                    { y: 14, scale: 0.94, opacity: 0 },
+                    { y: 0, scale: 1, opacity: 1, duration: 0.36, stagger: 0.08, ease: 'back.out(1.4)', clearProps: 'transform,opacity' }
+                );
+            }
+        } else if (developersDialog.open) {
+            startDevFx();
+        }
+    };
+
+    const spawnContribParticles = (originEl, specificSrc = null) => {
+        if (!originEl || window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+        const rect = originEl.getBoundingClientRect();
+        const cx = rect.left + rect.width / 2;
+        const cy = rect.top + rect.height / 2;
+        const sources = specificSrc
+            ? [specificSrc]
+            : bestContributors.map(c => c.src);
+        const count = specificSrc ? 16 : 24;
+
+        /* Tactile punch pada tombol/kartu yang ditekan */
+        if (typeof window.gsap !== 'undefined') {
+            window.gsap.fromTo(originEl,
+                { scale: 0.92, y: 3 },
+                { scale: 1, y: 0, duration: 0.34, ease: 'elastic.out(1.2, 0.45)', clearProps: 'transform' }
+            );
+        }
+
+        let fxLayer = developersDialog.querySelector('.contrib-fx-layer');
+        if (!fxLayer) {
+            fxLayer = document.createElement('div');
+            fxLayer.className = 'contrib-fx-layer';
+            fxLayer.setAttribute('aria-hidden', 'true');
+            developersDialog.appendChild(fxLayer);
+        }
+
+        const particles = [];
+        for (let i = 0; i < count; i++) {
+            const el = document.createElement('img');
+            el.className = 'contrib-spark-logo';
+            el.src = sources[i % sources.length];
+            el.alt = '';
+            el.draggable = false;
+            const size = 20 + Math.round(Math.random() * 12);
+            el.style.width = `${size}px`;
+            el.style.height = `${size}px`;
+            fxLayer.appendChild(el);
+
+            /* Ledakan radial ke atas & melebar keluar modal dengan fisika gravitasi */
+            const spread = -Math.PI + (Math.random() * Math.PI * 1.15) - 0.075 * Math.PI;
+            const speed = 260 + Math.random() * 380;
+            particles.push({
+                el,
+                x: cx + (Math.random() - 0.5) * Math.min(rect.width * 0.5, 60),
+                y: cy + (Math.random() - 0.5) * 14,
+                vx: Math.cos(spread) * speed * (0.9 + Math.random() * 0.5),
+                vy: Math.sin(spread) * speed - (140 + Math.random() * 240),
+                rot: (Math.random() - 0.5) * 40,
+                vRot: (Math.random() - 0.5) * 520,
+                age: 0,
+                life: 1.05 + Math.random() * 0.55
+            });
+        }
+
+        const gravity = 1350;
+        let lastTime = performance.now();
+        const step = now => {
+            const dt = Math.min(0.032, (now - lastTime) / 1000);
+            lastTime = now;
+            let alive = 0;
+            for (const p of particles) {
+                if (p.age >= p.life) continue;
+                p.age += dt;
+                if (p.age >= p.life) {
+                    p.el.remove();
+                    continue;
+                }
+                alive++;
+                p.vy += gravity * dt;
+                p.vx *= 0.992;
+                p.x += p.vx * dt;
+                p.y += p.vy * dt;
+                p.rot += p.vRot * dt;
+
+                const t = p.age / p.life;
+                const scale = t < 0.12 ? (0.35 + (t / 0.12) * 0.8) : (t < 0.25 ? 1.15 - ((t - 0.12) / 0.13) * 0.15 : 1);
+                const opacity = t > 0.68 ? Math.max(0, 1 - (t - 0.68) / 0.32) : 1;
+                p.el.style.transform = `translate3d(${p.x.toFixed(1)}px, ${p.y.toFixed(1)}px, 0) translate(-50%, -50%) rotate(${p.rot.toFixed(1)}deg) scale(${scale.toFixed(2)})`;
+                p.el.style.opacity = opacity.toFixed(2);
+            }
+            if (alive > 0) window.requestAnimationFrame(step);
+        };
+        window.requestAnimationFrame(step);
+    };
+
+    btnShowContrib?.addEventListener('click', () => {
+        spawnContribParticles(btnShowContrib);
+        setDevModalView('contrib');
+    });
+    btnShowTeam?.addEventListener('click', () => setDevModalView('team'));
+    contribView?.addEventListener('click', event => {
+        const card = event.target.closest('.contrib-card');
+        if (!card) return;
+        const img = card.querySelector('img');
+        spawnContribParticles(card, img ? img.getAttribute('src') : null);
+    });
+
     developersDialog.querySelector('.dlg-close').addEventListener('click', () => developersDialog.close());
     developersDialog.addEventListener('click', event => {
         if (event.target === developersDialog) developersDialog.close();
     });
-    developersDialog.addEventListener('close', stopDevFx);
+    developersDialog.addEventListener('close', () => {
+        stopDevFx();
+        setDevModalView('team');
+    });
 
     const setMenuOpen = open => {
         layer.classList.toggle('is-open', open);
