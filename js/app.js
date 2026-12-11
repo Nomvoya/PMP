@@ -918,7 +918,7 @@ function initSideMenu() {
 
     const developers = [
         { name: 'Kamelia Haniardi', id: '11016124051', photo: 'assets/pengembang/kamelia.png' },
-        { name: 'M. Haidar Syarif', id: '11016124093', photo: 'assets/pengembang/haidar.png' },
+        { name: 'M. Haidar Syarif', id: '11016124093', photo: 'assets/pengembang/haidar.png', fxVideo: 'assets/pengembang/eye-of-sauron-6s-loop.webm' },
         { name: 'M. Razan Al Hazmi', id: '11016124014', photo: 'assets/pengembang/razan.png' },
         { name: 'Riska Febriana', id: '11016124008', photo: 'assets/pengembang/riska.png' }
     ];
@@ -934,8 +934,9 @@ function initSideMenu() {
             <div class="developer-grid">
                 ${developers.map(person => `
                     <article class="developer-card">
-                        <div class="developer-photo">
-                            <img src="${person.photo}" alt="Foto ${person.name}" loading="lazy">
+                        <div class="developer-photo${person.fxVideo ? ' has-dev-fx' : ''}">
+                            <img class="developer-photo-base" src="${person.photo}" alt="Foto ${person.name}" loading="lazy">
+                            ${person.fxVideo ? `<video class="developer-fx-video" src="${person.fxVideo}" muted loop playsinline preload="auto" aria-hidden="true"></video>` : ''}
                         </div>
                         <h3>${person.name}</h3>
                         <p>${person.id}</p>
@@ -944,10 +945,66 @@ function initSideMenu() {
             </div>
         </div>`;
     document.body.appendChild(developersDialog);
+
+    /* Siklus transisi premium Haidar (4 detik foto -> 12 detik Eye of Sauron -> 4 detik foto) */
+    const fxPhotoBox = developersDialog.querySelector('.developer-photo.has-dev-fx');
+    const fxVideo = developersDialog.querySelector('.developer-fx-video');
+    let fxTimer = 0;
+
+    if (fxVideo) {
+        fxVideo.muted = true;
+        fxVideo.loop = true;
+        fxVideo.addEventListener('ended', () => {
+            if (!developersDialog.open) return;
+            fxVideo.currentTime = 0;
+            fxVideo.play().catch(() => {});
+        });
+    }
+
+    const stopDevFx = () => {
+        if (fxTimer) {
+            window.clearTimeout(fxTimer);
+            fxTimer = 0;
+        }
+        if (fxPhotoBox) fxPhotoBox.classList.remove('is-fx-active');
+        if (fxVideo) {
+            try { fxVideo.pause(); fxVideo.currentTime = 0; } catch (_) {}
+        }
+    };
+
+    const startDevFx = () => {
+        stopDevFx();
+        if (!fxPhotoBox || !fxVideo) return;
+        /* Putar video lebih awal di balik layar agar sudah ter-decode mulus 60fps saat T=4s */
+        try {
+            fxVideo.muted = true;
+            fxVideo.loop = true;
+            fxVideo.currentTime = 0;
+            const p = fxVideo.play();
+            if (p && typeof p.catch === 'function') p.catch(() => {});
+        } catch (_) {}
+
+        const enterSauron = () => {
+            if (!developersDialog.open) return;
+            if (fxVideo.paused) {
+                try { fxVideo.play().catch(() => {}); } catch (_) {}
+            }
+            fxPhotoBox.classList.add('is-fx-active');
+            fxTimer = window.setTimeout(returnToPhoto, 12000);
+        };
+        const returnToPhoto = () => {
+            if (!developersDialog.open) return;
+            fxPhotoBox.classList.remove('is-fx-active');
+            fxTimer = window.setTimeout(enterSauron, 4000);
+        };
+        fxTimer = window.setTimeout(enterSauron, 4000);
+    };
+
     developersDialog.querySelector('.dlg-close').addEventListener('click', () => developersDialog.close());
     developersDialog.addEventListener('click', event => {
         if (event.target === developersDialog) developersDialog.close();
     });
+    developersDialog.addEventListener('close', stopDevFx);
 
     const setMenuOpen = open => {
         layer.classList.toggle('is-open', open);
@@ -987,7 +1044,10 @@ function initSideMenu() {
             if (mapDialog) mapDialog.showModal();
             else goTo('scene-02');
         }
-        if (kind === 'developers') developersDialog.showModal();
+        if (kind === 'developers') {
+            developersDialog.showModal();
+            startDevFx();
+        }
     });
 
     document.addEventListener('keydown', event => {
