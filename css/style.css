@@ -11951,6 +11951,85 @@ body.module-page #scene-13 .practice-happy .en {
     transform: translateY(1px);
 }
 
+/* =========================================================================
+   KONTROL UKURAN LAYAR DESKTOP (.btn-zoom-desktop & #k3-zoom-dialog)
+   ========================================================================= */
+.app-bar .btn-zoom-desktop {
+    display: inline-grid !important;
+    place-items: center !important;
+    width: 40px !important;
+    min-width: 40px !important;
+    height: 40px !important;
+    min-height: 40px !important;
+    padding: 0 !important;
+    border-radius: 12px !important;
+    color: #fff !important;
+    transition: background-color 0.15s ease, border-color 0.15s ease, transform 0.12s ease !important;
+}
+
+.app-bar .btn-zoom-desktop.is-zoomed {
+    background: rgba(245, 139, 34, 0.28) !important;
+    border-color: rgba(255, 200, 120, 0.72) !important;
+}
+
+.app-bar .btn-zoom-desktop svg {
+    display: block;
+}
+
+@media (max-width: 760px) {
+    .app-bar .btn-zoom-desktop {
+        display: none !important;
+    }
+}
+
+.zoom-pct-pill {
+    padding: 3px 10px;
+    border-radius: 999px;
+    background: #eef3fb;
+    border: 1.5px solid #cbd6e1;
+    color: #203d70;
+    font-size: 13px;
+    font-weight: 900;
+    min-width: 56px;
+    text-align: center;
+}
+
+.zoom-shortcut-list {
+    list-style: none;
+    margin: 10px 0 0;
+    padding: 0;
+    display: flex;
+    flex-direction: column;
+    gap: 7px;
+}
+
+.zoom-shortcut-list li {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+    padding: 6px 10px;
+    border-radius: 10px;
+    background: #fff;
+    border: 1.5px solid #dbe4f0;
+    font-size: 12.5px;
+    font-weight: 700;
+    color: #253449;
+}
+
+.zoom-shortcut-list kbd {
+    display: inline-block;
+    padding: 2px 7px;
+    border: 1.5px solid #cbd6e1;
+    border-bottom-width: 3px;
+    border-radius: 7px;
+    background: #f4f7fb;
+    color: #203d70;
+    font-family: inherit;
+    font-size: 11px;
+    font-weight: 900;
+}
+
 @media (max-width: 760px) {
     .module-page .m4-sta-dialog {
         margin: auto !important;
