@@ -917,10 +917,10 @@ function initSideMenu() {
     });
 
     const developers = [
-        { name: 'Kamelia Haniardi', id: '11016124051', photo: 'assets/pengembang/kamelia.png' },
-        { name: 'M. Haidar Syarif', id: '11016124093', photo: 'assets/pengembang/haidar.png', fxVideo: 'assets/pengembang/eye-of-sauron-6s-loop.webm' },
-        { name: 'M. Razan Al Hazmi', id: '11016124014', photo: 'assets/pengembang/razan.png' },
-        { name: 'Riska Febriana', id: '11016124008', photo: 'assets/pengembang/riska.png' }
+        { name: 'Kamelia Haniardi', id: '11016124051', photo: 'assets/pengembang/kamelia.png', fxVideo: 'assets/pengembang/form/kamelia.webm' },
+        { name: 'M. Haidar Syarif', id: '11016124093', photo: 'assets/pengembang/haidar.png', fxVideo: 'assets/pengembang/form/sauron-mascot-12s-loop.webm', isSauron: true },
+        { name: 'M. Razan Al Hazmi', id: '11016124014', photo: 'assets/pengembang/razan.png', fxVideo: 'assets/pengembang/form/razan.webm' },
+        { name: 'Riska Febriana', id: '11016124008', photo: 'assets/pengembang/riska.png', fxVideo: 'assets/pengembang/form/riska.webm' }
     ];
     const bestContributors = [
         { src: 'assets/best contributor/gemini.png', alt: 'Gemini', theme: 'gemini' },
@@ -943,7 +943,7 @@ function initSideMenu() {
                 <div class="developer-grid">
                     ${developers.map(person => `
                         <article class="developer-card">
-                            <div class="developer-photo${person.fxVideo ? ' has-dev-fx' : ''}">
+                            <div class="developer-photo${person.fxVideo ? ' has-dev-fx' : ''}${person.isSauron ? ' is-sauron-card' : ''}">
                                 <img class="developer-photo-base" src="${person.photo}" alt="Foto ${person.name}" loading="lazy">
                                 ${person.fxVideo ? `<video class="developer-fx-video" src="${person.fxVideo}" muted loop playsinline preload="auto" aria-hidden="true"></video>` : ''}
                             </div>
@@ -983,64 +983,281 @@ function initSideMenu() {
         </div>`;
     document.body.appendChild(developersDialog);
 
-    /* Siklus transisi premium Haidar (4 detik foto -> 12 detik Eye of Sauron -> 4 detik foto) */
-    const fxPhotoBox = developersDialog.querySelector('.developer-photo.has-dev-fx');
-    const fxVideo = developersDialog.querySelector('.developer-fx-video');
+    /* Siklus transformasi ke-4 Pengembang (4 detik foto -> 12 detik form WebM -> 4 detik foto)
+       + Efek Suar / Searchlight Eye of Sauron di layer paling atas mengikuti arah pandang */
+    const fxPhotoBoxes = Array.from(developersDialog.querySelectorAll('.developer-photo.has-dev-fx'));
+    const fxVideos = Array.from(developersDialog.querySelectorAll('.developer-fx-video'));
+    const sauronBox = developersDialog.querySelector('.developer-photo.is-sauron-card');
+    const sauronVideo = sauronBox ? sauronBox.querySelector('.developer-fx-video') : null;
     const devEyebrow = developersDialog.querySelector('#developers-eyebrow');
     const devTitle = developersDialog.querySelector('#developers-title');
     const teamView = developersDialog.querySelector('#dev-view-team');
     const contribView = developersDialog.querySelector('#dev-view-contrib');
     const btnShowContrib = developersDialog.querySelector('#btn-show-contributors');
     const btnShowTeam = developersDialog.querySelector('#btn-show-team');
-    let fxTimer = 0;
 
-    if (fxVideo) {
-        fxVideo.muted = true;
-        fxVideo.loop = true;
-        fxVideo.addEventListener('ended', () => {
+    const beaconCanvas = document.createElement('canvas');
+    beaconCanvas.className = 'sauron-beacon-canvas';
+    beaconCanvas.setAttribute('aria-hidden', 'true');
+    developersDialog.appendChild(beaconCanvas);
+    const beaconCtx = beaconCanvas.getContext('2d');
+
+    /* Keyframe arah pandang persis dari sauron-mascot-12s-loop */
+    const SAURON_DURATION = 12.0;
+    const SAURON_GAZE = [
+        { t: 0.0, x: 0.0, y: 0.0 },
+        { t: 1.8, x: 0.0, y: 0.0 },
+        { t: 2.35, x: -0.92, y: 0.68 },
+        { t: 3.4, x: -0.92, y: 0.68 },
+        { t: 4.15, x: 0.92, y: -0.68 },
+        { t: 5.4, x: 0.92, y: -0.68 },
+        { t: 6.0, x: 0.0, y: -0.92 },
+        { t: 7.4, x: 0.0, y: -0.92 },
+        { t: 7.95, x: 0.0, y: 0.88 },
+        { t: 8.55, x: 0.0, y: 0.88 },
+        { t: 9.0, x: -0.92, y: 0.05 },
+        { t: 9.6, x: -0.92, y: 0.05 },
+        { t: 10.25, x: 0.0, y: 0.0 },
+        { t: 12.0, x: 0.0, y: 0.0 }
+    ];
+    const smooth5 = u => {
+        const x = Math.max(0, Math.min(1, u));
+        return x * x * x * (x * (x * 6 - 15) + 10);
+    };
+    const sampleSauronGaze = t => {
+        const wt = ((t % SAURON_DURATION) + SAURON_DURATION) % SAURON_DURATION;
+        for (let i = 0; i < SAURON_GAZE.length - 1; i++) {
+            const k0 = SAURON_GAZE[i], k1 = SAURON_GAZE[i + 1];
+            if (wt >= k0.t && wt <= k1.t) {
+                const e = smooth5(k1.t > k0.t ? (wt - k0.t) / (k1.t - k0.t) : 0);
+                return { x: k0.x + (k1.x - k0.x) * e, y: k0.y + (k1.y - k0.y) * e };
+            }
+        }
+        return { x: 0, y: 0 };
+    };
+
+    let fxTimer = 0;
+    let fxPauseTimer = 0;
+    let beaconRaf = 0;
+    let beaconAlpha = 0;
+    let beaconTargetAlpha = 0;
+    let fxStartMs = 0;
+
+    fxVideos.forEach(v => {
+        v.muted = true;
+        v.loop = true;
+        v.addEventListener('ended', () => {
             if (!developersDialog.open) return;
-            fxVideo.currentTime = 0;
-            fxVideo.play().catch(() => {});
+            v.currentTime = 0;
+            v.play().catch(() => {});
         });
-    }
+    });
+
+    const resizeBeacon = () => {
+        const dpr = Math.min(window.devicePixelRatio || 1, 2);
+        const w = window.innerWidth;
+        const h = window.innerHeight;
+        if (beaconCanvas.width !== Math.round(w * dpr) || beaconCanvas.height !== Math.round(h * dpr)) {
+            beaconCanvas.width = Math.round(w * dpr);
+            beaconCanvas.height = Math.round(h * dpr);
+            beaconCtx.setTransform(dpr, 0, 0, dpr, 0, 0);
+        }
+    };
+
+    const drawBeaconFrame = now => {
+        beaconRaf = 0;
+        if (!beaconCtx || !developersDialog.open) {
+            if (beaconCtx) beaconCtx.clearRect(0, 0, beaconCanvas.width, beaconCanvas.height);
+            return;
+        }
+        beaconAlpha += (beaconTargetAlpha - beaconAlpha) * 0.085;
+        if (beaconAlpha < 0.008 && beaconTargetAlpha === 0) {
+            beaconAlpha = 0;
+            beaconCtx.clearRect(0, 0, beaconCanvas.width, beaconCanvas.height);
+            return;
+        }
+
+        resizeBeacon();
+        const w = window.innerWidth;
+        const h = window.innerHeight;
+        beaconCtx.clearRect(0, 0, w, h);
+
+        if (sauronBox && teamView && !teamView.hidden) {
+            const rect = sauronBox.getBoundingClientRect();
+            const ox = rect.left + rect.width * 0.5;
+            const oy = rect.top + rect.height * 0.48;
+
+            const elapsed = sauronVideo && !Number.isNaN(sauronVideo.currentTime) && sauronVideo.currentTime > 0
+                ? sauronVideo.currentTime
+                : ((now - fxStartMs) / 1000);
+            const gaze = sampleSauronGaze(elapsed);
+            const mag = Math.min(1, Math.hypot(gaze.x, gaze.y));
+
+            /* Target sorotan menyapu seluruh layar sesuai arah pandang mata */
+            const tx = w * 0.5 + gaze.x * (w * 0.44);
+            const ty = h * 0.5 + gaze.y * (h * 0.42);
+            const dx = tx - ox;
+            const dy = ty - oy;
+            const angle = Math.atan2(dy, dx);
+            const beamLen = Math.max(w, h) * (0.48 + mag * 0.55);
+
+            /* 1. Selubung gelap ringan (dark tapi tidak terlalu gelap) dengan lubang cahaya di area sorotan */
+            beaconCtx.save();
+            beaconCtx.fillStyle = `rgba(10, 8, 18, ${(0.34 * beaconAlpha).toFixed(3)})`;
+            beaconCtx.fillRect(0, 0, w, h);
+
+            beaconCtx.globalCompositeOperation = 'destination-out';
+            const spotR = (150 + mag * 90);
+            const spotCut = beaconCtx.createRadialGradient(tx, ty, 12, tx, ty, spotR);
+            spotCut.addColorStop(0, `rgba(0,0,0,${(0.75 * beaconAlpha).toFixed(3)})`);
+            spotCut.addColorStop(0.55, `rgba(0,0,0,${(0.32 * beaconAlpha).toFixed(3)})`);
+            spotCut.addColorStop(1, 'rgba(0,0,0,0)');
+            beaconCtx.fillStyle = spotCut;
+            beaconCtx.beginPath();
+            beaconCtx.arc(tx, ty, spotR, 0, Math.PI * 2);
+            beaconCtx.fill();
+
+            /* Lubang terang kecil di sekitar mata Sauron sendiri */
+            const eyeCut = beaconCtx.createRadialGradient(ox, oy, 10, ox, oy, rect.width * 0.95);
+            eyeCut.addColorStop(0, `rgba(0,0,0,${(0.9 * beaconAlpha).toFixed(3)})`);
+            eyeCut.addColorStop(1, 'rgba(0,0,0,0)');
+            beaconCtx.fillStyle = eyeCut;
+            beaconCtx.beginPath();
+            beaconCtx.arc(ox, oy, rect.width * 0.95, 0, Math.PI * 2);
+            beaconCtx.fill();
+            beaconCtx.restore();
+
+            /* 2. Pancaran Suar Cahaya (Volumetric Searchlight Cone) mengikuti arah mata */
+            beaconCtx.save();
+            beaconCtx.globalCompositeOperation = 'lighter';
+            const pulse = 0.92 + 0.08 * Math.sin(now * 0.006);
+
+            if (mag > 0.08) {
+                const spread = 0.24 + (1 - mag) * 0.14;
+                const x1 = ox + Math.cos(angle - spread) * beamLen;
+                const y1 = oy + Math.sin(angle - spread) * beamLen;
+                const x2 = ox + Math.cos(angle + spread) * beamLen;
+                const y2 = oy + Math.sin(angle + spread) * beamLen;
+
+                const coneGrad = beaconCtx.createLinearGradient(ox, oy, ox + Math.cos(angle) * beamLen, oy + Math.sin(angle) * beamLen);
+                coneGrad.addColorStop(0, `rgba(255, 204, 48, ${(0.42 * beaconAlpha * pulse).toFixed(3)})`);
+                coneGrad.addColorStop(0.35, `rgba(255, 140, 18, ${(0.24 * beaconAlpha * pulse).toFixed(3)})`);
+                coneGrad.addColorStop(0.75, `rgba(255, 75, 40, ${(0.09 * beaconAlpha).toFixed(3)})`);
+                coneGrad.addColorStop(1, 'rgba(255, 75, 40, 0)');
+
+                beaconCtx.fillStyle = coneGrad;
+                beaconCtx.beginPath();
+                beaconCtx.moveTo(ox, oy);
+                beaconCtx.lineTo(x1, y1);
+                beaconCtx.lineTo(x2, y2);
+                beaconCtx.closePath();
+                beaconCtx.fill();
+
+                /* Inti berkas cahaya lebih tajam di tengah suar */
+                const coreSpread = spread * 0.36;
+                const cx1 = ox + Math.cos(angle - coreSpread) * (beamLen * 0.82);
+                const cy1 = oy + Math.sin(angle - coreSpread) * (beamLen * 0.82);
+                const cx2 = ox + Math.cos(angle + coreSpread) * (beamLen * 0.82);
+                const cy2 = oy + Math.sin(angle + coreSpread) * (beamLen * 0.82);
+                const coreGrad = beaconCtx.createLinearGradient(ox, oy, ox + Math.cos(angle) * (beamLen * 0.82), oy + Math.sin(angle) * (beamLen * 0.82));
+                coreGrad.addColorStop(0, `rgba(255, 232, 130, ${(0.36 * beaconAlpha * pulse).toFixed(3)})`);
+                coreGrad.addColorStop(0.5, `rgba(255, 165, 36, ${(0.14 * beaconAlpha).toFixed(3)})`);
+                coreGrad.addColorStop(1, 'rgba(255, 140, 0, 0)');
+                beaconCtx.fillStyle = coreGrad;
+                beaconCtx.beginPath();
+                beaconCtx.moveTo(ox, oy);
+                beaconCtx.lineTo(cx1, cy1);
+                beaconCtx.lineTo(cx2, cy2);
+                beaconCtx.closePath();
+                beaconCtx.fill();
+            }
+
+            /* 3. Sorotan melingkar di titik yang sedang dipantau + pendar hangat di mata */
+            const poolR = mag > 0.08 ? 165 : 210;
+            const poolGrad = beaconCtx.createRadialGradient(tx, ty, 6, tx, ty, poolR);
+            poolGrad.addColorStop(0, `rgba(255, 210, 82, ${(0.24 * beaconAlpha * pulse).toFixed(3)})`);
+            poolGrad.addColorStop(0.45, `rgba(255, 136, 20, ${(0.12 * beaconAlpha).toFixed(3)})`);
+            poolGrad.addColorStop(1, 'rgba(255, 80, 20, 0)');
+            beaconCtx.fillStyle = poolGrad;
+            beaconCtx.beginPath();
+            beaconCtx.arc(tx, ty, poolR, 0, Math.PI * 2);
+            beaconCtx.fill();
+
+            const eyeGlow = beaconCtx.createRadialGradient(ox, oy, 4, ox, oy, rect.width * 0.85);
+            eyeGlow.addColorStop(0, `rgba(255, 214, 70, ${(0.34 * beaconAlpha * pulse).toFixed(3)})`);
+            eyeGlow.addColorStop(0.5, `rgba(255, 120, 18, ${(0.16 * beaconAlpha).toFixed(3)})`);
+            eyeGlow.addColorStop(1, 'rgba(255, 75, 20, 0)');
+            beaconCtx.fillStyle = eyeGlow;
+            beaconCtx.beginPath();
+            beaconCtx.arc(ox, oy, rect.width * 0.85, 0, Math.PI * 2);
+            beaconCtx.fill();
+            beaconCtx.restore();
+        }
+
+        beaconRaf = window.requestAnimationFrame(drawBeaconFrame);
+    };
+
+    const ensureBeaconLoop = () => {
+        if (!beaconRaf) beaconRaf = window.requestAnimationFrame(drawBeaconFrame);
+    };
 
     const stopDevFx = () => {
         if (fxTimer) {
             window.clearTimeout(fxTimer);
             fxTimer = 0;
         }
-        if (fxPhotoBox) fxPhotoBox.classList.remove('is-fx-active');
-        if (fxVideo) {
-            try { fxVideo.pause(); fxVideo.currentTime = 0; } catch (_) {}
+        if (fxPauseTimer) {
+            window.clearTimeout(fxPauseTimer);
+            fxPauseTimer = 0;
         }
+        beaconTargetAlpha = 0;
+        beaconAlpha = 0;
+        if (beaconRaf) {
+            window.cancelAnimationFrame(beaconRaf);
+            beaconRaf = 0;
+        }
+        if (beaconCtx) beaconCtx.clearRect(0, 0, beaconCanvas.width, beaconCanvas.height);
+        fxPhotoBoxes.forEach(b => b.classList.remove('is-fx-active'));
+        fxVideos.forEach(v => {
+            try { v.pause(); v.currentTime = 0; } catch (_) {}
+        });
     };
 
     const startDevFx = () => {
         stopDevFx();
-        if (!fxPhotoBox || !fxVideo) return;
-        /* Putar video lebih awal di balik layar agar sudah ter-decode mulus 60fps saat T=4s */
-        try {
-            fxVideo.muted = true;
-            fxVideo.loop = true;
-            fxVideo.currentTime = 0;
-            const p = fxVideo.play();
-            if (p && typeof p.catch === 'function') p.catch(() => {});
-        } catch (_) {}
-
-        const enterSauron = () => {
+        if (!fxPhotoBoxes.length) return;
+        const enterForm = () => {
             if (!developersDialog.open || (teamView && teamView.hidden)) return;
-            if (fxVideo.paused) {
-                try { fxVideo.play().catch(() => {}); } catch (_) {}
-            }
-            fxPhotoBox.classList.add('is-fx-active');
+            fxStartMs = performance.now();
+            fxVideos.forEach(v => {
+                try {
+                    v.muted = true;
+                    v.loop = true;
+                    v.currentTime = 0;
+                    const p = v.play();
+                    if (p && typeof p.catch === 'function') p.catch(() => {});
+                } catch (_) {}
+            });
+            fxPhotoBoxes.forEach(b => b.classList.add('is-fx-active'));
+            beaconTargetAlpha = 1;
+            ensureBeaconLoop();
             fxTimer = window.setTimeout(returnToPhoto, 12000);
         };
         const returnToPhoto = () => {
             if (!developersDialog.open || (teamView && teamView.hidden)) return;
-            fxPhotoBox.classList.remove('is-fx-active');
-            fxTimer = window.setTimeout(enterSauron, 4000);
+            fxPhotoBoxes.forEach(b => b.classList.remove('is-fx-active'));
+            beaconTargetAlpha = 0;
+            ensureBeaconLoop();
+            fxPauseTimer = window.setTimeout(() => {
+                fxVideos.forEach(v => {
+                    if (!developersDialog.open || !fxPhotoBoxes[0]?.classList.contains('is-fx-active')) {
+                        try { v.pause(); v.currentTime = 0; } catch (_) {}
+                    }
+                });
+            }, 1150);
+            fxTimer = window.setTimeout(enterForm, 4000);
         };
-        fxTimer = window.setTimeout(enterSauron, 4000);
+        fxTimer = window.setTimeout(enterForm, 4000);
     };
 
     const setDevModalView = mode => {
