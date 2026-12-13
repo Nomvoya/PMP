@@ -934,7 +934,6 @@ function initSideMenu() {
         <div class="dlg developer-dialog-content">
             <div class="dlg-head developer-dialog-head">
                 <div>
-                    <span class="dev-eyebrow" id="developers-eyebrow">Tim Penyusun</span>
                     <h2 id="developers-title">Pengembang</h2>
                 </div>
                 <button class="dlg-close" type="button" aria-label="Tutup">&times;</button>
@@ -962,7 +961,6 @@ function initSideMenu() {
             </div>
             <div class="dev-view-panel" id="dev-view-contrib" hidden>
                 <div class="contrib-showcase">
-                    <p class="contrib-lead">Didukung oleh kontributor teknologi AI terbaik dalam pengembangan media ini.</p>
                     <div class="contrib-grid">
                         ${bestContributors.map(item => `
                             <div class="contrib-card is-${item.theme}" title="${item.alt}">
