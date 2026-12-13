@@ -3471,6 +3471,21 @@ body .app-bar .score-trophy-icon {
     overflow: hidden;
 }
 
+#developers-dialog .sauron-beacon-canvas {
+    position: fixed;
+    inset: 0;
+    width: 100vw;
+    height: 100vh;
+    z-index: 9998;
+    pointer-events: none;
+}
+
+.developer-photo.has-dev-fx:not(.is-sauron-card).is-fx-active {
+    border-color: #3262ad;
+    box-shadow: 0 0 16px rgba(50, 98, 173, 0.35);
+    animation: none;
+}
+
 #developers-dialog .contrib-spark-logo {
     position: absolute;
     left: 0;
